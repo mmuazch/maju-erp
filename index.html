@@ -421,6 +421,28 @@ label.req,.cf-row label.req{color:#e0533d}
 .cf-err{border-color:#e0533d!important;box-shadow:0 0 0 3px rgba(224,83,61,.15)!important}
 @media (max-width:1100px){.cf-grid{grid-template-columns:1fr}}
 @media (max-width:700px){.cf-top{grid-template-columns:1fr}.cf-coa{grid-template-columns:1fr}.cf-row{grid-template-columns:1fr;gap:4px}}
+
+.cu-cardwrap{position:relative}
+.es-fold{position:absolute;right:6px;bottom:-14px;z-index:2;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--muted)}
+.es-fold .ic{width:15px;transition:.2s}.es-fold.up .ic{transform:rotate(180deg)}
+.cu-kpis[hidden]{display:none}.cu-cardwrap:has(.cu-kpis[hidden]){height:20px}
+.cu-k.n .cu-ki{background:#eef0f3;color:#6b7785}.cu-k.n b{color:#6b7785}
+.es-sel{height:36px;min-height:36px;max-width:200px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 8px}
+.es-dates{display:flex;gap:6px}.es-dates[hidden]{display:none}.es-dates input{height:36px;min-height:36px}
+.es-q{min-width:220px}.es-q[hidden]{display:none}
+.btn.es-orange{background:#f59e0b;border-color:#f59e0b;color:#fff}.btn.es-orange:hover{background:#d97706}
+.es-tbl td{vertical-align:middle}.es-cust{max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.es-no{text-decoration:underline}.nowrap{white-space:nowrap}
+.es-st{display:inline-block;padding:3px 10px;border-radius:6px;font-size:12.5px;font-weight:600;background:#eceff3;color:#6b7785}
+.es-sent,.b-sent{background:#eef2ff;color:var(--blue)}.es-accepted,.b-accepted{background:var(--acc-soft);color:var(--acc)}
+.es-invoiced,.es-ordered,.es-delivered,.es-converted,.b-ordered,.b-delivered{background:#dcf5e5;color:#16a34a}
+.es-declined,.es-expired,.b-declined{background:var(--red-soft);color:var(--red)}.es-void{background:#eceff3;color:#9aa4ae;text-decoration:line-through}
+.b-drafted{background:#eceff3;color:#6b7785}
+.es-acts{display:inline-flex;border:1px solid var(--line);border-radius:8px;background:#fff;box-shadow:0 2px 6px rgba(15,35,50,.05)}
+.es-acts button{width:34px;height:30px;border:0;background:none;cursor:pointer;color:var(--muted);display:grid;place-items:center}
+.es-acts button+button{border-left:1px solid var(--line)}.es-acts button:hover{color:var(--acc)}.es-acts .ic{width:15px;height:15px}
+.cu-menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.es-hr{border:0;border-top:1px solid var(--line);margin:2px 0}
 @media print{.cu-kpis,.cu-bar,.cu-chips,.cu-bulk,.cu-pg,.cu-cb,.cu-act,.cu-act+th{display:none!important}}
 </style>
 </head>
@@ -577,7 +599,7 @@ const DB = {
   upsert(key, obj) {
     const arr = this.data[key];
     if (DOC_KEYS.includes(key) && !obj.branchId) obj.branchId = curBranch() || defBranch();
-    if (!obj.id) { obj.id = U.uid(); obj.createdAt = Date.now(); arr.push(obj); }
+    if (!obj.id) { obj.id = U.uid(); obj.createdAt = Date.now(); if (DOC_KEYS.includes(key) && !obj.createdBy && typeof curUser === 'function') obj.createdBy = curUser(); arr.push(obj); }
     else { const i = arr.findIndex(x => x.id === obj.id); if (i >= 0) arr[i] = Object.assign({}, arr[i], obj); else arr.push(obj); }
     this.save();
     return obj;
@@ -969,6 +991,11 @@ const ICONS = {
   edit: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
   dots: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/>',
+  conv: '<circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h5a3 3 0 0 1 3 3v7M16 16l2 2 2-2"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  send: '<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
   copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
 };
 const icon = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[n] || ''}</svg>`;
@@ -1709,6 +1736,296 @@ function customerForm(id, qs = {}) {
 }
 route('/customers/:id', (id, qs) => customerForm(id, qs));
 
+/* ---------------- Estimates (full list screen) ---------------- */
+const curUser = () => { const m = window.Cloud && Cloud.acct && Cloud.acct.member; return m ? (m.full_name || m.email || '') : 'Me'; };
+function estStatus(d) {
+  if (d.void) return 'Void';
+  const c = convertedTo(d.id);
+  if (c) return { invoice: 'Invoiced', so: 'Ordered', dn: 'Delivered' }[c.k] || 'Converted';
+  if (d.est === 'Declined' || d.est === 'Accepted') return d.est;
+  if (d.validUntil && d.validUntil < U.today()) return 'Expired';
+  return d.est === 'Sent' ? 'Sent' : 'Drafted';
+}
+function periodRange(p) {
+  const t = U.today(), y = +t.slice(0, 4), m = +t.slice(5, 7), pad = n => String(n).padStart(2, '0');
+  const mStart = (yy, mm) => { while (mm < 1) { mm += 12; yy--; } return `${yy}-${pad(mm)}-01`; };
+  const mEnd = (yy, mm) => U.addDays(mStart(mm === 12 ? yy + 1 : yy, mm === 12 ? 1 : mm + 1), -1);
+  const fy = U.fyStart(t, DB.data.settings.fyStartMonth), q0 = m - ((m - 1) % 3);
+  return ({
+    today: [t, t], yesterday: [U.addDays(t, -1), U.addDays(t, -1)],
+    week: [U.addDays(t, -((new Date(t).getUTCDay() + 6) % 7)), t], d30: [U.addDays(t, -29), t],
+    month: [mStart(y, m), t], lmonth: [mStart(y, m - 1), U.addDays(mStart(y, m), -1)],
+    quarter: [mStart(y, q0), t], fy: [fy, t], lfy: [U.fyStart(U.addDays(fy, -1), DB.data.settings.fyStartMonth), U.addDays(fy, -1)], all: ['', ''],
+  })[p] || null;
+}
+const PERIODS = [['today', 'Today'], ['yesterday', 'Yesterday'], ['week', 'This Week'], ['d30', 'Last 30 Days'], ['month', 'This Month'], ['lmonth', 'Last Month'], ['quarter', 'This Quarter'], ['fy', 'This Financial Year'], ['lfy', 'Last Financial Year'], ['all', 'All Time'], ['custom', 'Custom Dates']];
+const EST_COLS = ['Estimate#', 'Date', 'Expiry Date', 'Customer', 'Reference', 'Salesman', 'Item', 'Description', 'Qty', 'Rate', 'Disc %', 'Tax %', 'Notes'];
+const EstState = { view: 'all', period: 'fy', from: '', to: '', cust: '', q: '', f: {}, sort: 'date', dir: -1, page: 1, size: 25, sel: new Set(), cards: true };
+
+function estimatesPage() {
+  const S = EstState, T = TK.estimate, key = T.key;
+  const docs = () => DB.data[key].filter(inBranch);
+  const smName = id => (DB.data.salesmen || []).find(s => s.id === id)?.name || '';
+  const VIEWS = [['all', 'All Estimates'], ['Drafted', 'Drafted'], ['Sent', 'Sent'], ['Accepted', 'Accepted'], ['Declined', 'Declined'], ['Expired', 'Expired'], ['open', 'Open (not converted)'], ['converted', 'Converted (Invoiced / Ordered / Delivered)'], ['Void', 'Void']];
+  const FL = { no: 'Estimate#', customerId: 'Customer', ref: 'Reference#', itemId: 'Item', salesmanId: 'Salesman', amtFrom: 'Amount ≥', amtTo: 'Amount ≤', tax: 'Tax Type', createdBy: 'Created By', cFrom: 'Created from', cTo: 'Created to' };
+  const fval = (k, v) => k === 'customerId' ? partyName('C', v) : k === 'itemId' ? item(v)?.name : k === 'salesmanId' ? smName(v) : v;
+  const isConv = s => ['Invoiced', 'Ordered', 'Delivered', 'Converted'].includes(s);
+  let cache = null;
+  const info = d => { cache = cache || new Map(); let x = cache.get(d.id); if (!x) { const t = calcDoc(d); x = { t, st: estStatus(d) }; cache.set(d.id, x); } return x; };
+  const range = () => S.period === 'custom' ? [S.from, S.to] : (periodRange(S.period) || ['', '']);
+
+  function rowsNow(ignoreView) {
+    const [from, to] = range(), f = S.f;
+    let rows = docs().filter(d => (!from || d.date >= from) && (!to || d.date <= to));
+    if (S.cust) rows = rows.filter(d => d.customerId === S.cust);
+    if (!ignoreView && S.view !== 'all') rows = rows.filter(d => { const s = info(d).st; return S.view === 'open' ? !isConv(s) && s !== 'Void' && s !== 'Declined' : S.view === 'converted' ? isConv(s) : s === S.view; });
+    if (S.q) { const q = S.q.toLowerCase(); rows = rows.filter(d => [d.no, partyName('C', d.customerId), d.ref, smName(d.salesmanId), d.notes].some(x => String(x || '').toLowerCase().includes(q))); }
+    if (f.no) rows = rows.filter(d => d.no.toLowerCase().includes(f.no.toLowerCase()));
+    if (f.customerId) rows = rows.filter(d => d.customerId === f.customerId);
+    if (f.ref) rows = rows.filter(d => String(d.ref || '').toLowerCase().includes(f.ref.toLowerCase()));
+    if (f.itemId) rows = rows.filter(d => (d.lines || []).some(l => l.itemId === f.itemId));
+    if (f.salesmanId) rows = rows.filter(d => d.salesmanId === f.salesmanId);
+    if (f.amtFrom) rows = rows.filter(d => info(d).t.total >= U.num(f.amtFrom));
+    if (f.amtTo) rows = rows.filter(d => info(d).t.total <= U.num(f.amtTo));
+    if (f.tax) rows = rows.filter(d => f.tax === 'With sales tax' ? U.num(d.taxRate) > 0 : !U.num(d.taxRate));
+    if (f.createdBy) rows = rows.filter(d => (d.createdBy || '') === f.createdBy);
+    if (f.cFrom) rows = rows.filter(d => d.createdAt && new Date(d.createdAt).toISOString().slice(0, 10) >= f.cFrom);
+    if (f.cTo) rows = rows.filter(d => d.createdAt && new Date(d.createdAt).toISOString().slice(0, 10) <= f.cTo);
+    const k = { date: d => d.date + String(d.createdAt || 0).padStart(15, '0'), no: d => d.no, cust: d => partyName('C', d.customerId).toLowerCase(), disc: d => info(d).t.discount, amt: d => info(d).t.total, st: d => info(d).st, sm: d => smName(d.salesmanId), ref: d => d.ref || '' }[S.sort];
+    return rows.sort((a, b) => { const x = k(a), y = k(b); return (x < y ? -1 : x > y ? 1 : 0) * S.dir; });
+  }
+
+  page('Estimates', `
+    <div class="cu-cardwrap"><div class="cu-kpis es-kpis" id="esK" ${S.cards ? '' : 'hidden'}></div><button class="es-fold" id="esFold" title="Show / hide summary">${icon('down')}</button></div>
+    <div class="card">
+      <div class="cu-bar">
+        <div class="cu-view"><select id="esView">${VIEWS.map(v => `<option value="${v[0]}">${v[1]}</option>`).join('')}</select></div>
+        <span class="sp"></span>
+        <select id="esPeriod" class="es-sel">${opts(PERIODS, S.period, null)}</select>
+        <span id="esCustom" class="es-dates" ${S.period === 'custom' ? '' : 'hidden'}><input type="date" id="esFrom" value="${S.from}"><input type="date" id="esTo" value="${S.to}"></span>
+        <select id="esCust" class="es-sel">${opts(DB.data.customers.slice().sort((a, b) => a.name.localeCompare(b.name)).map(c => [c.id, c.name]), S.cust, 'All Customers')}</select>
+        <div class="search es-q" id="esQBox" ${S.q ? '' : 'hidden'}>${icon('search')}<input id="esQ" placeholder="Number, customer, reference…" value="${U.esc(S.q)}"></div>
+        <button class="btn icon-only" id="esSearch" title="Quick search ( / )">${icon('search')}</button>
+        <a class="btn primary icon-only" href="#/estimates/new" title="New estimate">${icon('plus')}</a>
+        <button class="btn icon-only es-orange" id="esFilter" title="Search estimates">${icon('filter')}<i class="cu-dot" id="esDot" hidden></i></button>
+        <div class="cu-dd"><button class="btn" id="esMore">More ${icon('down')}</button>
+          <div class="cu-menu" id="esMoreM" hidden>
+            <button data-m="import">${icon('up')} Import Estimates</button>
+            <button data-m="export">${icon('dl')} Export Estimates</button>
+            <button data-m="template">${icon('dl')} Download Import Template</button>
+            <button data-m="print">${icon('print')} Print List</button>
+          </div></div>
+      </div>
+      <div class="cu-chips" id="esChips"></div>
+      <div class="cu-bulk" id="esBulk" hidden></div>
+      <div id="esList"></div>
+      <div class="cu-pg" id="esPg"></div>
+    </div>
+    <input type="file" id="esFile" accept=".csv,text/csv" hidden>`, '', [['Sales', '#/invoices']]);
+
+  function kpis() {
+    const rows = rowsNow(true), c = {}, v = {};
+    rows.forEach(d => { const { st, t } = info(d); c[st] = (c[st] || 0) + 1; v[st] = (v[st] || 0) + t.total; });
+    const conv = ['Invoiced', 'Ordered', 'Delivered', 'Converted'], sum = (a, o) => a.reduce((s, k) => s + (o[k] || 0), 0);
+    const openCnt = sum(['Drafted', 'Sent', 'Accepted'], c), openVal = sum(['Drafted', 'Sent', 'Accepted'], v), convCnt = sum(conv, c);
+    const real = rows.filter(d => !d.void).length, rate = real ? Math.round(convCnt / real * 100) : 0;
+    const card = (view, cls, ic, num, lab, sub) => `<button class="cu-k ${cls} ${S.view === view ? 'on' : ''}" data-v="${view}"><span class="cu-ki">${ic}</span><span><b>${num}</b><small>${lab}</small>${sub ? `<em>${sub}</em>` : ''}</span></button>`;
+    $('#esK').innerHTML =
+      card('Drafted', 'n', '<svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v10M18 8v9M18 5v.01"/></svg>', c.Drafted || 0, 'Drafted', (c.Sent ? `${c.Sent} sent · ` : '') + (c.Accepted ? `${c.Accepted} accepted` : '')) +
+      card('Invoiced', 'g', '<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>', c.Invoiced || 0, 'Invoiced', (c.Ordered || c.Delivered) ? `${(c.Ordered || 0)} ordered · ${(c.Delivered || 0)} delivered` : `${rate}% conversion`) +
+      card('open', 'b', icon('chart'), U.money(openVal), 'Open Value', `${openCnt} estimates waiting`) +
+      card('Expired', 'r', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', (c.Expired || 0) + (c.Declined || 0), 'Expired / Declined', `${c.Expired || 0} expired · ${c.Declined || 0} declined`);
+    $$('#esK [data-v]').forEach(b => b.onclick = () => { S.view = S.view === b.dataset.v ? 'all' : b.dataset.v; S.page = 1; draw(); });
+  }
+  function chips() {
+    const ent = Object.entries(S.f).filter(([, v]) => v);
+    $('#esDot').hidden = !ent.length;
+    $('#esChips').innerHTML = ent.length ? ent.map(([k, v]) => `<span class="cu-chip">${FL[k]}: <b>${U.esc(fval(k, v))}</b><button data-k="${k}">×</button></span>`).join('') + '<button class="cu-clear" id="esClr">Clear all</button>' : '';
+    $$('#esChips [data-k]').forEach(b => b.onclick = () => { delete S.f[b.dataset.k]; S.page = 1; draw(); });
+    if (ent.length) $('#esClr').onclick = () => { S.f = {}; S.page = 1; draw(); };
+  }
+  const stBadge = s => `<span class="es-st es-${s.toLowerCase()}">${s}</span>`;
+  function draw() {
+    cache = null; kpis(); chips(); $('#esView').value = S.view;
+    const rows = rowsNow(), n = rows.length, pages = Math.max(1, Math.ceil(n / S.size)); if (S.page > pages) S.page = pages;
+    const st = (S.page - 1) * S.size, vis = rows.slice(st, st + S.size), cur = DB.data.settings.currency;
+    const th = (k, l, cls = '') => `<th class="${cls} srt" data-s="${k}">${l}${S.sort === k ? `<i>${S.dir > 0 ? '▲' : '▼'}</i>` : ''}</th>`;
+    const live = rows.filter(d => !d.void);
+    $('#esList').innerHTML = !n ? `<div class="empty">${docs().length ? 'No estimates match these filters. Try a wider period.' : 'No estimates yet. Click <b>+</b> to create one, or <b>More → Import Estimates</b>.'}</div>` : `
+      <div class="tbl-wrap"><table class="tbl cu-tbl es-tbl"><thead><tr><th class="cu-cb"><input type="checkbox" id="esAll" ${vis.every(d => S.sel.has(d.id)) ? 'checked' : ''}></th>
+      ${th('date', 'Date')}${th('no', 'Estimate#')}${th('cust', 'Customer')}${th('disc', 'Discount', 'num')}${th('amt', 'Amount', 'num')}${th('st', 'Status')}${th('sm', 'Sales Man')}${th('ref', 'Reference No')}<th class="num">Actions</th></tr></thead>
+      <tbody>${vis.map(d => { const { t, st } = info(d); return `<tr data-id="${d.id}" class="${d.void ? 'voided' : ''}">
+        <td class="cu-cb"><input type="checkbox" data-sel ${S.sel.has(d.id) ? 'checked' : ''}></td>
+        <td class="nowrap">${U.esc(d.date)}${d.validUntil && !isConv(st) && st !== 'Void' ? `<div class="muted sm ${d.validUntil < U.today() ? 'neg' : ''}">Exp ${U.fdate(d.validUntil)}</div>` : ''}</td>
+        <td><a class="lnk es-no" href="#/v/estimate/${d.id}">${U.esc(d.no)}</a></td>
+        <td class="es-cust" title="${U.esc(partyName('C', d.customerId))}">${U.esc(partyName('C', d.customerId))}</td>
+        <td class="num">${cur} ${U.money(t.discount)}</td><td class="num"><b>${cur} ${U.money(t.total)}</b></td>
+        <td>${stBadge(st)}</td><td>${U.esc(smName(d.salesmanId))}</td><td>${U.esc(d.ref || '')}</td>
+        <td class="num cu-act"><span class="es-acts"><button data-a="edit" title="Edit">${icon('edit')}</button><button data-a="del" title="Delete">${icon('trash')}</button><button data-a="menu" title="More">${icon('dots')}</button></span></td></tr>`; }).join('')}</tbody>
+      <tfoot><tr><td></td><td colspan="3"><b>Total (${live.length} estimates)</b></td><td class="num"><b>${cur} ${U.money(U.sum(live, d => info(d).t.discount))}</b></td><td class="num"><b>${cur} ${U.money(U.sum(live, d => info(d).t.total))}</b></td><td colspan="4"></td></tr></tfoot></table></div>`;
+    $('#esPg').innerHTML = n ? `<span class="muted">Showing ${st + 1}–${Math.min(n, st + S.size)} of ${n}</span><span class="sp"></span>
+      <label class="muted">Rows <select id="esSize">${[25, 50, 100, 250].map(s => `<option ${s === S.size ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
+      <button class="btn sm0" data-p="${S.page - 1}" ${S.page <= 1 ? 'disabled' : ''}>‹ Prev</button><span>Page ${S.page} / ${pages}</span><button class="btn sm0" data-p="${S.page + 1}" ${S.page >= pages ? 'disabled' : ''}>Next ›</button>` : '';
+    $$('#esPg [data-p]').forEach(b => b.onclick = () => { S.page = +b.dataset.p; draw(); });
+    if ($('#esSize')) $('#esSize').onchange = e => { S.size = +e.target.value; S.page = 1; draw(); };
+    $$('#esList th[data-s]').forEach(t => t.onclick = () => { if (S.sort === t.dataset.s) S.dir = -S.dir; else { S.sort = t.dataset.s; S.dir = ['date', 'amt', 'disc', 'no'].includes(t.dataset.s) ? -1 : 1; } draw(); });
+    if ($('#esAll')) $('#esAll').onchange = e => { vis.forEach(d => e.target.checked ? S.sel.add(d.id) : S.sel.delete(d.id)); draw(); };
+    bulk();
+  }
+  const setEst = (list, v) => { list.forEach(d => { const x = DB.get(key, d.id); x.est = v; x.log = (x.log || []).concat({ at: new Date().toISOString(), what: 'Marked ' + v }); }); DB.save(); };
+  function bulk() {
+    S.sel.forEach(id => { if (!DB.get(key, id)) S.sel.delete(id); });
+    const el = $('#esBulk'), n = S.sel.size; el.hidden = !n; if (!n) return;
+    el.innerHTML = `<b>${n} selected</b><button class="btn sm0" data-b="Sent">Mark Sent</button><button class="btn sm0" data-b="Accepted">Mark Accepted</button><button class="btn sm0" data-b="Declined">Mark Declined</button><button class="btn sm0" data-b="export">${icon('dl')} Export</button><button class="btn sm0 danger ghost" data-b="delete">${icon('trash')} Delete</button><span class="sp"></span><button class="cu-clear" data-b="none">Clear selection</button>`;
+    $$('[data-b]', el).forEach(b => b.onclick = () => {
+      const sel = docs().filter(d => S.sel.has(d.id)), k = b.dataset.b;
+      if (k === 'none') { S.sel.clear(); return draw(); }
+      if (k === 'export') return exportRows(sel, 'estimates-selected');
+      if (k === 'delete') {
+        const ok = sel.filter(d => !isLocked(d.date) && !convertedTo(d.id)), kept = sel.length - ok.length;
+        if (!ok.length) return toast('Selected estimates are converted or in a locked period. Void them instead.', 'err');
+        return confirmBox(`Delete ${ok.length} estimate(s) permanently?${kept ? ` ${kept} converted or locked estimate(s) will be kept.` : ''}`, () => { const ids = new Set(ok.map(d => d.id)); DB.data[key] = DB.data[key].filter(d => !ids.has(d.id)); DB.save(); S.sel.clear(); toast(`${ok.length} deleted`); draw(); });
+      }
+      const can = sel.filter(d => !isConv(estStatus(d)) && !d.void);
+      setEst(can, k); toast(`${can.length} estimate(s) marked ${k}`); draw();
+    });
+  }
+  function exportRows(list, name) {
+    const out = [EST_COLS.concat('Status', 'Line Amount', 'Estimate Total', 'Created By')];
+    list.forEach(d => { const { t, st } = info(d); (d.lines || []).forEach(l => out.push([d.no, d.date, d.validUntil || '', partyName('C', d.customerId), d.ref || '', smName(d.salesmanId), item(l.itemId)?.name || '', l.desc || '', l.qty, l.rate, l.disc || '', d.taxRate || 0, d.notes || '', st, U.r2(U.num(l.amount)), t.total, d.createdBy || ''])); });
+    csvDownload(name + '-' + U.today(), out); toast(`${list.length} estimates exported`);
+  }
+  const closeMenus = () => { $$('.cu-pop').forEach(x => x.remove()); const m = $('#esMoreM'); if (m) m.hidden = true; };
+  function rowMenu(btn, d) {
+    closeMenus();
+    const st = estStatus(d), conv = isConv(st), m = document.createElement('div'); m.className = 'cu-menu cu-pop';
+    const it = (a, ic, l, cls = '') => `<button data-x="${a}" class="${cls}">${icon(ic)} ${l}</button>`;
+    m.innerHTML = it('view', 'list', 'Details') +
+      (d.void ? '' : it('conv:invoice', 'conv', 'Convert to invoice') + it('conv:dn', 'conv', 'Convert to delivery notes') + it('conv:so', 'conv', 'Convert to Sale Order')) +
+      it('dup', 'copy', 'Duplicate') + it('pdf', 'dl', 'Download') + it('print', 'print', 'Print') + it('email', 'mail', 'Send by email') +
+      (d.void || conv ? '' : '<hr>' + (st !== 'Sent' ? it('mark:Sent', 'send', 'Mark as Sent') : '') + (st !== 'Accepted' ? it('mark:Accepted', 'check', 'Mark as Accepted') : '') + (st !== 'Declined' ? it('mark:Declined', 'x', 'Mark as Declined') : '') + (d.est ? it('mark:', 'edit', 'Back to Drafted') : '')) +
+      '<hr>' + (d.void ? it('unvoid', 'edit', 'Restore (undo void)') : it('void', 'x', 'Make void', 'dng'));
+    document.body.appendChild(m);
+    const rc = btn.getBoundingClientRect();
+    m.style.top = (rc.bottom + 4 + m.offsetHeight > innerHeight ? rc.top - m.offsetHeight - 4 : rc.bottom + 4) + scrollY + 'px';
+    m.style.left = Math.max(8, rc.right - m.offsetWidth) + 'px';
+    $$('[data-x]', m).forEach(b => b.onclick = () => {
+      closeMenus(); const [a, arg] = b.dataset.x.split(':');
+      if (a === 'conv') { if (conv) toast(`Already converted (${st}). Creating another ${TK[arg].singular.toLowerCase()}.`); return go(`#/${TK[arg].path}/new?src=estimate&from=${d.id}`); }
+      if (a === 'mark') { const x = DB.get(key, d.id); x.est = arg || undefined; if (!arg) delete x.est; x.log = (x.log || []).concat({ at: new Date().toISOString(), what: arg ? 'Marked ' + arg : 'Back to drafted' }); DB.save(); toast(`${d.no} ${arg ? 'marked ' + arg : 'back to Drafted'}`); return draw(); }
+      if (a === 'email' && !d.est) { const x = DB.get(key, d.id); x.est = 'Sent'; DB.save(); }
+      runDocAction('estimate', DB.get(key, d.id), a === 'view' ? 'view' : a, null, () => draw());
+    });
+  }
+  function del(d) {
+    if (convertedTo(d.id)) return toast(`${d.no} has been converted, so it cannot be deleted. Void it instead.`, 'err');
+    if (isLocked(d.date)) return toast(lockMsg(), 'err');
+    confirmBox(`Delete estimate ${d.no} permanently?`, () => { DB.remove(key, d.id); S.sel.delete(d.id); toast('Deleted'); draw(); });
+  }
+
+  function drawer() {
+    const f = S.f, adv = ['itemId', 'salesmanId', 'amtFrom', 'amtTo', 'tax', 'createdBy', 'cFrom', 'cTo'].some(k => f[k]);
+    const inp = (k, l, t = 'text') => `<div class="fld"><label>${l}</label><input name="${k}" type="${t}" ${t === 'number' ? 'step="any"' : ''} placeholder="${l}" value="${U.esc(f[k] ?? '')}"></div>`;
+    const users = [...new Set(DB.data[key].map(d => d.createdBy).filter(Boolean))].sort();
+    $('#modalRoot').innerHTML = `<div class="overlay cu-ov"><aside class="cu-drawer" role="dialog">
+      <div class="m-head"><h3>Search Estimates</h3><button class="icon-btn" data-close>${icon('x')}</button></div>
+      <form class="cu-dbody" id="esSF">
+        <div class="fld"><label>Period</label><select name="period">${opts(PERIODS, S.period, null)}</select></div>
+        <div class="grid2">${inp('from', 'From', 'date').replace(`value=""`, `value="${range()[0]}"`)}${inp('to', 'To', 'date').replace(`value=""`, `value="${range()[1]}"`)}</div><hr class="es-hr">
+        ${inp('no', 'Estimate#')}
+        <div class="fld"><label>Customer</label><select name="customerId">${opts(DB.data.customers.slice().sort((a, b) => a.name.localeCompare(b.name)).map(c => [c.id, c.name]), f.customerId || S.cust, 'Select Customer')}</select></div>
+        ${inp('ref', 'Reference#')}
+        <button type="button" class="cu-adv" id="esAdv">${adv ? 'Hide' : 'Advance'} Filters</button>
+        <div id="cuAdvBox" ${adv ? '' : 'hidden'}>
+          <div class="fld"><label>Item</label><select name="itemId">${opts(DB.data.items.slice().sort((a, b) => a.name.localeCompare(b.name)).map(i => [i.id, (i.code ? i.code + ' · ' : '') + i.name]), f.itemId, 'Select Item')}</select></div>
+          <div class="fld"><label>Salesman</label><select name="salesmanId">${opts((DB.data.salesmen || []).map(s => [s.id, s.name]), f.salesmanId, 'Select Salesman')}</select></div>
+          <div class="grid2">${inp('amtFrom', 'Amount Range Start', 'number')}${inp('amtTo', 'Amount Range End', 'number')}</div>
+          <div class="fld"><label>Tax Type</label><select name="tax">${opts([['With sales tax', 'With sales tax'], ['Without sales tax', 'Without sales tax']], f.tax, 'Tax Type')}</select></div>
+          <div class="fld"><label>Created By</label><select name="createdBy">${opts(users.map(u => [u, u]), f.createdBy, 'Created By')}</select></div>
+          <div class="grid2">${inp('cFrom', 'Created From', 'date')}${inp('cTo', 'Created To', 'date')}</div>
+        </div><button hidden></button>
+      </form>
+      <div class="m-foot"><span class="sp"></span><button class="btn primary" id="esApply">Apply</button><button class="btn cu-reset" id="esReset">Reset</button></div></aside></div>`;
+    $$('#modalRoot [data-close]').forEach(b => b.onclick = closeModal);
+    $('#modalRoot .overlay').addEventListener('mousedown', e => { if (e.target.classList.contains('overlay')) closeModal(); });
+    const F = $('#esSF').elements;
+    F.period.onchange = () => { const r = periodRange(F.period.value); if (r) { F.from.value = r[0]; F.to.value = r[1]; } };
+    F.from.onchange = F.to.onchange = () => { F.period.value = 'custom'; };
+    $('#esAdv').onclick = () => { const bx = $('#cuAdvBox'); bx.hidden = !bx.hidden; $('#esAdv').textContent = (bx.hidden ? 'Advance' : 'Hide') + ' Filters'; };
+    const apply = () => {
+      const v = readForm($('#esSF')); S.period = v.period; if (v.period === 'custom') { S.from = v.from; S.to = v.to; }
+      S.cust = ''; S.f = {}; ['no', 'customerId', 'ref', 'itemId', 'salesmanId', 'amtFrom', 'amtTo', 'tax', 'createdBy', 'cFrom', 'cTo'].forEach(k => { if (v[k]) S.f[k] = v[k]; });
+      S.page = 1; closeModal(); syncBar(); draw();
+    };
+    $('#esSF').onsubmit = e => { e.preventDefault(); apply(); }; $('#esApply').onclick = apply;
+    $('#esReset').onclick = () => { S.f = {}; S.cust = ''; S.period = 'fy'; S.page = 1; closeModal(); syncBar(); draw(); };
+  }
+  const syncBar = () => { $('#esPeriod').value = S.period; $('#esCustom').hidden = S.period !== 'custom'; $('#esFrom').value = S.from; $('#esTo').value = S.to; $('#esCust').value = S.cust; };
+
+  function importFile(file) {
+    const rd = new FileReader();
+    rd.onload = () => {
+      const rows = csvParse(String(rd.result)); if (rows.length < 2) return toast('The file has no rows', 'err');
+      const norm = s => String(s).toLowerCase().replace(/[^a-z%]/g, '');
+      const al = { 'estimate': 'no', 'estimateno': 'no', 'no': 'no', 'number': 'no', 'date': 'date', 'expirydate': 'exp', 'validuntil': 'exp', 'customer': 'cust', 'customername': 'cust', 'reference': 'ref', 'referenceno': 'ref', 'salesman': 'sm', 'item': 'item', 'itemname': 'item', 'itemcode': 'item', 'description': 'desc', 'qty': 'qty', 'quantity': 'qty', 'rate': 'rate', 'price': 'rate', 'disc%': 'disc', 'discount%': 'disc', 'disc': 'disc', 'tax%': 'tax', 'salestax%': 'tax', 'notes': 'notes' };
+      const map = rows[0].map(h => al[norm(h)] || null);
+      if (!map.includes('cust') || !map.includes('item')) return toast('The file needs Customer and Item columns. Download the import template to see the format.', 'err');
+      const find = (list, v) => { v = String(v || '').trim().toLowerCase(); return v && list.find(x => x.name.trim().toLowerCase() === v || String(x.code || '').toLowerCase() === v); };
+      const groups = new Map(), errs = [];
+      rows.slice(1).forEach((r, i) => {
+        const o = {}; map.forEach((k, j) => { if (k) o[k] = (r[j] || '').trim(); });
+        const gk = o.no || `${o.cust}|${o.date}|${o.ref}`; if (!groups.has(gk)) groups.set(gk, { o, lines: [], line: i + 2 }); groups.get(gk).lines.push(o);
+      });
+      const ok = [];
+      groups.forEach(g => {
+        const c = find(DB.data.customers, g.o.cust); if (!c) return errs.push(`Row ${g.line}: customer "${g.o.cust}" not found`);
+        if (g.o.no && DB.data[key].some(d => d.no === g.o.no)) return errs.push(`Row ${g.line}: estimate ${g.o.no} already exists`);
+        const lines = []; for (const l of g.lines) { const it = find(DB.data.items, l.item); if (!it) return errs.push(`Row ${g.line}: item "${l.item}" not found`); lines.push({ itemId: it.id, desc: l.desc || it.description || '', qty: U.num(l.qty) || 1, rate: l.rate !== '' && l.rate !== undefined ? U.num(l.rate) : U.num(custPrice(it, { customerId: c.id })), disc: U.num(l.disc) }); }
+        const sm = g.o.sm && (DB.data.salesmen || []).find(s => s.name.toLowerCase() === g.o.sm.toLowerCase());
+        const dt = /^\d{4}-\d{2}-\d{2}$/.test(g.o.date) ? g.o.date : U.today();
+        ok.push({ no: g.o.no, date: dt, validUntil: /^\d{4}-\d{2}-\d{2}$/.test(g.o.exp || '') ? g.o.exp : '', customerId: c.id, ref: g.o.ref || '', salesmanId: sm ? sm.id : '', taxRate: g.o.tax !== undefined && g.o.tax !== '' ? U.num(g.o.tax) : (/^Exempt/.test(c.taxType || '') ? 0 : DB.data.settings.taxRate), notes: g.o.notes || '', warehouseId: defWh(), lines });
+      });
+      const mm = modal('Import Estimates', `<p><b>${ok.length}</b> estimate(s) are ready to import.</p>${errs.length ? `<div class="cu-warn"><b>${errs.length} skipped:</b><br>${errs.slice(0, 12).map(U.esc).join('<br>')}${errs.length > 12 ? '<br>…' : ''}</div>` : ''}`,
+        `<span class="sp"></span><button class="btn" data-close>Cancel</button><button class="btn primary" id="esImpGo" ${ok.length ? '' : 'disabled'}>Import ${ok.length}</button>`);
+      $('#esImpGo', mm).onclick = () => {
+        ok.forEach((d, i) => { d.id = U.uid(); d.createdAt = Date.now() + i; d.createdBy = curUser(); d.branchId = curBranch() || defBranch(); if (!d.no) d.no = DB.nextNo(T.prefix); d.log = [{ at: new Date().toISOString(), what: 'Imported' }]; DB.data[key].push(d); });
+        DB.save(); closeModal(); toast(`${ok.length} estimates imported`); draw();
+      };
+    };
+    rd.readAsText(file);
+  }
+
+  $('#esFold').onclick = () => { S.cards = !S.cards; $('#esK').hidden = !S.cards; $('#esFold').classList.toggle('up', !S.cards); };
+  $('#esFold').classList.toggle('up', !S.cards);
+  $('#esView').onchange = e => { S.view = e.target.value; S.page = 1; draw(); };
+  $('#esPeriod').onchange = e => { S.period = e.target.value; $('#esCustom').hidden = S.period !== 'custom'; if (S.period === 'custom' && !S.from) { const r = periodRange('month'); S.from = r[0]; S.to = r[1]; syncBar(); } S.page = 1; draw(); };
+  $('#esFrom').onchange = e => { S.from = e.target.value; draw(); }; $('#esTo').onchange = e => { S.to = e.target.value; draw(); };
+  $('#esCust').onchange = e => { S.cust = e.target.value; S.page = 1; draw(); };
+  $('#esSearch').onclick = () => { const b = $('#esQBox'); b.hidden = !b.hidden; if (!b.hidden) $('#esQ').focus(); else if (S.q) { S.q = ''; $('#esQ').value = ''; draw(); } };
+  let tm; $('#esQ').oninput = e => { clearTimeout(tm); tm = setTimeout(() => { S.q = e.target.value.trim(); S.page = 1; draw(); }, 150); };
+  $('#esFilter').onclick = drawer;
+  $('#esMore').onclick = e => { e.stopPropagation(); const m = $('#esMoreM'), was = m.hidden; closeMenus(); m.hidden = !was; };
+  $$('#esMoreM [data-m]').forEach(b => b.onclick = () => {
+    closeMenus(); const k = b.dataset.m;
+    if (k === 'import') { $('#esFile').value = ''; $('#esFile').click(); }
+    if (k === 'export') exportRows(rowsNow(), 'estimates');
+    if (k === 'template') csvDownload('estimate-import-template', [EST_COLS, ['EST-1001', U.today(), U.addDays(U.today(), 15), 'Ali Traders', 'PO-55', '', 'Widget', '', 10, 1500, 5, 18, 'Prices valid for 15 days'], ['EST-1001', U.today(), '', 'Ali Traders', 'PO-55', '', 'Installation', 'On site', 1, 5000, '', 18, '']]);
+    if (k === 'print') { const o = S.size, p = S.page; S.size = 1e9; S.page = 1; draw(); setTimeout(() => { print(); S.size = o; S.page = p; draw(); }, 50); }
+  });
+  $('#esFile').onchange = e => { if (e.target.files[0]) importFile(e.target.files[0]); };
+  $('#esList').addEventListener('click', e => {
+    const tr = e.target.closest('tr[data-id]'); if (!tr) return; const d = DB.get(key, tr.dataset.id);
+    if (e.target.matches('[data-sel]')) { e.target.checked ? S.sel.add(d.id) : S.sel.delete(d.id); return bulk(); }
+    const a = e.target.closest('[data-a]');
+    if (a) { e.stopPropagation(); if (a.dataset.a === 'edit') return runDocAction('estimate', d, 'edit'); if (a.dataset.a === 'del') return del(d); if (a.dataset.a === 'menu') return rowMenu(a, d); }
+    if (!e.target.closest('a,button,input')) go(`#/v/estimate/${d.id}`);
+  });
+  document.addEventListener('click', function off(e) { if (!$('#esList')) return document.removeEventListener('click', off); if (!e.target.closest('.cu-menu,#esMore,[data-a=menu]')) closeMenus(); });
+  document.addEventListener('keydown', function k(e) { if (!$('#esList')) return document.removeEventListener('keydown', k); if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $('#esQBox').hidden = false; $('#esQ').focus(); } if (e.key === 'Escape') closeMenus(); });
+  window.addEventListener('hashchange', () => $$('.cu-pop').forEach(x => x.remove()), { once: true });
+  draw();
+}
+
 /* ---------------- Items ---------------- */
 route('/items', () => {
   const stock = R.stock();
@@ -2012,7 +2329,7 @@ function docEditor(cfg, id, qs = {}) {
 
 /* ---------- trade documents (sales & purchase flows) ---------- */
 const TK = {
-  estimate: { key: 'quotations', path: 'estimates', title: 'Estimates', singular: 'Estimate', prefix: 'EST', S: true, priced: true, to: ['so', 'invoice'] },
+  estimate: { key: 'quotations', path: 'estimates', title: 'Estimates', singular: 'Estimate', prefix: 'EST', S: true, priced: true, to: ['invoice', 'dn', 'so'] },
   so: { key: 'salesOrders', path: 'sales-orders', title: 'Sales Orders', singular: 'Sales Order', prefix: 'SO', S: true, priced: true, to: ['dn', 'invoice'] },
   dn: { key: 'deliveryNotes', path: 'delivery-notes', title: 'Delivery Notes', singular: 'Delivery Note', prefix: 'DN', S: true, priced: false, stock: true, to: ['invoice', 'dnr'] },
   dnr: { key: 'dnReturns', path: 'delivery-note-returns', title: 'Delivery Note Returns', singular: 'Delivery Note Return', prefix: 'DNR', S: true, priced: false, stock: true, to: [] },
@@ -2032,6 +2349,7 @@ function convertedTo(id) {
 function tradeStatus(kind, d) {
   const T = TK[kind];
   if (d.void) return 'Void';
+  if (kind === 'estimate') return estStatus(d);
   if (T.posts) return R.docStatus(T.S ? 'C' : 'S', d);
   if (T.credit) return 'Posted';
   if (kind === 'dn') return DB.data.invoices.some(x => !x.void && x.dnId === d.id) ? 'Invoiced' : 'Not invoiced';
@@ -2181,7 +2499,7 @@ function tradeList(kind) {
 }
 Object.keys(TK).forEach(k => {
   const p = TK[k].path;
-  route('/' + p, () => tradeList(k));
+  route('/' + p, () => k === 'estimate' ? estimatesPage() : tradeList(k));
   route('/' + p + '/:id', (id, qs) => docEditor(tradeCfg(k), id, qs));
 });
 
