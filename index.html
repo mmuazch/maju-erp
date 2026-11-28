@@ -443,6 +443,55 @@ label.req,.cf-row label.req{color:#e0533d}
 .es-acts button+button{border-left:1px solid var(--line)}.es-acts button:hover{color:var(--acc)}.es-acts .ic{width:15px;height:15px}
 .cu-menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 .es-hr{border:0;border-top:1px solid var(--line);margin:2px 0}
+
+.overlay.cu-ov{display:flex;justify-content:flex-end;align-items:stretch;padding:0}
+.cu-drawer{height:100vh;height:100dvh;max-height:100dvh}.cu-drawer .m-head,.cu-drawer .m-foot{flex:none}
+.card:has(> .cu-bar){overflow:visible}
+.cu-menu{max-height:calc(100vh - 40px);overflow:auto}
+.cb{position:relative}.cb-in{padding-right:28px!important;text-overflow:ellipsis}
+.cb-car{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--muted);cursor:pointer;font-size:12px}
+.cb-list{position:fixed;z-index:300;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 36px rgba(15,35,50,.18);max-height:320px;overflow:auto;padding:6px}
+.cb-add{display:flex;align-items:center;gap:8px;width:100%;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:var(--acc);font:inherit;font-weight:600;cursor:pointer;margin-bottom:4px;position:sticky;top:0;z-index:1}
+.cb-add .ic{width:16px}.cb-add:hover{background:var(--acc-soft)}
+.cb-opt{padding:7px 12px;border-radius:6px;cursor:pointer;font-size:14.5px;line-height:1.3}.cb-opt small{display:block;color:var(--muted);font-size:12px}
+.cb-opt.on{background:#eef6ff;color:#1d6fd0}.cb-opt.sel{font-weight:600}.cb-none{padding:10px 12px;color:var(--muted);font-size:13.5px}
+.ee-head{padding:0 0 6px}.ee-top{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.ee-top h2{margin:0;font-size:19px;font-weight:600}.ee-nol{color:#e0533d;font-size:14.5px}.ee-no{width:220px;font-weight:600}
+.ee-pad{margin:12px 20px 0}
+.ee-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 18px;padding:16px 20px}
+.ee-cinfo{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+.ee-cur{text-align:right;font-size:13px;color:var(--muted);margin:-6px 4px 10px}.ee-cur b{color:var(--ink)}
+.ee-prod{padding:0}.ee-ph{display:flex;align-items:center;gap:16px;padding:12px 16px;flex-wrap:wrap}.ee-ph h3{margin:0;font-size:17px;font-weight:600}
+.ee-scan{width:min(520px,100%)}.ee-tip{margin-left:auto}
+.ee-wrap{overflow:visible}
+.ee-tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.ee-tbl th{background:#f3f5f7;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:#4b5563;font-weight:650;padding:10px 8px;text-align:left;border-bottom:1px solid #d5dce3}
+.ee-tbl th.num{text-align:right}
+.ee-tbl td{border:1px solid #d5dce3;padding:0;vertical-align:top;background:#fff}
+.ee-tbl td input,.ee-tbl td select,.ee-tbl td textarea,.ee-tbl .cb-in{border:0;border-radius:0;min-height:46px;height:100%;background:transparent;box-shadow:none!important;padding:12px 10px}
+.ee-tbl td textarea{resize:none;overflow:hidden;display:block;line-height:1.35}
+.ee-tbl td.num input{text-align:right}
+.ee-tbl td:focus-within{outline:2px solid #3b82f6;outline-offset:-2px;position:relative;z-index:1}
+.ee-c0{width:44px;text-align:center}.ee-tbl td.ee-c0{vertical-align:middle;border-left:0}
+.ee-item{width:30%}.ee-desc{width:22%}.ee-n{width:11%}.ee-s{width:10%}
+.ee-sub{font-size:11.5px;color:var(--muted);padding:0 10px 6px}
+.ee-amt{padding:13px 10px!important;color:#374151;background:#fafbfc!important}
+.ee-pct{display:flex;align-items:center}.ee-pct span{padding-right:10px;color:var(--muted)}
+.ee-rm{border:0;background:none;color:#ef4444;cursor:pointer;width:32px;height:32px;display:inline-grid;place-items:center;border-radius:6px}.ee-rm:hover{background:#fdecec}.ee-rm .ic{width:16px}
+.ee-plus{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#0f3d2e;color:#fff}.ee-plus .ic{width:13px;stroke-width:2.6}
+.ee-colbtn{border:0;background:none;cursor:pointer;color:#4b5563;display:grid;place-items:center;width:100%}.ee-colbtn .ic{width:18px}
+.ee-colopt{display:flex;align-items:center;gap:8px;padding:7px 10px;cursor:pointer;font-size:14px}
+.ee-bottom{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:16px;margin-top:16px;align-items:start}
+.ee-bottom .card{margin:0}.ee-notes{padding:16px;display:flex;flex-direction:column;gap:12px}
+.ee-chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-top:6px;cursor:pointer}
+.ee-tot{padding:6px 16px}
+.ee-tr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ee-tr span{display:flex;flex-direction:column}.ee-tr small{font-size:12px;color:var(--muted)}.ee-tr span:has(.ee-ed){flex-direction:row;align-items:center;gap:6px}
+.ee-grand{border:0;font-size:17px}.ee-grand b{font-size:18px}
+.ee-ed{border:0;background:none;cursor:pointer;color:var(--muted);padding:2px}.ee-ed .ic{width:14px}.ee-frin{width:120px;min-height:30px;text-align:right}
+.ee-keys{margin-left:8px}
+@media (max-width:1100px){.ee-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ee-bottom{grid-template-columns:1fr}.ee-tip{display:none}}
+@media (max-width:760px){.ee-wrap{overflow-x:auto}.ee-tbl{min-width:820px}}
 @media print{.cu-kpis,.cu-bar,.cu-chips,.cu-bulk,.cu-pg,.cu-cb,.cu-act,.cu-act+th{display:none!important}}
 </style>
 </head>
@@ -632,15 +681,19 @@ const NORMAL_DEBIT = { Asset: true, Expense: true, Liability: false, Equity: fal
 
 /* ---------------- Document totals ---------------- */
 function calcDoc(doc) {
-  let sub = 0, disc = 0;
+  // amountsAre: Exclusive (default) | Inclusive | NoTax. lineTax: each line carries its own taxRate.
+  const mode = doc.amountsAre || 'Exclusive', perLine = !!doc.lineTax || mode !== 'Exclusive';
+  let sub = 0, disc = 0, ltax = 0;
   (doc.lines || []).forEach(l => {
     const gross = U.num(l.qty) * U.num(l.rate);
     const d = gross * U.num(l.disc) / 100;
-    l.amount = U.r2(gross - d);
-    sub += gross; disc += d;
+    if (!perLine) { l.amount = U.r2(gross - d); sub += gross; disc += d; return; }
+    const r = mode === 'NoTax' ? 0 : U.num(doc.lineTax && l.taxRate !== undefined && l.taxRate !== '' ? l.taxRate : doc.taxRate);
+    const f = mode === 'Inclusive' ? 1 + r / 100 : 1, amt = gross - d;
+    l.amount = U.r2(amt / f); sub += gross / f; disc += d / f; ltax += mode === 'Inclusive' ? amt - amt / f : amt * r / 100;
   });
   const net = U.r2(sub - disc);
-  const tax = U.r2(net * U.num(doc.taxRate) / 100);
+  const tax = perLine ? U.r2(ltax) : U.r2(net * U.num(doc.taxRate) / 100);
   const other = U.num(doc.otherCharges);
   return { gross: U.r2(sub), discount: U.r2(disc), net, tax, other, total: U.r2(net + tax + other) };
 }
@@ -2026,6 +2079,273 @@ function estimatesPage() {
   draw();
 }
 
+/* ---------------- Searchable dropdown (combo) ---------------- */
+// host: element to render into. o: { items(): [{id,label,sub}], value, placeholder, onPick(id), addLabel, onAdd(text), onEnterText(text) }
+function combo(host, o) {
+  const cur = () => o.items().find(x => x.id === o.value);
+  host.classList.add('cb');
+  host.innerHTML = `<input class="cb-in" placeholder="${U.esc(o.placeholder || 'Select')}" value="${U.esc(cur()?.label || '')}" autocomplete="off"><span class="cb-car">▾</span>`;
+  const inp = $('.cb-in', host); let list = null, hits = [], at = 0;
+  const close = () => { if (list) { list.remove(); list = null; } inp.value = cur()?.label || ''; };
+  const pos = () => { if (!list) return; const r = inp.getBoundingClientRect(), below = innerHeight - r.bottom; const h = Math.min(320, list.scrollHeight);
+    list.style.left = r.left + 'px'; list.style.width = Math.max(r.width, o.minWidth || 0) + 'px';
+    if (below < h + 8 && r.top > below) { list.style.top = ''; list.style.bottom = (innerHeight - r.top + 4) + 'px'; } else { list.style.bottom = ''; list.style.top = (r.bottom + 4) + 'px'; } };
+  const render = q => {
+    const words = String(q || '').toLowerCase().split(/\s+/).filter(Boolean);
+    hits = o.items().filter(x => { const t = (x.label + ' ' + (x.sub || '') + ' ' + (x.find || '')).toLowerCase(); return words.every(w => t.includes(w)); }).slice(0, 60);
+    at = Math.max(0, hits.findIndex(x => x.id === o.value)); if (words.length) at = 0;
+    if (!list) { list = document.createElement('div'); list.className = 'cb-list'; document.body.appendChild(list);
+      list.addEventListener('mousedown', e => { e.preventDefault(); const b = e.target.closest('[data-i]'); if (!b) return; if (b.dataset.i === 'add') return add(); pick(hits[+b.dataset.i]); }); }
+    list.innerHTML = (o.onAdd ? `<button type="button" class="cb-add" data-i="add">${icon('plus')} ${U.esc(o.addLabel || 'Add new')}</button>` : '') +
+      (hits.length ? hits.map((x, i) => `<div class="cb-opt ${i === at ? 'on' : ''} ${x.id === o.value ? 'sel' : ''}" data-i="${i}"><div>${U.esc(x.label)}</div>${x.sub ? `<small>${U.esc(x.sub)}</small>` : ''}</div>`).join('') : `<div class="cb-none">No match${q ? ` for “${U.esc(q)}”` : ''}</div>`);
+    pos(); list.querySelector('.cb-opt.on')?.scrollIntoView({ block: 'nearest' });
+  };
+  const pick = x => { if (!x) return; o.value = x.id; inp.value = x.label; if (list) { list.remove(); list = null; } o.onPick(x.id); };
+  const add = () => { const t = inp.value === (cur()?.label || '') ? '' : inp.value; if (list) { list.remove(); list = null; } inp.value = cur()?.label || ''; o.onAdd(t); };
+  inp.addEventListener('focus', () => { inp.select(); render(''); });
+  inp.addEventListener('input', () => render(inp.value));
+  inp.addEventListener('blur', () => setTimeout(close, 120));
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!list) return render(''); at = Math.max(0, Math.min(hits.length - 1, at + (e.key === 'ArrowDown' ? 1 : -1))); $$('.cb-opt', list).forEach((el, i) => el.classList.toggle('on', i === at)); list.querySelector('.cb-opt.on')?.scrollIntoView({ block: 'nearest' }); }
+    else if (e.key === 'Enter') { e.preventDefault(); const t = inp.value.trim(); if (o.onEnterText && t && o.onEnterText(t)) { inp.value = ''; render(''); return; } if (hits[at]) pick(hits[at]); }
+    else if (e.key === 'Escape') { close(); inp.blur(); }
+    else if (e.key === 'Tab' && list && hits[at] && inp.value !== (cur()?.label || '')) pick(hits[at]);
+  });
+  host.querySelector('.cb-car').onmousedown = e => { e.preventDefault(); inp.focus(); };
+  window.addEventListener('scroll', pos, true);
+  return { set(v) { o.value = v; inp.value = cur()?.label || ''; }, focus() { inp.focus(); }, input: inp };
+}
+const custItems = () => DB.data.customers.filter(custActive).sort((a, b) => a.name.localeCompare(b.name)).map(c => ({ id: c.id, label: c.name, sub: [c.code, c.mobile || c.phone, c.city].filter(Boolean).join(' · '), find: c.company }));
+const itemItems = () => DB.data.items.filter(i => !i.inactive).sort((a, b) => a.name.localeCompare(b.name)).map(i => ({ id: i.id, label: i.name, sub: [i.code, i.barcode && i.barcode !== i.code ? i.barcode : ''].filter(Boolean).join(' · '), find: i.category }));
+
+function quickCustomer(name, done) {
+  const K = DB.data.settings.links;
+  const m = modal('Add New Customer', `<form id="qcF" class="grid2">
+    ${field({ name: 'name', label: 'Display Name', required: true }, name)}${field({ name: 'mobile', label: 'Mobile', required: true, type: 'tel' }, '')}
+    ${field({ name: 'taxType', label: 'Tax Treatment', type: 'select', options: v => opts(TAX_TYPES.map(t => [t, t]), v || 'Unregistered', null) }, '')}
+    ${field({ name: 'state', label: 'Province / State', type: 'select', options: v => opts(PK_STATES.map(s => [s, s]), v, '— Select —') }, '')}
+    ${field({ name: 'city', label: 'City' }, '')}${field({ name: 'ntn', label: 'NTN / CNIC' }, '')}<button hidden></button></form>
+    <p class="muted sm">Add more details later from Sales → Customers.</p>`,
+    `<span class="sp"></span><button class="btn" data-close>Cancel</button><button class="btn primary" id="qcSave">Save customer</button>`);
+  const sv = () => { const v = readForm($('#qcF', m)); if (!v.name) return toast('Display Name is required', 'err'); if (!v.mobile) return toast('Mobile is required', 'err');
+    if (DB.data.customers.some(c => c.name.trim().toLowerCase() === v.name.toLowerCase())) return toast('A customer with this name already exists', 'err');
+    const c = Object.assign(v, { custType: 'Business', status: 'Active', currency: DB.data.settings.currency || 'PKR', priceType: 'Basic', country: 'Pakistan', shipSame: true, arAccountId: K.ar, advAccountId: DB.get('accounts', 'a2106') ? 'a2106' : '', code: autoCode('customers', 'C-') });
+    DB.upsert('customers', c); closeModal(); toast('Customer added'); done(c); };
+  $('#qcSave', m).onclick = sv; $('#qcF', m).onsubmit = e => { e.preventDefault(); sv(); };
+}
+function quickItem(name, done) {
+  const m = modal('Add New Inventory', `<form id="qiF" class="grid2">
+    ${field({ name: 'name', label: 'Item name', required: true }, name)}${field({ name: 'code', label: 'Item code / SKU', placeholder: 'Auto' }, '')}
+    ${field({ name: 'type', label: 'Type', type: 'select', options: v => opts([['Stock', 'Stock item (tracked)'], ['Service', 'Service / non-stock']], v, null) }, 'Stock')}
+    ${field({ name: 'unit', label: 'Unit', placeholder: 'Pcs, Kg, Box…' }, 'Pcs')}
+    ${field({ name: 'salePrice', label: 'Sale price', type: 'number' }, '')}${field({ name: 'costPrice', label: 'Cost price', type: 'number' }, '')}
+    ${field({ name: 'description', label: 'Description', type: 'textarea', wide: true }, '')}<button hidden></button></form>`,
+    `<span class="sp"></span><button class="btn" data-close>Cancel</button><button class="btn primary" id="qiSave">Save item</button>`);
+  const sv = () => { const v = readForm($('#qiF', m)); if (!v.name) return toast('Item name is required', 'err');
+    if (v.code && DB.data.items.some(i => i.code === v.code)) return toast('This item code is already used', 'err');
+    v.salePrice = U.num(v.salePrice); v.costPrice = U.num(v.costPrice); if (!v.code) v.code = autoCode('items', 'I-');
+    DB.upsert('items', v); closeModal(); toast('Item added'); done(v); };
+  $('#qiSave', m).onclick = sv; $('#qiF', m).onsubmit = e => { e.preventDefault(); sv(); };
+}
+
+/* ---------------- Estimate editor ---------------- */
+function estimateEditor(id, qs = {}) {
+  const T = tradeCfg('estimate'), key = T.key, set = DB.data.settings, cur0 = set.currency || 'PKR';
+  const existing = id !== 'new' ? DB.get(key, id) : null;
+  if (id !== 'new' && !existing) return go('#/estimates');
+  if (existing && existing.void) { toast('This estimate is void. Restore it before editing.', 'err'); return go('#/v/estimate/' + id); }
+  const peekNo = () => `${T.prefix}-${String(((DB.data.counters || {})[T.prefix] || 0) + 1).padStart(4, '0')}`;
+  const doc = existing ? JSON.parse(JSON.stringify(existing)) : T.blank(qs);
+  const defRate = () => /^Exempt/.test(party('C', doc.customerId)?.taxType || '') ? 0 : U.num(set.taxRate);
+  if (!existing) {
+    doc.no = peekNo(); doc.amountsAre = doc.amountsAre || 'Exclusive';
+    doc.validUntil = U.addDays(doc.date, U.num(set.estValidDays ?? 15));
+    if (doc.terms === undefined) doc.terms = set.estTerms || '';
+    if (!doc.supply) doc.supply = party('C', doc.customerId)?.state || set.lastSupply || '';
+  }
+  if (!doc.lineTax) { doc.lines.forEach(l => { if (l.taxRate === undefined || l.taxRate === '') l.taxRate = U.num(doc.taxRate); }); doc.lineTax = true; }
+  doc.amountsAre = doc.amountsAre || 'Exclusive';
+  doc.lines = (doc.lines || []).filter(l => l.itemId);
+  const autoNo = !existing ? doc.no : null;
+  const cols = Object.assign({ desc: true, disc: true, tax: true }, set.estCols || {});
+  const onHand = itemId => { const s = R.stock(null, doc.warehouseId)[itemId]; return s ? s.qty : 0; };
+  const blankLine = () => ({ itemId: '', desc: '', qty: '', rate: '', disc: '', taxRate: defRate() });
+  let dirty = false;
+
+  const title = existing ? 'Edit Estimate' : 'New Estimate';
+  page(title, `<div class="ee">
+    <div class="card ee-head">
+      <div class="ee-top"><a href="#/estimates" class="cf-back" title="Back">←</a><h2>${title}</h2><span class="sp"></span>
+        <label class="req ee-nol">Estimate#*</label><input id="eNo" class="ee-no" value="${U.esc(doc.no)}"></div>
+      ${doc.fromNo ? `<div class="info ee-pad">Created from <b>${U.esc(doc.fromNo)}</b></div>` : ''}
+      <div class="ee-grid">
+        <div class="fld"><label class="req">Customer*</label><div id="eCust"></div><div class="ee-cinfo" id="eCInfo"></div></div>
+        <div class="fld"><label>Date</label><input type="date" id="eDate" value="${doc.date}"></div>
+        <div class="fld"><label>Expiry Date</label><input type="date" id="eExp" value="${doc.validUntil || ''}"><small class="muted" id="eExpHint"></small></div>
+        <div class="fld"><label class="req">Place of Supply*</label><select id="eSupply">${opts(PK_STATES.map(s => [s, s]), doc.supply, 'Place of Supply')}</select></div>
+        <div class="fld"><label>Salesman</label><select id="eSm">${salesmanOpts(doc.salesmanId)}</select></div>
+        <div class="fld"><label>Ref#</label><input id="eRef" placeholder="Ref#" value="${U.esc(doc.ref || '')}"></div>
+        <div class="fld"><label>Project</label><select id="eProj">${projectOpts(doc.projectId)}</select></div>
+        <div class="fld"><label class="req">Amounts Are*</label><select id="eMode">${opts([['Exclusive', 'Exclusive of Tax'], ['Inclusive', 'Inclusive of Tax'], ['NoTax', 'Out of Scope of Tax']], doc.amountsAre, null)}</select></div>
+      </div>
+    </div>
+    <div class="ee-cur" id="eCur"></div>
+    <div class="card ee-prod">
+      <div class="ee-ph"><h3>Product Details</h3><div id="eScan" class="ee-scan"></div><span class="muted sm ee-tip">Tip: scan a barcode or type a code and press Enter</span></div>
+      <div class="tbl-wrap ee-wrap"><table class="ee-tbl" id="eLines"></table></div>
+    </div>
+    <div class="ee-bottom">
+      <div class="card ee-notes">
+        <div class="fld"><label>Notes</label><textarea id="eNotes" rows="3" placeholder="Notes">${U.esc(doc.notes || '')}</textarea></div>
+        <div class="fld"><label>Terms &amp; Conditions</label><textarea id="eTerms" rows="3" placeholder="Terms & Conditions">${U.esc(doc.terms || '')}</textarea>
+          <label class="ee-chk"><input type="checkbox" id="eTermsDef"> Use these terms for new estimates</label></div>
+      </div>
+      <div class="card ee-tot" id="eTot"></div>
+    </div>
+    <div class="cf-foot">${existing ? `<button class="btn danger ghost" id="eDel">${icon('trash')} Delete</button>` : ''}<span class="muted sm ee-keys">Ctrl+S to save</span><span class="sp"></span>
+      <a class="btn" href="#/estimates">Cancel</a><button class="btn" id="eSaveNew">Save &amp; New</button><button class="btn" id="eSavePrint">${icon('print')} Save &amp; Print</button><button class="btn primary" id="eSave">Save</button></div>
+  </div>`, '', [['Estimates', '#/estimates']]);
+  $('.page-head').style.display = 'none';
+
+  /* customer */
+  const cust = combo($('#eCust'), { items: custItems, value: doc.customerId, placeholder: 'Select Customer', addLabel: 'Add New Customer',
+    onPick: id => setCustomer(id), onAdd: t => quickCustomer(t, c => { cust.set(c.id); setCustomer(c.id); }) });
+  function setCustomer(id) {
+    const changed = doc.customerId !== id; doc.customerId = id; dirty = true;
+    const c = party('C', id);
+    if (c && changed) {
+      if (c.state) { doc.supply = c.state; $('#eSupply').value = c.state; }
+      doc.lines.forEach(l => { if (/^Exempt/.test(c.taxType || '')) l.taxRate = 0; });
+      if (doc.lines.some(l => l.itemId) && c.priceType && c.priceType !== 'Basic') { doc.lines.forEach(l => { const it = item(l.itemId); if (it) l.rate = custPrice(it, doc); }); toast(`Rates updated to ${c.priceType} prices`); }
+    }
+    custInfo(); drawLines();
+  }
+  function custInfo() {
+    const c = party('C', doc.customerId), el = $('#eCInfo');
+    if (!c) { el.innerHTML = ''; $('#eCur').innerHTML = `<b>Currency:</b> ${U.esc(CURRENCIES.find(x => x[0] === cur0)?.[1] || cur0)}`; return; }
+    const bal = R.partyBal('C', c.id), lim = U.num(c.creditLimit);
+    el.innerHTML = `${c.mobile || c.phone ? U.esc(c.mobile || c.phone) + ' · ' : ''}Balance <b class="${bal > 0 ? 'neg' : ''}">${U.money(bal)}</b>${lim ? ` · Limit ${U.money(lim)}` : ''}${c.taxType ? ` · ${U.esc(c.taxType)}` : ''}${c.priceType && c.priceType !== 'Basic' ? ` · <b>${U.esc(c.priceType)} prices</b>` : ''} · <a class="lnk" href="#/customers/${c.id}" target="_blank">View</a>`;
+    $('#eCur').innerHTML = `<b>Currency:</b> ${U.esc(CURRENCIES.find(x => x[0] === (c.currency || cur0))?.[1] || c.currency || cur0)}`;
+  }
+
+  /* scan / quick add */
+  const addItem = (itemId, focusQty) => {
+    const it = item(itemId); if (!it) return;
+    const ex = doc.lines.find(l => l.itemId === itemId);
+    if (ex) { ex.qty = U.num(ex.qty || 0) + 1; toast(`${it.name}: quantity ${ex.qty}`); }
+    else { const bl = doc.lines.find(l => !l.itemId); if (bl) fillLine(bl, it); else doc.lines.push(fillLine(blankLine(), it)); }
+    dirty = true; drawLines();
+    if (focusQty) { const i = doc.lines.findIndex(l => l.itemId === itemId); $(`#eLines tr[data-l="${i}"] [data-k=qty]`)?.focus(); }
+  };
+  const fillLine = (l, it) => Object.assign(l, { itemId: it.id, desc: it.description || '', qty: U.num(l.qty) || 1, rate: custPrice(it, doc), taxRate: l.taxRate === '' || l.taxRate === undefined ? defRate() : l.taxRate });
+  const scan = combo($('#eScan'), { items: itemItems, value: '', placeholder: 'Select/Scan Item', addLabel: 'Add New Inventory', minWidth: 420,
+    onPick: id => { addItem(id); scan.set(''); setTimeout(() => scan.focus(), 0); },
+    onAdd: t => quickItem(t, it => addItem(it.id, true)),
+    onEnterText: t => { const q = t.toLowerCase(), it = DB.data.items.find(i => String(i.barcode || '').toLowerCase() === q || String(i.code || '').toLowerCase() === q); if (it) { addItem(it.id); return true; } return false; } });
+
+  /* lines */
+  const lineVals = l => {
+    const mode = doc.amountsAre, gross = U.num(l.qty) * U.num(l.rate), d = gross * U.num(l.disc) / 100, amt = gross - d, r = mode === 'NoTax' ? 0 : U.num(l.taxRate);
+    return { gross, d, amt, tax: mode === 'Inclusive' ? amt - amt / (1 + r / 100) : amt * r / 100 };
+  };
+  const rates = [...new Set([0, U.num(set.taxRate), 5, 10, 13, 15, 16, 17, 18, 25].concat(doc.lines.map(l => U.num(l.taxRate))))].sort((a, b) => a - b);
+  function drawLines() {
+    if (!doc.lines.length || doc.lines[doc.lines.length - 1].itemId) doc.lines.push(blankLine());
+    const noTax = doc.amountsAre === 'NoTax';
+    $('#eLines').innerHTML = `<thead><tr><th class="ee-c0"><button class="ee-colbtn" id="eColBtn" title="Show / hide columns">${icon('list')}</button></th><th class="ee-item">Products/Services</th>${cols.desc ? '<th class="ee-desc">Description</th>' : ''}<th class="num ee-n">Quantity</th><th class="num ee-n">Rate</th><th class="num ee-n">Amount</th>${cols.disc ? '<th class="num ee-s">Discount</th>' : ''}${cols.tax && !noTax ? '<th class="ee-s">Tax</th>' : ''}</tr></thead>
+      <tbody>${doc.lines.map((l, i) => { const v = lineVals(l), it = item(l.itemId), last = i === doc.lines.length - 1 && !l.itemId;
+        return `<tr data-l="${i}" class="${last ? 'ee-new' : ''}">
+        <td class="ee-c0">${last ? `<span class="ee-plus">${icon('plus')}</span>` : `<button class="ee-rm" data-rm="${i}" title="Remove line">${icon('trash')}</button>`}</td>
+        <td class="ee-item"><div data-cb="${i}"></div>${it && it.type !== 'Service' ? `<div class="ee-sub ${onHand(it.id) < U.num(l.qty) ? 'neg' : ''}">On hand: ${U.qty(onHand(it.id))} ${U.esc(it.unit || '')}</div>` : ''}</td>
+        ${cols.desc ? `<td class="ee-desc"><textarea data-k="desc" rows="1" placeholder="${last ? '' : 'Description'}">${U.esc(l.desc || '')}</textarea></td>` : ''}
+        <td class="num"><input data-k="qty" type="number" step="any" min="0" value="${U.esc(l.qty ?? '')}"></td>
+        <td class="num"><input data-k="rate" type="number" step="any" value="${U.esc(l.rate ?? '')}"></td>
+        <td class="num ee-amt" data-amt>${U.money(v.amt)}</td>
+        ${cols.disc ? `<td class="num"><div class="ee-pct"><input data-k="disc" type="number" step="any" min="0" max="100" value="${U.esc(l.disc ?? '')}"><span>%</span></div></td>` : ''}
+        ${cols.tax && !noTax ? `<td><select data-k="taxRate">${rates.map(r => `<option value="${r}" ${U.num(l.taxRate) === r ? 'selected' : ''}>${r ? 'GST ' + r + '%' : 'No tax (0%)'}</option>`).join('')}</select></td>` : ''}</tr>`; }).join('')}</tbody>`;
+    doc.lines.forEach((l, i) => combo($(`[data-cb="${i}"]`), { items: itemItems, value: l.itemId, placeholder: 'Select Item', addLabel: 'Add New Inventory', minWidth: 380,
+      onPick: id => { fillLine(l, item(id)); dirty = true; drawLines(); $(`#eLines tr[data-l="${i}"] [data-k=qty]`)?.select(); },
+      onAdd: t => quickItem(t, it => { fillLine(l, it); dirty = true; drawLines(); }) }));
+    $$('#eLines [data-k]').forEach(el => {
+      const i = +el.closest('tr').dataset.l, k = el.dataset.k;
+      const h = () => { doc.lines[i][k] = el.value; dirty = true; if (k !== 'desc') { $('[data-amt]', el.closest('tr')).textContent = U.money(lineVals(doc.lines[i]).amt); totals(); } };
+      if (el.tagName === 'SELECT') el.onchange = h; else el.oninput = h;
+      if (k === 'desc') { const fit = () => { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; }; el.addEventListener('input', fit); setTimeout(fit); }
+      el.onkeydown = e => { if (e.key === 'Enter' && k !== 'desc') { e.preventDefault(); const nx = $(`#eLines tr[data-l="${i + 1}"] .cb-in`); if (nx) nx.focus(); } };
+    });
+    $$('#eLines [data-rm]').forEach(b => b.onclick = () => { doc.lines.splice(+b.dataset.rm, 1); dirty = true; drawLines(); });
+    $('#eColBtn').onclick = e => colMenu(e.currentTarget);
+    totals();
+  }
+  function colMenu(btn) {
+    $$('.cu-pop').forEach(x => x.remove());
+    const m = document.createElement('div'); m.className = 'cu-menu cu-pop';
+    m.innerHTML = [['desc', 'Description'], ['disc', 'Discount'], ['tax', 'Tax']].map(([k, l]) => `<label class="ee-colopt"><input type="checkbox" data-c="${k}" ${cols[k] ? 'checked' : ''}> ${l}</label>`).join('');
+    document.body.appendChild(m); const r = btn.getBoundingClientRect(); m.style.top = r.bottom + 4 + scrollY + 'px'; m.style.left = r.left + 'px';
+    $$('[data-c]', m).forEach(c => c.onchange = () => { cols[c.dataset.c] = c.checked; set.estCols = Object.assign({}, cols); DB.save(); drawLines(); });
+    setTimeout(() => document.addEventListener('mousedown', function off(e) { if (!m.contains(e.target)) { m.remove(); document.removeEventListener('mousedown', off); } }));
+  }
+  function totals() {
+    const real = doc.lines.filter(l => l.itemId), cur = party('C', doc.customerId)?.currency || cur0, noTax = doc.amountsAre === 'NoTax';
+    let gross = 0, disc = 0, tax = 0; const byRate = {};
+    real.forEach(l => { const v = lineVals(l), f = doc.amountsAre === 'Inclusive' ? 1 + (noTax ? 0 : U.num(l.taxRate)) / 100 : 1; gross += v.gross / f; disc += v.d / f; tax += v.tax; if (v.tax) byRate[U.num(l.taxRate)] = (byRate[U.num(l.taxRate)] || 0) + v.tax; });
+    const sub = gross - disc, total = sub + tax + U.num(doc.otherCharges), qty = U.sum(real, l => U.num(l.qty));
+    $('#eTot').innerHTML = `
+      <div class="ee-tr"><span>Sub Total (${cur})<small>${doc.amountsAre === 'Inclusive' ? 'Tax Exclusive (from inclusive prices)' : 'Tax Exclusive'} · ${real.length} item(s), qty ${U.qty(qty)}</small></span><b>${U.money(gross)}</b></div>
+      <div class="ee-tr"><span>Discount</span><b>${disc ? '−' + U.money(disc) : '0.00'}</b></div>
+      ${noTax ? '' : Object.keys(byRate).sort((a, b) => a - b).map(r => `<div class="ee-tr"><span>Sales Tax (GST ${r}%)</span><b>${U.money(byRate[r])}</b></div>`).join('') || '<div class="ee-tr"><span>Sales Tax</span><b>0.00</b></div>'}
+      <div class="ee-tr"><span>Freight <button class="ee-ed" id="eFrBtn" title="Edit freight">${icon('edit')}</button></span><b id="eFrV">${U.money(doc.otherCharges)}</b></div>
+      <div class="ee-tr ee-grand"><span>Total (${cur})</span><b>${U.money(total)}</b></div>`;
+    $('#eFrBtn').onclick = () => { const b = $('#eFrV'); b.innerHTML = `<input id="eFr" type="number" step="any" class="ee-frin" value="${U.esc(doc.otherCharges ?? '')}">`; const i = $('#eFr'); i.focus(); i.select();
+      const done = () => { doc.otherCharges = i.value === '' ? '' : U.num(i.value); dirty = true; totals(); }; i.onblur = done; i.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); i.blur(); } }; };
+  }
+
+  /* head events */
+  const expHint = () => { const d = U.daysBetween(doc.date, doc.validUntil || doc.date); $('#eExpHint').textContent = doc.validUntil ? (d >= 0 ? `Valid for ${d} day(s)` : 'Expiry is before the date') : ''; };
+  $('#eDate').onchange = e => { const span = doc.validUntil ? U.daysBetween(doc.date, doc.validUntil) : null; doc.date = e.target.value; if (span !== null && !existing) { doc.validUntil = U.addDays(doc.date, span); $('#eExp').value = doc.validUntil; } dirty = true; expHint(); };
+  $('#eExp').onchange = e => { doc.validUntil = e.target.value; dirty = true; expHint(); };
+  $('#eMode').onchange = e => { doc.amountsAre = e.target.value; dirty = true; drawLines(); };
+  [['eSupply', 'supply'], ['eSm', 'salesmanId'], ['eRef', 'ref'], ['eProj', 'projectId'], ['eNotes', 'notes'], ['eTerms', 'terms']].forEach(([i, k]) => $('#' + i).addEventListener('input', e => { doc[k] = e.target.value; dirty = true; }));
+  $('#eSupply').onchange = e => { doc.supply = e.target.value; };
+  $('#eSm').onchange = e => { doc.salesmanId = e.target.value; }; $('#eProj').onchange = e => { doc.projectId = e.target.value; };
+
+  /* save */
+  const bad = (el, msg) => { if (el) { el.classList.add('cf-err'); el.focus(); el.addEventListener('input', () => el.classList.remove('cf-err'), { once: true }); } toast(msg, 'err'); return false; };
+  const save = then => {
+    doc.no = $('#eNo').value.trim();
+    const lines = doc.lines.filter(l => l.itemId);
+    if (!doc.no) return bad($('#eNo'), 'Estimate# is required');
+    if (DB.data[key].some(d => d.no === doc.no && d.id !== doc.id) && doc.no !== autoNo) return bad($('#eNo'), `Estimate# ${doc.no} is already used`);
+    if (!doc.customerId) return bad(cust.input, 'Select a customer');
+    if (!doc.date) return bad($('#eDate'), 'Enter a date');
+    if (!doc.supply) return bad($('#eSupply'), 'Select the Place of Supply');
+    if (!lines.length) return bad(scan.input, 'Add at least one item');
+    const zero = lines.findIndex(l => U.num(l.qty) <= 0); if (zero >= 0) return bad($(`#eLines tr[data-l="${doc.lines.indexOf(lines[zero])}"] [data-k=qty]`), 'Quantity must be more than 0');
+    if (isLocked(doc.date) || (existing && isLocked(existing.date))) return toast(lockMsg(), 'err');
+    if (!existing && doc.no === autoNo) { doc.no = DB.nextNo(T.prefix); while (DB.data[key].some(d => d.no === doc.no)) doc.no = DB.nextNo(T.prefix); }
+    const out = Object.assign(doc, { lines: lines.map(l => ({ itemId: l.itemId, desc: l.desc || '', qty: U.num(l.qty), rate: U.num(l.rate), disc: U.num(l.disc), taxRate: doc.amountsAre === 'NoTax' ? 0 : U.num(l.taxRate) })),
+      taxRate: lines.length ? U.num(lines[0].taxRate) : U.num(set.taxRate), lineTax: true, otherCharges: U.num(doc.otherCharges) });
+    if ($('#eTermsDef').checked) set.estTerms = doc.terms || '';
+    set.lastSupply = doc.supply;
+    out.log = (existing?.log || []).concat({ at: new Date().toISOString(), what: existing ? 'Edited' : (doc.fromNo ? 'Created from ' + doc.fromNo : qs.dup ? 'Created as a duplicate' : 'Created') });
+    DB.upsert(key, out); dirty = false; toast(`Estimate ${out.no} saved`);
+    if (then === 'print') { go(`#/v/estimate/${out.id}`); setTimeout(() => printTradeDoc('estimate', DB.get(key, out.id)), 300); }
+    else go(then === 'new' ? '#/estimates/new' : `#/v/estimate/${out.id}`);
+  };
+  $('#eSave').onclick = () => save(); $('#eSaveNew').onclick = () => save('new'); $('#eSavePrint').onclick = () => save('print');
+  if (existing) $('#eDel').onclick = () => {
+    if (convertedTo(existing.id)) return toast('This estimate has been converted and cannot be deleted. Void it instead.', 'err');
+    if (isLocked(existing.date)) return toast(lockMsg(), 'err');
+    confirmBox(`Delete estimate ${existing.no} permanently?`, () => { DB.remove(key, existing.id); toast('Deleted'); go('#/estimates'); });
+  };
+  document.addEventListener('keydown', function ks(e) { if (!$('#eLines')) return document.removeEventListener('keydown', ks); if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); save(); } });
+  window.addEventListener('beforeunload', function bu(e) { if (!$('#eLines')) return window.removeEventListener('beforeunload', bu); if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+  window.addEventListener('hashchange', () => $$('.cb-list,.cu-pop').forEach(x => x.remove()), { once: true });
+
+  custInfo(); expHint(); drawLines();
+  if (!doc.customerId) setTimeout(() => cust.focus(), 50);
+}
+
 /* ---------------- Items ---------------- */
 route('/items', () => {
   const stock = R.stock();
@@ -2401,6 +2721,13 @@ function tradeCfg(kind) {
             lines: JSON.parse(JSON.stringify(src.lines)).map(l => Object.assign(l, { rate: l.rate || (S ? item(l.itemId)?.salePrice : item(l.itemId)?.costPrice) || '' })) });
           if (sameSide) d[pk] = src[pk];
           if (TK[qs.src].priced && !T.noTax && !TK[qs.src].noTax) { d.taxRate = src.taxRate; d.otherCharges = src.otherCharges; }
+          if (src.lineTax || (src.amountsAre && src.amountsAre !== 'Exclusive')) {
+            const mode = src.amountsAre || 'Exclusive', rt = l => mode === 'NoTax' ? 0 : U.num(l.taxRate === undefined || l.taxRate === '' ? src.taxRate : l.taxRate);
+            if (mode === 'Inclusive') d.lines.forEach(l => { l.rate = Math.round(U.num(l.rate) / (1 + rt(l) / 100) * 10000) / 10000; });
+            const rs = [...new Set(d.lines.map(rt))];
+            if (T.priced && !T.noTax) { if (rs.length <= 1) { d.taxRate = rs.length ? rs[0] : 0; d.lines.forEach(l => delete l.taxRate); } else { d.lineTax = true; d.lines.forEach(l => { l.taxRate = rt(l); }); } }
+            else d.lines.forEach(l => delete l.taxRate);
+          }
           if (qs.src === 'dn' && kind === 'invoice') d.dnId = src.id;
           if (qs.src === 'grn' && kind === 'bill') d.grnId = src.id;
           if (qs.src === 'invoice') d.invoiceId = src.id;
@@ -2500,7 +2827,7 @@ function tradeList(kind) {
 Object.keys(TK).forEach(k => {
   const p = TK[k].path;
   route('/' + p, () => k === 'estimate' ? estimatesPage() : tradeList(k));
-  route('/' + p + '/:id', (id, qs) => docEditor(tradeCfg(k), id, qs));
+  route('/' + p + '/:id', (id, qs) => k === 'estimate' ? estimateEditor(id, qs) : docEditor(tradeCfg(k), id, qs));
 });
 
 /* ---------- receipts & payments ---------- */
