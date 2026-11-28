@@ -4678,7 +4678,7 @@ function tplEditor(kind, doc, after) {
 /* ---------- template list page ---------- */
 route('/templates', () => {
   const s = DB.data.settings; s.tpl = s.tpl || {};
-  const qs = new URLSearchParams(location.hash.split('?')[1] || ''), q = qs.get('type');
+  const qs = new URLSearchParams(location.hash.split('?')[1] || ''), q = qs.get('t') || qs.get('type');
   page('Document Templates', `<div class="card pad"><p class="muted">Choose a document type to design its print / PDF layout. Changes show live on the right of the editor.</p>
     <div class="te-types">${TPL_TYPES.map(([k, l]) => { const t = getTpl(k); return `<button class="te-type" data-ty="${k}"><b>${l}</b><span class="muted sm">${t.layout === '80mm' ? '80mm thermal' : 'A4 · ' + (TE_STYLES.find(x => x[0] === (t.style || 'modern'))?.[1].split(' (')[0] || 'Modern')}${s.tpl[k] ? ' · customised' : ''}</span><span class="lnk sm">Edit template →</span></button>`; }).join('')}</div></div>`, '', [['Settings', '#/settings/company']]);
   $$('[data-ty]').forEach(b => b.onclick = () => tplEditor(b.dataset.ty, null, () => go('#/templates')));
@@ -4849,7 +4849,7 @@ route('/v/:kind/:id', (kind, id, qs) => {
   $$('#main [data-act]').forEach(b => b.onclick = () => {
     const a = b.dataset.act;
     if (a === 'tplA4' || a === 'tpl80') { const s = DB.data.settings; s.tpl = s.tpl || {}; s.tpl[kind] = Object.assign(s.tpl[kind] || {}, { layout: a === 'tplA4' ? 'A4' : '80mm' }); DB.save(); return go(location.hash); }
-    if (a === 'tplEdit') return go('#/templates?type=' + kind);
+    if (a === 'tplEdit') return go('#/templates?t=' + kind);
     runDocAction(kind, DB.get(T.key, id), a, b.dataset.arg);
   });
 });
