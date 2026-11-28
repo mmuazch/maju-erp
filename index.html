@@ -315,6 +315,63 @@ tr.voided td{color:#9aa5b1;text-decoration:line-through}tr.voided td.acts,tr.voi
 }
 @media (max-width:600px){ .grid2{grid-template-columns:1fr} .search{min-width:0;flex:1} }
 
+/* ---------- customers screen ---------- */
+.cu-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.cu-k{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;cursor:pointer;transition:.15s;font:inherit;color:inherit}
+.cu-k:hover{border-color:#c9d2db;box-shadow:0 4px 14px rgba(15,35,50,.06)}
+.cu-k.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.cu-ki{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;flex:none}
+.cu-ki svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cu-k b{display:block;font-size:22px;font-weight:650;line-height:1.15}.cu-k small{display:block;color:var(--muted);font-size:13.5px}.cu-k em{display:block;font-style:normal;font-size:12px;color:var(--muted)}
+.cu-k.g .cu-ki{background:#e7f6ec;color:var(--green)}.cu-k.g b{color:var(--green)}
+.cu-k.r .cu-ki{background:var(--red-soft);color:var(--red)}.cu-k.r b{color:var(--red)}
+.cu-k.b .cu-ki{background:#eef2ff;color:var(--blue)}
+.cu-k.a .cu-ki{background:#fef5e4;color:var(--amber)}
+.cu-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:#fafbfc}
+.cu-view select{border:0;background:transparent;font-size:16px;font-weight:600;padding:4px 6px;cursor:pointer;box-shadow:none!important}
+.cu-q{min-width:260px}
+.btn.icon-only{padding:0 10px;position:relative}
+.cu-dot{position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:#f97316}
+.cu-dd{position:relative}
+.cu-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:60;min-width:210px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(15,35,50,.16);padding:6px}
+.cu-menu.cu-pop{position:absolute;top:0;right:auto}
+.cu-menu button,.cu-menu a{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:0;background:none;border-radius:6px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;text-align:left}
+.cu-menu button:hover,.cu-menu a:hover{background:var(--line2)}
+.cu-menu .dng{color:var(--red)}.cu-menu .ic{width:16px;height:16px;color:var(--muted)}
+.cu-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px}.cu-chips:not(:empty){padding:10px 16px;border-bottom:1px solid var(--line)}
+.cu-chip{display:inline-flex;align-items:center;gap:6px;background:var(--acc-soft);color:var(--acc);border-radius:20px;padding:3px 6px 3px 12px;font-size:13px}
+.cu-chip button{border:0;background:none;color:inherit;cursor:pointer;font-size:16px;line-height:1;padding:0 4px}
+.cu-clear{border:0;background:none;color:var(--muted);cursor:pointer;font-size:13px;text-decoration:underline}
+.cu-bulk[hidden]{display:none}
+.cu-bulk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 16px;background:var(--acc-soft);border-bottom:1px solid var(--line)}
+.btn.sm0{height:30px;font-size:13px;padding:0 10px}
+.cu-tbl th{text-transform:uppercase;font-size:12px;letter-spacing:.5px}
+.cu-tbl th.srt{cursor:pointer;user-select:none}.cu-tbl th.srt:hover{color:var(--acc)}.cu-tbl th i{font-style:normal;font-size:10px;margin-left:4px}
+.cu-cb{width:36px}.cu-cb input{width:16px;height:16px;cursor:pointer}
+.cu-name{font-weight:600;color:var(--ink);cursor:pointer}.cu-name:hover{color:var(--acc)}
+.cu-off .cu-name{color:var(--muted)}
+.cu-st{border:0;border-radius:6px;padding:3px 10px;font-size:12.5px;font-weight:600;cursor:pointer}
+.cu-st.on{background:#dcf5e5;color:#16a34a}.cu-st.off{background:var(--red-soft);color:var(--red)}
+.cu-bal{color:var(--blue);font-weight:550}.cu-bal:hover{text-decoration:underline}
+.cu-lim{font-size:11.5px;color:var(--red)}
+.cu-act{white-space:nowrap}
+.cu-ib{width:32px;height:30px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;display:inline-grid;place-items:center;margin-left:4px;color:var(--muted)}
+.cu-ib:hover{color:var(--acc);border-color:var(--acc)}.cu-ib .ic{width:15px;height:15px}
+.cu-pg{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--line);font-size:13.5px}.cu-pg:empty{display:none}
+.cu-pg select{height:30px;min-height:30px;padding:0 6px}
+.cu-ov{justify-content:flex-end;align-items:stretch;padding:0}
+.cu-drawer{width:min(440px,100%);height:100%;background:#fff;display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(0,0,0,.18);animation:cuIn .2s ease}
+@keyframes cuIn{from{transform:translateX(40px);opacity:.4}}
+.cu-dbody{flex:1;overflow:auto;padding:18px 22px;display:flex;flex-direction:column;gap:12px}
+.cu-adv{align-self:flex-start;border:0;background:none;color:var(--blue);text-decoration:underline;cursor:pointer;padding:2px 0;font:inherit;font-size:14px}
+#cuAdvBox{display:flex;flex-direction:column;gap:12px}#cuAdvBox[hidden]{display:none}
+.cu-drawer .m-foot{gap:10px;background:#f4f5f7}
+.btn.cu-reset{background:#fdecec;color:#ef4444;border-color:#fdecec}
+.cu-sec{margin:16px 0 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:6px}
+.cu-sec:first-child{margin-top:0}
+.cu-warn{margin-top:12px;background:#fef5e4;color:var(--amber);border-radius:8px;padding:8px 12px;font-size:13.5px}
+@media (max-width:980px){.cu-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cu-q{min-width:0;flex:1}}
+@media print{.cu-kpis,.cu-bar,.cu-chips,.cu-bulk,.cu-pg,.cu-cb,.cu-act,.cu-act+th{display:none!important}}
 </style>
 </head>
 <body>
@@ -854,6 +911,12 @@ const ICONS = {
   truck: '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
   tax: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  filter: '<path d="M3 4h18l-7 8v6l-4 2v-8z"/>',
+  down: '<path d="m6 9 6 6 6-6"/>',
+  up: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
+  edit: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  dots: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+  copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
 };
 const icon = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[n] || ''}</svg>`;
 
@@ -966,7 +1029,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal()
 const opts = (list, sel, blank = '— Select —') => (blank !== null ? `<option value="">${blank}</option>` : '') +
   list.map(o => `<option value="${U.esc(o[0])}" ${String(o[0]) === String(sel ?? '') ? 'selected' : ''}>${U.esc(o[1])}</option>`).join('');
 const accOpts = (sel, list) => opts((list || leafAccounts()).map(a => [a.id, `${a.code} · ${a.name}`]), sel);
-const custOpts = sel => opts(DB.data.customers.slice().sort((a, b) => a.name.localeCompare(b.name)).map(c => [c.id, c.name]), sel);
+const custOpts = sel => opts(DB.data.customers.filter(c => (c.status || 'Active') === 'Active' || c.id === sel).slice().sort((a, b) => a.name.localeCompare(b.name)).map(c => [c.id, c.name]), sel);
 const suppOpts = sel => opts(DB.data.suppliers.slice().sort((a, b) => a.name.localeCompare(b.name)).map(c => [c.id, c.name]), sel);
 const itemOpts = sel => opts(DB.data.items.slice().sort((a, b) => a.name.localeCompare(b.name)).map(i => [i.id, `${i.code ? i.code + ' · ' : ''}${i.name}`]), sel);
 const whOpts = (sel, blank = null) => opts(DB.data.warehouses.filter(w => !curBranch() || w.branchId === curBranch() || w.id === sel).map(w => [w.id, w.name + (DB.data.branches.length > 1 && !curBranch() ? ' · ' + branchName(w.branchId) : '')]), sel, blank);
@@ -1110,8 +1173,363 @@ function partyPage(type) {
       ? 'This record has transactions and cannot be deleted' : null,
   });
 }
-route('/customers', () => partyPage('C'));
+route('/customers', () => customersPage());
 route('/suppliers', () => partyPage('S'));
+
+/* ---------------- Customers (full screen) ---------------- */
+const TAX_TYPES = ['Registered (Sales Tax)', 'Unregistered', 'Filer (Income Tax)', 'Non-Filer', 'Exempt'];
+const custActive = c => (c.status || 'Active') === 'Active';
+const CustState = { view: 'all', q: '', f: {}, sort: 'name', dir: 1, page: 1, size: 25, sel: new Set() };
+
+function custBalances() {
+  const m = {};
+  R.lines().forEach(l => { if (l.partyType === 'C') m[l.partyId] = (m[l.partyId] || 0) + l.debit - l.credit; });
+  return m;
+}
+function custOverdue(list) {
+  const today = U.today(), out = {};
+  list.forEach(c => {
+    let amt = 0;
+    Object.values(R.openDocs('C', c.id)).forEach(o => { if (o.open > 0 && U.daysBetween(o.doc.dueDate || U.addDays(o.doc.date, U.num(c.terms)), today) > 0) amt += o.open; });
+    if (amt > 0.005) out[c.id] = U.r2(amt);
+  });
+  return out;
+}
+function csvParse(text) {
+  const rows = []; let row = [], cur = '', q = false;
+  text = text.replace(/^﻿/, '');
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(cur); cur = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += ch;
+  }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim()));
+}
+function csvDownload(name, rows) {
+  const s = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + s], { type: 'text/csv;charset=utf-8' }));
+  a.download = name + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const CUST_COLS = [['code', 'Code'], ['name', 'Display Name'], ['company', 'Company Name'], ['contact', 'Contact Person'], ['mobile', 'Mobile'], ['phone', 'Phone'], ['email', 'Email'],
+  ['city', 'City'], ['address', 'Address'], ['taxType', 'Tax Type'], ['ntn', 'NTN / CNIC'], ['strn', 'STRN'], ['terms', 'Credit Terms (days)'], ['creditLimit', 'Credit Limit'],
+  ['opening', 'Opening Balance'], ['status', 'Status'], ['notes', 'Notes']];
+
+function customersPage() {
+  const S = CustState, list = () => DB.data.customers;
+  let bal = custBalances(), overdue = null;
+  const B = id => U.r2(bal[id] || 0);
+  const getOverdue = () => overdue || (overdue = custOverdue(list()));
+  const hasTx = r => Object.keys(DB.data).some(k => Array.isArray(DB.data[k]) && DB.data[k].some(d => d && (d.customerId === r.id || (d.lines || []).some(l => l.partyId === r.id))));
+  const refresh = () => { bal = custBalances(); overdue = null; draw(); };
+
+  const VIEWS = [['all', 'All Customers'], ['active', 'Active Customers'], ['inactive', 'In-Active Customers'], ['balance', 'Customers With Balance'], ['overdue', 'Overdue Customers'], ['limit', 'Over Credit Limit'], ['nophone', 'Missing Mobile / Phone']];
+  const FLABEL = { name: 'Display Name', company: 'Company', email: 'Email', phone: 'Phone', address: 'Address', taxType: 'Tax Type', notes: 'Notes', city: 'City', balFrom: 'Balance ≥', balTo: 'Balance ≤' };
+  const has = (v, s) => String(v || '').toLowerCase().includes(String(s).toLowerCase());
+
+  function rowsNow() {
+    let rows = list().slice();
+    const v = S.view, f = S.f;
+    if (v === 'active') rows = rows.filter(custActive);
+    if (v === 'inactive') rows = rows.filter(r => !custActive(r));
+    if (v === 'balance') rows = rows.filter(r => Math.abs(B(r.id)) > 0.005);
+    if (v === 'overdue') { const o = getOverdue(); rows = rows.filter(r => o[r.id]); }
+    if (v === 'limit') rows = rows.filter(r => U.num(r.creditLimit) > 0 && B(r.id) > U.num(r.creditLimit));
+    if (v === 'nophone') rows = rows.filter(r => !r.mobile && !r.phone);
+    if (S.q) { const t = S.q.toLowerCase(); rows = rows.filter(r => [r.code, r.name, r.company, r.contact, r.mobile, r.phone, r.email, r.city, r.ntn].some(x => has(x, t))); }
+    if (f.name) rows = rows.filter(r => has(r.name, f.name));
+    if (f.company) rows = rows.filter(r => has(r.company, f.company));
+    if (f.email) rows = rows.filter(r => has(r.email, f.email));
+    if (f.phone) { const d = f.phone.replace(/\D/g, ''); rows = rows.filter(r => [r.mobile, r.phone].some(x => d ? String(x || '').replace(/\D/g, '').includes(d) : has(x, f.phone))); }
+    if (f.address) rows = rows.filter(r => has(r.address, f.address));
+    if (f.city) rows = rows.filter(r => has(r.city, f.city));
+    if (f.taxType) rows = rows.filter(r => r.taxType === f.taxType);
+    if (f.notes) rows = rows.filter(r => has(r.notes, f.notes));
+    if (f.balFrom !== undefined && f.balFrom !== '') rows = rows.filter(r => B(r.id) >= U.num(f.balFrom));
+    if (f.balTo !== undefined && f.balTo !== '') rows = rows.filter(r => B(r.id) <= U.num(f.balTo));
+    const key = { name: r => r.name.toLowerCase(), mobile: r => r.mobile || r.phone || '', city: r => (r.city || '').toLowerCase(), status: r => custActive(r) ? 0 : 1, balance: r => B(r.id), code: r => r.code || '' }[S.sort];
+    rows.sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : 0) * S.dir; });
+    return rows;
+  }
+
+  page('Customers', `
+    <div class="cu-kpis" id="cuK"></div>
+    <div class="card">
+      <div class="cu-bar">
+        <div class="cu-view"><select id="cuView">${VIEWS.map(v => `<option value="${v[0]}">${v[1]}</option>`).join('')}</select></div>
+        <div class="search cu-q">${icon('search')}<input id="cuQ" placeholder="Name, mobile, code, city… ( / )"></div>
+        <span class="sp"></span>
+        <button class="btn icon-only" id="cuFilter" title="Search customers">${icon('filter')}<i class="cu-dot" id="cuDot" hidden></i></button>
+        <button class="btn primary" id="cuNew" title="New customer">${icon('plus')} New</button>
+        <div class="cu-dd"><button class="btn" id="cuMore">More ${icon('down')}</button>
+          <div class="cu-menu" id="cuMoreMenu" hidden>
+            <button data-m="import">${icon('up')} Import Customers</button>
+            <button data-m="export">${icon('dl')} Export Customers</button>
+            <button data-m="template">${icon('dl')} Download Import Template</button>
+            <button data-m="print">${icon('print')} Print List</button>
+          </div></div>
+      </div>
+      <div class="cu-chips" id="cuChips"></div>
+      <div class="cu-bulk" id="cuBulk" hidden></div>
+      <div id="cuList"></div>
+      <div class="cu-pg" id="cuPg"></div>
+    </div>
+    <input type="file" id="cuFile" accept=".csv,text/csv" hidden>`,
+    '', [['Sales', '#/invoices']]);
+
+  function kpis() {
+    const all = list(), act = all.filter(custActive).length, rec = U.sum(all, r => Math.max(0, B(r.id))), withBal = all.filter(r => B(r.id) > 0.005).length;
+    const o = getOverdue(), ovAmt = U.sum(Object.values(o), x => x);
+    const card = (v, cls, ic, num, lab, sub) => `<button class="cu-k ${cls} ${S.view === v ? 'on' : ''}" data-v="${v}"><span class="cu-ki">${ic}</span><span><b>${num}</b><small>${lab}</small>${sub ? `<em>${sub}</em>` : ''}</span></button>`;
+    $('#cuK').innerHTML =
+      card('active', 'g', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>', act, 'Active') +
+      card('inactive', 'r', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>', all.length - act, 'In-Active') +
+      card('balance', 'b', icon('bank'), U.money(rec), 'Total Receivable', `${withBal} customers`) +
+      card('overdue', 'a', icon('tax'), U.money(ovAmt), 'Overdue', `${Object.keys(o).length} customers`);
+    $$('#cuK [data-v]').forEach(b => b.onclick = () => { S.view = S.view === b.dataset.v ? 'all' : b.dataset.v; S.page = 1; draw(); });
+  }
+
+  function chips() {
+    const ent = Object.entries(S.f).filter(([, v]) => v !== '' && v !== undefined);
+    $('#cuDot').hidden = !ent.length;
+    $('#cuChips').innerHTML = ent.length ? ent.map(([k, v]) => `<span class="cu-chip">${FLABEL[k]}: <b>${U.esc(v)}</b><button data-k="${k}" title="Remove">×</button></span>`).join('') + `<button class="cu-clear" id="cuClr">Clear all</button>` : '';
+    $$('#cuChips [data-k]').forEach(b => b.onclick = () => { delete S.f[b.dataset.k]; S.page = 1; draw(); });
+    if (ent.length) $('#cuClr').onclick = () => { S.f = {}; S.page = 1; draw(); };
+  }
+
+  function draw() {
+    kpis(); chips();
+    $('#cuView').value = S.view;
+    const rows = rowsNow(), n = rows.length, pages = Math.max(1, Math.ceil(n / S.size));
+    if (S.page > pages) S.page = pages;
+    const start = (S.page - 1) * S.size, vis = rows.slice(start, start + S.size);
+    const allSel = vis.length && vis.every(r => S.sel.has(r.id));
+    const th = (k, l, cls = '') => `<th class="${cls} srt" data-s="${k}">${l}${S.sort === k ? `<i>${S.dir > 0 ? '▲' : '▼'}</i>` : ''}</th>`;
+    const o = S.view === 'overdue' ? getOverdue() : null;
+    $('#cuList').innerHTML = !n ? `<div class="empty">${list().length ? 'No customers match these filters.' : 'No customers yet. Click <b>New</b> to add one, or <b>More → Import Customers</b> to bring in a list.'}</div>` : `
+      <div class="tbl-wrap"><table class="tbl cu-tbl"><thead><tr>
+        <th class="cu-cb"><input type="checkbox" id="cuAll" ${allSel ? 'checked' : ''}></th>
+        ${th('name', 'Name')}${th('mobile', 'Mobile')}${th('city', 'City')}${th('status', 'Status')}${th('balance', o ? 'Overdue / Balance' : 'Balance', 'num')}<th class="num">Actions</th>
+      </tr></thead><tbody>${vis.map(r => {
+        const b = B(r.id), lim = U.num(r.creditLimit), over = lim > 0 && b > lim;
+        return `<tr data-id="${r.id}" class="${custActive(r) ? '' : 'cu-off'}">
+          <td class="cu-cb"><input type="checkbox" data-sel ${S.sel.has(r.id) ? 'checked' : ''}></td>
+          <td><a class="cu-name" data-a="edit">${U.esc(r.name)}</a><div class="muted sm">${[r.code, r.company].filter(Boolean).map(U.esc).join(' · ')}</div></td>
+          <td>${r.mobile || r.phone ? `<a class="lnk" href="tel:${U.esc(r.mobile || r.phone)}">${U.esc(r.mobile || r.phone)}</a>` : '<span class="muted">—</span>'}</td>
+          <td>${U.esc(r.city || '')}</td>
+          <td><button class="cu-st ${custActive(r) ? 'on' : 'off'}" data-a="toggle" title="Click to mark ${custActive(r) ? 'In-Active' : 'Active'}">${custActive(r) ? 'Active' : 'In-Active'}</button></td>
+          <td class="num"><a class="cu-bal ${b < 0 ? 'neg' : ''}" href="#/reports/customer-ledger?id=${r.id}" title="Open statement">${o ? `<b class="neg">${U.money(o[r.id])}</b> / ` : ''}${U.money(b)}</a>${over ? `<div class="cu-lim">Over limit ${U.money(lim)}</div>` : ''}</td>
+          <td class="num cu-act"><button class="cu-ib" data-a="edit" title="Edit">${icon('edit')}</button><button class="cu-ib" data-a="menu" title="More actions">${icon('dots')}</button></td></tr>`;
+      }).join('')}</tbody>
+      <tfoot><tr><td></td><td colspan="4"><b>Total (${n} customers)</b></td><td class="num"><b>${U.money(U.sum(rows, r => B(r.id)))}</b></td><td></td></tr></tfoot></table></div>`;
+    $('#cuPg').innerHTML = n ? `<span class="muted">Showing ${start + 1}–${Math.min(n, start + S.size)} of ${n}</span><span class="sp"></span>
+      <label class="muted">Rows <select id="cuSize">${[25, 50, 100, 250].map(s => `<option ${s === S.size ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
+      <button class="btn sm0" data-p="${S.page - 1}" ${S.page <= 1 ? 'disabled' : ''}>‹ Prev</button><span>Page ${S.page} / ${pages}</span><button class="btn sm0" data-p="${S.page + 1}" ${S.page >= pages ? 'disabled' : ''}>Next ›</button>` : '';
+    $$('#cuPg [data-p]').forEach(b => b.onclick = () => { S.page = +b.dataset.p; draw(); $('#cuList').scrollIntoView({ block: 'nearest' }); });
+    if ($('#cuSize')) $('#cuSize').onchange = e => { S.size = +e.target.value; S.page = 1; draw(); };
+    $$('#cuList th[data-s]').forEach(t => t.onclick = () => { if (S.sort === t.dataset.s) S.dir = -S.dir; else { S.sort = t.dataset.s; S.dir = t.dataset.s === 'balance' ? -1 : 1; } draw(); });
+    if ($('#cuAll')) $('#cuAll').onchange = e => { vis.forEach(r => e.target.checked ? S.sel.add(r.id) : S.sel.delete(r.id)); draw(); };
+    bulk();
+  }
+
+  function bulk() {
+    S.sel.forEach(id => { if (!DB.get('customers', id)) S.sel.delete(id); });
+    const n = S.sel.size, el = $('#cuBulk');
+    el.hidden = !n;
+    if (!n) return;
+    el.innerHTML = `<b>${n} selected</b><button class="btn sm0" data-b="active">Mark Active</button><button class="btn sm0" data-b="inactive">Mark In-Active</button><button class="btn sm0" data-b="export">${icon('dl')} Export</button><button class="btn sm0 danger ghost" data-b="delete">${icon('trash')} Delete</button><span class="sp"></span><button class="cu-clear" data-b="none">Clear selection</button>`;
+    $$('[data-b]', el).forEach(b => b.onclick = () => {
+      const sel = list().filter(c => S.sel.has(c.id)), k = b.dataset.b;
+      if (k === 'none') { S.sel.clear(); return draw(); }
+      if (k === 'export') return exportRows(sel, 'customers-selected');
+      if (k === 'active' || k === 'inactive') { sel.forEach(c => c.status = k === 'active' ? 'Active' : 'Inactive'); DB.save(); toast(`${sel.length} customers marked ${k === 'active' ? 'Active' : 'In-Active'}`); return draw(); }
+      if (k === 'delete') {
+        const ok = sel.filter(c => !hasTx(c)), kept = sel.length - ok.length;
+        if (!ok.length) return toast('Selected customers all have transactions and cannot be deleted. Mark them In-Active instead.', 'err');
+        confirmBox(`Delete ${ok.length} customer(s)?${kept ? ` ${kept} with transactions will be kept.` : ''}`, () => {
+          const ids = new Set(ok.map(c => c.id)); DB.data.customers = list().filter(c => !ids.has(c.id)); DB.save(); S.sel.clear(); toast(`${ok.length} deleted`); refresh();
+        });
+      }
+    });
+  }
+
+  function exportRows(rows, name) {
+    csvDownload(name + '-' + U.today(), [CUST_COLS.map(c => c[1]).concat('Balance')].concat(rows.map(r => CUST_COLS.map(([k]) => k === 'status' ? (custActive(r) ? 'Active' : 'Inactive') : r[k] ?? '').concat(U.r2(B(r.id))))));
+    toast(`${rows.length} customers exported`);
+  }
+
+  function rowMenu(btn, r) {
+    closeMenus();
+    const m = document.createElement('div'); m.className = 'cu-menu cu-pop';
+    m.innerHTML = `<a href="#/reports/customer-ledger?id=${r.id}">${icon('book')} Customer Statement</a>
+      <a href="#/invoices/new?party=${r.id}">${icon('plus')} New Invoice</a>
+      <a href="#/estimates/new?party=${r.id}">${icon('plus')} New Estimate</a>
+      <a href="#/receipts?new=${r.id}">${icon('bank')} Receive Payment</a>
+      <button data-x="dup">${icon('copy')} Duplicate</button>
+      <button data-x="toggle">${custActive(r) ? 'Mark In-Active' : 'Mark Active'}</button>
+      <button data-x="del" class="dng">${icon('trash')} Delete</button>`;
+    document.body.appendChild(m);
+    const rc = btn.getBoundingClientRect();
+    m.style.top = Math.min(rc.bottom + 4, innerHeight - m.offsetHeight - 8) + scrollY + 'px';
+    m.style.left = Math.max(8, rc.right - m.offsetWidth) + 'px';
+    $$('[data-x]', m).forEach(b => b.onclick = () => {
+      closeMenus();
+      if (b.dataset.x === 'toggle') return toggle(r);
+      if (b.dataset.x === 'dup') { const c = Object.assign({}, r); delete c.id; delete c.code; c.opening = 0; c.name = r.name + ' (copy)'; return edit(c, true); }
+      if (hasTx(r)) return toast('This customer has transactions and cannot be deleted. Mark In-Active instead.', 'err');
+      confirmBox(`Delete customer "${r.name}"?`, () => { DB.remove('customers', r.id); S.sel.delete(r.id); toast('Deleted'); refresh(); });
+    });
+  }
+  const closeMenus = () => { $$('.cu-pop').forEach(x => x.remove()); const mm = $('#cuMoreMenu'); if (mm) mm.hidden = true; };
+  function toggle(r) { r.status = custActive(r) ? 'Inactive' : 'Active'; DB.save(); toast(`${r.name} is now ${custActive(r) ? 'Active' : 'In-Active'}`); draw(); }
+
+  /* ----- search drawer ----- */
+  function drawer() {
+    const f = S.f, adv = ['address', 'taxType', 'notes', 'city', 'balFrom', 'balTo'].some(k => f[k]);
+    const inp = (k, l, t = 'text') => `<div class="fld"><label>${l}</label><input name="${k}" type="${t}" ${t === 'number' ? 'step="any"' : ''} placeholder="${l}" value="${U.esc(f[k] ?? '')}"></div>`;
+    $('#modalRoot').innerHTML = `<div class="overlay cu-ov"><aside class="cu-drawer" role="dialog">
+      <div class="m-head"><h3>Search Customers</h3><button class="icon-btn" data-close>${icon('x')}</button></div>
+      <form class="cu-dbody" id="cuSF">
+        ${inp('name', 'Display Name')}${inp('company', 'Company Name')}${inp('email', 'Email')}${inp('phone', 'Phone / Mobile')}
+        <button type="button" class="cu-adv" id="cuAdv">${adv ? 'Hide' : 'Advance'} Filters</button>
+        <div id="cuAdvBox" ${adv ? '' : 'hidden'}>
+          ${inp('address', 'Address')}${inp('city', 'City')}
+          <div class="fld"><label>Tax Type</label><select name="taxType">${opts(TAX_TYPES.map(t => [t, t]), f.taxType, 'Tax Type')}</select></div>
+          ${inp('notes', 'Notes')}
+          <div class="grid2">${inp('balFrom', 'Balance from', 'number')}${inp('balTo', 'Balance to', 'number')}</div>
+        </div>
+        <button hidden></button>
+      </form>
+      <div class="m-foot"><span class="sp"></span><button class="btn primary" id="cuApply">Apply</button><button class="btn cu-reset" id="cuReset">Reset</button></div>
+    </aside></div>`;
+    $$('#modalRoot [data-close]').forEach(b => b.onclick = closeModal);
+    $('#modalRoot .overlay').addEventListener('mousedown', e => { if (e.target.classList.contains('overlay')) closeModal(); });
+    $('#cuAdv').onclick = () => { const bx = $('#cuAdvBox'); bx.hidden = !bx.hidden; $('#cuAdv').textContent = (bx.hidden ? 'Advance' : 'Hide') + ' Filters'; };
+    const apply = () => { const v = readForm($('#cuSF')); S.f = {}; Object.entries(v).forEach(([k, x]) => { if (x !== '') S.f[k] = x; }); S.page = 1; closeModal(); draw(); };
+    $('#cuSF').onsubmit = e => { e.preventDefault(); apply(); };
+    $('#cuApply').onclick = apply;
+    $('#cuReset').onclick = () => { S.f = {}; S.page = 1; closeModal(); draw(); };
+    setTimeout(() => $('#cuSF input')?.focus(), 30);
+  }
+
+  /* ----- new / edit form ----- */
+  function edit(rec, asCopy) {
+    const isNew = !rec || asCopy;
+    rec = rec ? Object.assign({}, rec) : { status: 'Active', terms: '' };
+    const F = (name, label, o = {}) => field(Object.assign({ name, label }, o), rec[name]);
+    const m = modal(isNew ? 'New Customer' : 'Edit Customer', `<form id="cuForm">
+      <h4 class="cu-sec">Basic details</h4><div class="grid2">
+        ${F('name', 'Display Name', { required: true })}${F('company', 'Company Name')}
+        ${F('contact', 'Contact Person')}${F('code', 'Customer Code', { placeholder: 'Auto' })}
+        ${F('mobile', 'Mobile', { type: 'tel', placeholder: '03xx-xxxxxxx' })}${F('phone', 'Phone', { type: 'tel' })}
+        ${F('email', 'Email', { type: 'email' })}${F('status', 'Status', { type: 'select', options: v => opts([['Active', 'Active'], ['Inactive', 'In-Active']], v || 'Active', null) })}
+      </div>
+      <h4 class="cu-sec">Address</h4><div class="grid2">${F('city', 'City', { list: 'cuCities' })}${F('address', 'Address', { type: 'textarea' })}</div>
+      <h4 class="cu-sec">Tax &amp; credit</h4><div class="grid2">
+        ${F('taxType', 'Tax Type', { type: 'select', options: v => opts(TAX_TYPES.map(t => [t, t]), v) })}${F('ntn', 'NTN / CNIC')}
+        ${F('strn', 'STRN')}${F('terms', 'Credit Terms (days)', { type: 'number', hint: 'Leave empty for cash customers' })}
+        ${F('creditLimit', 'Credit Limit', { type: 'number', hint: 'Flags the customer when the balance goes above this' })}
+        ${F('opening', 'Opening Balance', { type: 'number', hint: 'Amount the customer owed you on the opening date' })}
+      </div>
+      <h4 class="cu-sec">Notes</h4>${field({ name: 'notes', label: 'Notes', type: 'textarea', wide: true }, rec.notes)}
+      <datalist id="cuCities">${[...new Set(list().map(c => c.city).filter(Boolean))].sort().map(c => `<option value="${U.esc(c)}">`).join('')}</datalist>
+      <button hidden></button></form><div id="cuDup" class="cu-warn" hidden></div>`,
+      `${!isNew ? `<button class="btn danger ghost" id="cuDel">${icon('trash')} Delete</button>` : ''}<span class="sp"></span><button class="btn" data-close>Cancel</button>${isNew ? '<button class="btn" id="cuSaveNew">Save &amp; New</button>' : ''}<button class="btn primary" id="cuSave">Save</button>`, true);
+    const form = $('#cuForm', m);
+    const dupCheck = () => {
+      const v = readForm(form), d = $('#cuDup'), norm = s => String(s || '').replace(/\D/g, '');
+      const hit = list().filter(c => c.id !== rec.id && ((v.name && c.name.trim().toLowerCase() === v.name.toLowerCase()) || (norm(v.mobile).length >= 7 && [c.mobile, c.phone].some(x => norm(x) === norm(v.mobile)))));
+      d.hidden = !hit.length;
+      d.innerHTML = hit.length ? `Possible duplicate: ${hit.slice(0, 3).map(c => `<b>${U.esc(c.name)}</b> (${U.esc(c.code || '')} ${U.esc(c.mobile || c.phone || '')})`).join(', ')}` : '';
+    };
+    form.name.addEventListener('blur', dupCheck); form.mobile.addEventListener('blur', dupCheck);
+    const save = again => {
+      const v = readForm(form);
+      if (!v.name) return toast('Display Name is required', 'err');
+      if (v.email && !/^\S+@\S+\.\S+$/.test(v.email)) return toast('Email address is not valid', 'err');
+      ['terms', 'creditLimit', 'opening'].forEach(k => v[k] = v[k] === '' ? '' : U.num(v[k]));
+      const out = Object.assign(rec, v);
+      if (asCopy) delete out.id;
+      const err = uniqueCode('customers', out); if (err) return toast(err, 'err');
+      if (!out.code) out.code = autoCode('customers', 'C-');
+      DB.upsert('customers', out); toast('Customer saved'); refresh();
+      if (again) edit(); else closeModal();
+    };
+    form.onsubmit = e => { e.preventDefault(); save(); };
+    $('#cuSave', m).onclick = () => save();
+    if (isNew) $('#cuSaveNew', m).onclick = () => save(true);
+    if (!isNew) $('#cuDel', m).onclick = () => {
+      if (hasTx(rec)) return toast('This customer has transactions and cannot be deleted. Mark In-Active instead.', 'err');
+      confirmBox(`Delete customer "${rec.name}"?`, () => { DB.remove('customers', rec.id); toast('Deleted'); refresh(); });
+    };
+  }
+
+  /* ----- import ----- */
+  function importFile(file) {
+    const rd = new FileReader();
+    rd.onload = () => {
+      const rows = csvParse(String(rd.result));
+      if (rows.length < 2) return toast('The file has no customer rows', 'err');
+      const norm = s => String(s).toLowerCase().replace(/[^a-z]/g, '');
+      const alias = { displayname: 'name', name: 'name', customername: 'name', customer: 'name', companyname: 'company', company: 'company', contactperson: 'contact', contact: 'contact', mobile: 'mobile', cell: 'mobile', phone: 'phone', email: 'email', city: 'city', address: 'address', taxtype: 'taxType', ntn: 'ntn', ntncnic: 'ntn', cnic: 'ntn', strn: 'strn', credittermsdays: 'terms', creditterms: 'terms', terms: 'terms', creditlimit: 'creditLimit', openingbalance: 'opening', opening: 'opening', status: 'status', notes: 'notes', code: 'code', customercode: 'code' };
+      const map = rows[0].map(h => alias[norm(h)] || null);
+      if (!map.includes('name')) return toast('The file needs a "Display Name" column. Download the import template to see the format.', 'err');
+      let add = [], upd = [], skip = 0;
+      rows.slice(1).forEach(r => {
+        const o = {}; map.forEach((k, i) => { if (k && r[i] !== undefined) o[k] = r[i].trim(); });
+        if (!o.name) return skip++;
+        ['terms', 'creditLimit', 'opening'].forEach(k => { if (k in o) o[k] = o[k] === '' ? '' : U.num(o[k]); });
+        if ('status' in o) o.status = /^in/i.test(o.status) ? 'Inactive' : 'Active';
+        const ex = (o.code && list().find(c => c.code === o.code)) || list().find(c => c.name.trim().toLowerCase() === o.name.toLowerCase());
+        if (ex) upd.push([ex, o]); else add.push(o);
+      });
+      const mm = modal('Import Customers', `<p><b>${add.length}</b> new customers will be added and <b>${upd.length}</b> existing customers (matched by code or name) will be updated.${skip ? ` ${skip} rows without a name will be skipped.` : ''}</p>`,
+        `<span class="sp"></span><button class="btn" data-close>Cancel</button><button class="btn primary" id="cuImpGo">Import</button>`);
+      $('#cuImpGo', mm).onclick = () => {
+        upd.forEach(([ex, o]) => Object.keys(o).forEach(k => { if (o[k] !== '' || k === 'notes') ex[k] = o[k]; }));
+        add.forEach(o => { o.id = U.uid(); o.createdAt = Date.now(); if (!o.status) o.status = 'Active'; if (!o.code || list().some(c => c.code === o.code)) o.code = autoCode('customers', 'C-'); list().push(o); });
+        DB.save(); closeModal(); toast(`Imported: ${add.length} added, ${upd.length} updated`); refresh();
+      };
+    };
+    rd.readAsText(file);
+  }
+
+  /* ----- wiring ----- */
+  $('#cuView').onchange = e => { S.view = e.target.value; S.page = 1; draw(); };
+  const qi = $('#cuQ'); qi.value = S.q;
+  let tmr; qi.oninput = () => { clearTimeout(tmr); tmr = setTimeout(() => { S.q = qi.value.trim(); S.page = 1; draw(); }, 150); };
+  $('#cuFilter').onclick = drawer;
+  $('#cuNew').onclick = () => edit();
+  $('#cuMore').onclick = e => { e.stopPropagation(); const mm = $('#cuMoreMenu'); const was = mm.hidden; closeMenus(); mm.hidden = !was; };
+  $$('#cuMoreMenu [data-m]').forEach(b => b.onclick = () => {
+    closeMenus();
+    const k = b.dataset.m;
+    if (k === 'import') { $('#cuFile').value = ''; $('#cuFile').click(); }
+    if (k === 'export') exportRows(rowsNow(), 'customers');
+    if (k === 'template') csvDownload('customer-import-template', [CUST_COLS.map(c => c[1]), ['', 'Ali Traders', 'Ali Traders (Pvt) Ltd', 'Ali Khan', '0300-1234567', '042-111222333', 'ali@example.com', 'Lahore', 'Main Boulevard, Gulberg', 'Registered (Sales Tax)', '1234567-8', '', 30, 500000, 0, 'Active', '']]);
+    if (k === 'print') { const old = S.size, oldP = S.page; S.size = 1e9; S.page = 1; draw(); setTimeout(() => { print(); S.size = old; S.page = oldP; draw(); }, 50); }
+  });
+  $('#cuFile').onchange = e => { if (e.target.files[0]) importFile(e.target.files[0]); };
+  $('#cuList').addEventListener('click', e => {
+    const tr = e.target.closest('tr[data-id]'); if (!tr) return;
+    const r = DB.get('customers', tr.dataset.id);
+    if (e.target.matches('[data-sel]')) { e.target.checked ? S.sel.add(r.id) : S.sel.delete(r.id); return bulk(); }
+    const a = e.target.closest('[data-a]');
+    if (a) { e.preventDefault(); e.stopPropagation(); if (a.dataset.a === 'edit') edit(r); if (a.dataset.a === 'toggle') toggle(r); if (a.dataset.a === 'menu') rowMenu(a, r); return; }
+    if (!e.target.closest('a,button,input')) edit(r);
+  });
+  document.addEventListener('click', function off(e) { if (!$('#cuList')) return document.removeEventListener('click', off); if (!e.target.closest('.cu-menu,#cuMore,[data-a=menu]')) closeMenus(); });
+  document.addEventListener('keydown', function key(e) {
+    if (!$('#cuQ')) return document.removeEventListener('keydown', key);
+    if ((e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) || (e.ctrlKey && e.key === '/')) { e.preventDefault(); $('#cuQ').focus(); }
+    if (e.key === 'Escape') closeMenus();
+  });
+  window.addEventListener('hashchange', () => $$('.cu-pop').forEach(x => x.remove()), { once: true });
+  draw();
+}
 
 /* ---------------- Items ---------------- */
 route('/items', () => {
