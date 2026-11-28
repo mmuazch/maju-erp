@@ -371,6 +371,56 @@ tr.voided td{color:#9aa5b1;text-decoration:line-through}tr.voided td.acts,tr.voi
 .cu-sec:first-child{margin-top:0}
 .cu-warn{margin-top:12px;background:#fef5e4;color:var(--amber);border-radius:8px;padding:8px 12px;font-size:13.5px}
 @media (max-width:980px){.cu-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cu-q{min-width:0;flex:1}}
+
+.cu-who{display:flex;align-items:center;gap:10px}
+.cu-av{width:34px;height:34px;border-radius:50%;flex:none;display:inline-grid;place-items:center;background:var(--acc-soft);color:var(--acc);font-size:12.5px;font-weight:700;object-fit:cover}
+.cf-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+.cf-main{padding:0}
+.cf-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.cf-head h2{margin:0;font-size:19px;font-weight:600}
+.cf-back{font-size:22px;line-height:1;color:var(--muted)}.cf-back:hover{color:var(--acc)}
+.cf-sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;color:var(--muted)}
+.cf-sw input{display:none}.cf-sw i{width:36px;height:20px;border-radius:20px;background:#cbd5e1;position:relative;transition:.2s}
+.cf-sw i:after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.cf-sw input:checked+i{background:var(--green)}.cf-sw input:checked+i:after{left:18px}
+.cf-type{padding:12px 20px;border-bottom:1px solid var(--line)}
+.cf-type .cf-row{margin:0}
+.cf-radios{display:flex;gap:24px}.cf-radios label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:15px}
+.cf-radios input{width:18px;height:18px;accent-color:var(--acc)}
+.cf-top{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;padding:16px 20px}
+.cf-fields{display:flex;flex-direction:column;gap:12px}.cf-fields .fld[hidden]{display:none}
+label.req,.cf-row label.req{color:#e0533d}
+.cf-img{border:2px dashed #cbd5e1;border-radius:10px;display:grid;place-items:center;text-align:center;padding:16px;cursor:pointer;min-height:220px;align-self:center;position:relative;transition:.15s}
+.cf-img:hover,.cf-img.drag{border-color:var(--acc);background:var(--acc-soft)}
+.cf-img p{margin:12px 0 4px;font-size:14px}.cf-img small{color:var(--muted);font-size:12px}
+.cf-upic{width:52px;height:52px;border-radius:10px;background:var(--line2);display:inline-grid;place-items:center}.cf-upic .ic{width:24px;height:24px}
+.cf-img img{max-width:200px;max-height:200px;border-radius:10px;display:block}
+.cf-imgx{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center}.cf-imgx .ic{width:14px}
+.cf-coa{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px 16px;border-bottom:1px solid var(--line)}
+.cf-pad{margin:12px 20px 0}
+.cf-tabs{display:flex;gap:4px;padding:0 12px;border-bottom:1px solid var(--line);overflow-x:auto}
+.cf-tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:12px 18px 10px;cursor:pointer;color:var(--muted);font:inherit;font-size:14.5px;border-bottom:3px solid transparent;white-space:nowrap}
+.cf-tabs button .ic{width:20px;height:20px}
+.cf-tabs button.on{color:var(--acc);border-bottom-color:var(--acc)}
+.cf-pane{padding:20px;display:flex;flex-direction:column;gap:12px}.cf-pane[hidden]{display:none}
+.cf-row{display:grid;grid-template-columns:200px minmax(0,1fr);align-items:center;gap:12px}
+.cf-row>label{font-size:14.5px;color:var(--ink)}
+.cf-bal{display:flex}.cf-bal input{flex:1;border-top-right-radius:0;border-bottom-right-radius:0;text-align:right}
+.cf-side{position:relative}
+.cf-side>button{height:100%;min-height:38px;border:0;background:var(--blue,#1d74d0);color:#fff;padding:0 14px;border-radius:0 8px 8px 0;cursor:pointer;display:flex;align-items:center;gap:6px;font-weight:600}
+.cf-side>button .ic{width:14px}
+.cf-side .cu-menu{min-width:240px}.cf-side .cu-menu small{color:var(--muted);margin-left:auto;font-size:12px}
+.cf-side-col{display:flex;flex-direction:column;gap:16px}.cf-side-col .card{margin:0}
+.cf-box{padding:16px 18px}.cf-box h3{margin:0 0 14px;font-size:16px;font-weight:600;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.cf-shiphead{display:flex;align-items:center;justify-content:space-between}.cf-shiphead h3{border:0;padding:0;margin:0}
+.cf-same{display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--muted)}.cf-same input{width:18px;height:18px;accent-color:var(--acc)}
+#cfShip{margin-top:14px}#cfShip[hidden]{display:none}
+.cf-addr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cf-addr .full{grid-column:1/-1}.cf-addr input,.cf-addr select{width:100%}
+.cf-addr .cf-state select,.cf-addr .cf-state input{width:100%}.cf-addr input:disabled{background:#eef0f3}
+.cf-foot{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;margin-top:16px;padding:12px 16px;background:rgba(255,255,255,.95);backdrop-filter:blur(4px);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 -6px 20px rgba(15,35,50,.06)}
+.cf-err{border-color:#e0533d!important;box-shadow:0 0 0 3px rgba(224,83,61,.15)!important}
+@media (max-width:1100px){.cf-grid{grid-template-columns:1fr}}
+@media (max-width:700px){.cf-top{grid-template-columns:1fr}.cf-coa{grid-template-columns:1fr}.cf-row{grid-template-columns:1fr;gap:4px}}
 @media print{.cu-kpis,.cu-bar,.cu-chips,.cu-bulk,.cu-pg,.cu-cb,.cu-act,.cu-act+th{display:none!important}}
 </style>
 </head>
@@ -608,8 +658,10 @@ const Ledger = {
     const ev = (date, order, doc, fn, br) => events.push({ date: date || OD, order, t: doc.createdAt || 0, fn: () => { curB = br || doc.branchId || DB0; fn(); } });
     const list = k => (db[k] || []).filter(d => !d.void);
 
+    const arOf = {}; db.customers.forEach(c => { if (c.arAccountId && c.arAccountId !== K.ar && db.accounts.some(a => a.id === c.arAccountId && !a.isGroup)) arOf[c.id] = c.arAccountId; });
     const post = (h, ls) => {
       ls.forEach(l => {
+        if (l.pt === 'C' && l.a === K.ar && arOf[l.pid]) l = Object.assign({}, l, { a: arOf[l.pid] });
         const dr = U.r2(U.num(l.dr)), cr = U.r2(U.num(l.cr));
         if (!l.a || (Math.abs(dr) < 0.005 && Math.abs(cr) < 0.005)) return;
         lines.push({ date: h.date, no: h.no, type: h.type, docId: h.docId, route: h.route, memo: l.memo || h.memo || '', accountId: l.a, debit: dr, credit: cr, partyType: l.pt || '', partyId: l.pid || '', projectId: l.prj || h.projectId || '', branchId: l.br || curB });
@@ -628,8 +680,8 @@ const Ledger = {
     const incAcc = id => item(id)?.incomeAccountId || (isStock(id) ? K.sales : K.serviceRevenue);
 
     // ---------- opening balances ----------
-    db.customers.forEach(c => { const v = U.num(c.opening); if (v) ev(OD, 0, c, () => post(
-      { date: OD, no: 'OPENING', type: 'Opening', docId: c.id, route: '#/customers', memo: 'Opening balance — ' + c.name },
+    db.customers.forEach(c => { const v = U.num(c.opening), D = c.openingDate || OD; if (v) ev(D, 0, c, () => post(
+      { date: D, no: 'OPENING', type: 'Opening', docId: c.id, route: '#/customers/' + c.id, memo: 'Opening balance — ' + c.name },
       [{ a: K.ar, dr: v > 0 ? v : 0, cr: v < 0 ? -v : 0, pt: 'C', pid: c.id }, { a: K.openingEquity, dr: v < 0 ? -v : 0, cr: v > 0 ? v : 0 }])); });
     db.suppliers.forEach(c => { const v = U.num(c.opening); if (v) ev(OD, 0, c, () => post(
       { date: OD, no: 'OPENING', type: 'Opening', docId: c.id, route: '#/suppliers', memo: 'Opening balance — ' + c.name },
@@ -916,6 +968,7 @@ const ICONS = {
   up: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
   edit: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
   dots: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
 };
 const icon = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[n] || ''}</svg>`;
@@ -1317,7 +1370,7 @@ function customersPage() {
         const b = B(r.id), lim = U.num(r.creditLimit), over = lim > 0 && b > lim;
         return `<tr data-id="${r.id}" class="${custActive(r) ? '' : 'cu-off'}">
           <td class="cu-cb"><input type="checkbox" data-sel ${S.sel.has(r.id) ? 'checked' : ''}></td>
-          <td><a class="cu-name" data-a="edit">${U.esc(r.name)}</a><div class="muted sm">${[r.code, r.company].filter(Boolean).map(U.esc).join(' · ')}</div></td>
+          <td><div class="cu-who">${custAvatar(r)}<div><a class="cu-name" data-a="edit">${U.esc(r.name)}</a><div class="muted sm">${[r.code, r.company].filter(Boolean).map(U.esc).join(' · ')}</div></div></div></td>
           <td>${r.mobile || r.phone ? `<a class="lnk" href="tel:${U.esc(r.mobile || r.phone)}">${U.esc(r.mobile || r.phone)}</a>` : '<span class="muted">—</span>'}</td>
           <td>${U.esc(r.city || '')}</td>
           <td><button class="cu-st ${custActive(r) ? 'on' : 'off'}" data-a="toggle" title="Click to mark ${custActive(r) ? 'In-Active' : 'Active'}">${custActive(r) ? 'Active' : 'In-Active'}</button></td>
@@ -1378,7 +1431,7 @@ function customersPage() {
     $$('[data-x]', m).forEach(b => b.onclick = () => {
       closeMenus();
       if (b.dataset.x === 'toggle') return toggle(r);
-      if (b.dataset.x === 'dup') { const c = Object.assign({}, r); delete c.id; delete c.code; c.opening = 0; c.name = r.name + ' (copy)'; return edit(c, true); }
+      if (b.dataset.x === 'dup') return edit(r, r.id);
       if (hasTx(r)) return toast('This customer has transactions and cannot be deleted. Mark In-Active instead.', 'err');
       confirmBox(`Delete customer "${r.name}"?`, () => { DB.remove('customers', r.id); S.sel.delete(r.id); toast('Deleted'); refresh(); });
     });
@@ -1415,57 +1468,8 @@ function customersPage() {
     setTimeout(() => $('#cuSF input')?.focus(), 30);
   }
 
-  /* ----- new / edit form ----- */
-  function edit(rec, asCopy) {
-    const isNew = !rec || asCopy;
-    rec = rec ? Object.assign({}, rec) : { status: 'Active', terms: '' };
-    const F = (name, label, o = {}) => field(Object.assign({ name, label }, o), rec[name]);
-    const m = modal(isNew ? 'New Customer' : 'Edit Customer', `<form id="cuForm">
-      <h4 class="cu-sec">Basic details</h4><div class="grid2">
-        ${F('name', 'Display Name', { required: true })}${F('company', 'Company Name')}
-        ${F('contact', 'Contact Person')}${F('code', 'Customer Code', { placeholder: 'Auto' })}
-        ${F('mobile', 'Mobile', { type: 'tel', placeholder: '03xx-xxxxxxx' })}${F('phone', 'Phone', { type: 'tel' })}
-        ${F('email', 'Email', { type: 'email' })}${F('status', 'Status', { type: 'select', options: v => opts([['Active', 'Active'], ['Inactive', 'In-Active']], v || 'Active', null) })}
-      </div>
-      <h4 class="cu-sec">Address</h4><div class="grid2">${F('city', 'City', { list: 'cuCities' })}${F('address', 'Address', { type: 'textarea' })}</div>
-      <h4 class="cu-sec">Tax &amp; credit</h4><div class="grid2">
-        ${F('taxType', 'Tax Type', { type: 'select', options: v => opts(TAX_TYPES.map(t => [t, t]), v) })}${F('ntn', 'NTN / CNIC')}
-        ${F('strn', 'STRN')}${F('terms', 'Credit Terms (days)', { type: 'number', hint: 'Leave empty for cash customers' })}
-        ${F('creditLimit', 'Credit Limit', { type: 'number', hint: 'Flags the customer when the balance goes above this' })}
-        ${F('opening', 'Opening Balance', { type: 'number', hint: 'Amount the customer owed you on the opening date' })}
-      </div>
-      <h4 class="cu-sec">Notes</h4>${field({ name: 'notes', label: 'Notes', type: 'textarea', wide: true }, rec.notes)}
-      <datalist id="cuCities">${[...new Set(list().map(c => c.city).filter(Boolean))].sort().map(c => `<option value="${U.esc(c)}">`).join('')}</datalist>
-      <button hidden></button></form><div id="cuDup" class="cu-warn" hidden></div>`,
-      `${!isNew ? `<button class="btn danger ghost" id="cuDel">${icon('trash')} Delete</button>` : ''}<span class="sp"></span><button class="btn" data-close>Cancel</button>${isNew ? '<button class="btn" id="cuSaveNew">Save &amp; New</button>' : ''}<button class="btn primary" id="cuSave">Save</button>`, true);
-    const form = $('#cuForm', m);
-    const dupCheck = () => {
-      const v = readForm(form), d = $('#cuDup'), norm = s => String(s || '').replace(/\D/g, '');
-      const hit = list().filter(c => c.id !== rec.id && ((v.name && c.name.trim().toLowerCase() === v.name.toLowerCase()) || (norm(v.mobile).length >= 7 && [c.mobile, c.phone].some(x => norm(x) === norm(v.mobile)))));
-      d.hidden = !hit.length;
-      d.innerHTML = hit.length ? `Possible duplicate: ${hit.slice(0, 3).map(c => `<b>${U.esc(c.name)}</b> (${U.esc(c.code || '')} ${U.esc(c.mobile || c.phone || '')})`).join(', ')}` : '';
-    };
-    form.name.addEventListener('blur', dupCheck); form.mobile.addEventListener('blur', dupCheck);
-    const save = again => {
-      const v = readForm(form);
-      if (!v.name) return toast('Display Name is required', 'err');
-      if (v.email && !/^\S+@\S+\.\S+$/.test(v.email)) return toast('Email address is not valid', 'err');
-      ['terms', 'creditLimit', 'opening'].forEach(k => v[k] = v[k] === '' ? '' : U.num(v[k]));
-      const out = Object.assign(rec, v);
-      if (asCopy) delete out.id;
-      const err = uniqueCode('customers', out); if (err) return toast(err, 'err');
-      if (!out.code) out.code = autoCode('customers', 'C-');
-      DB.upsert('customers', out); toast('Customer saved'); refresh();
-      if (again) edit(); else closeModal();
-    };
-    form.onsubmit = e => { e.preventDefault(); save(); };
-    $('#cuSave', m).onclick = () => save();
-    if (isNew) $('#cuSaveNew', m).onclick = () => save(true);
-    if (!isNew) $('#cuDel', m).onclick = () => {
-      if (hasTx(rec)) return toast('This customer has transactions and cannot be deleted. Mark In-Active instead.', 'err');
-      confirmBox(`Delete customer "${rec.name}"?`, () => { DB.remove('customers', rec.id); toast('Deleted'); refresh(); });
-    };
-  }
+  /* ----- new / edit form: full page ----- */
+  const edit = (rec, asCopy) => go(!rec ? '#/customers/new' : asCopy ? '#/customers/new?dup=' + asCopy : '#/customers/' + rec.id);
 
   /* ----- import ----- */
   function importFile(file) {
@@ -1531,6 +1535,180 @@ function customersPage() {
   draw();
 }
 
+/* ---------------- Customer form (full page) ---------------- */
+const CURRENCIES = [['PKR', 'Pakistani Rupee (PKR)'], ['USD', 'US Dollar (USD)'], ['AED', 'UAE Dirham (AED)'], ['SAR', 'Saudi Riyal (SAR)'], ['GBP', 'British Pound (GBP)'], ['EUR', 'Euro (EUR)'], ['CNY', 'Chinese Yuan (CNY)']];
+const PRICE_TYPES = [['Basic', 'Basic (sale price)'], ['Wholesale', 'Wholesale'], ['Retail', 'Retail'], ['Special', 'Special']];
+const PRICE_FIELD = { Wholesale: 'wholesalePrice', Retail: 'retailPrice', Special: 'specialPrice' };
+const TERMS = [['', 'Cash / Due on receipt'], [7, 'Net 7 days'], [15, 'Net 15 days'], [30, 'Net 30 days'], [45, 'Net 45 days'], [60, 'Net 60 days'], [90, 'Net 90 days']];
+const COUNTRIES = ['Pakistan', 'United Arab Emirates', 'Saudi Arabia', 'China', 'United Kingdom', 'United States', 'Afghanistan', 'Qatar', 'Oman', 'Other'];
+const PK_STATES = ['Punjab', 'Sindh', 'Khyber Pakhtunkhwa', 'Balochistan', 'Islamabad Capital Territory', 'Gilgit-Baltistan', 'Azad Jammu & Kashmir'];
+const custHasTx = r => Object.keys(DB.data).some(k => Array.isArray(DB.data[k]) && DB.data[k].some(d => d && (d.customerId === r.id || (d.lines || []).some(l => l.partyId === r.id))));
+const custPrice = (it, doc) => { const f = PRICE_FIELD[party('C', doc && doc.customerId)?.priceType]; return (f && U.num(it[f])) ? it[f] : (it.salePrice || ''); };
+const custAvatar = (c, cls = '') => c.image ? `<img class="cu-av ${cls}" src="${c.image}" alt="">` : `<span class="cu-av ${cls}">${U.esc((c.name || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase())}</span>`;
+
+function customerForm(id, qs = {}) {
+  const K = DB.data.settings.links, isNew = id === 'new';
+  let rec = isNew ? null : DB.get('customers', id);
+  if (!isNew && !rec) return go('#/customers');
+  if (isNew) {
+    const src = qs.dup && DB.get('customers', qs.dup);
+    rec = src ? Object.assign(JSON.parse(JSON.stringify(src)), { name: src.name + ' (copy)', opening: '', image: src.image }) : {};
+    delete rec.id; delete rec.code; delete rec.createdAt;
+    rec = Object.assign({ custType: 'Business', status: 'Active', currency: DB.data.settings.currency || 'PKR', priceType: 'Basic', country: 'Pakistan', shipSame: true, arAccountId: K.ar, advAccountId: DB.get('accounts', 'a2106') ? 'a2106' : '' }, rec);
+  } else rec = JSON.parse(JSON.stringify(rec));
+  if (rec.shipSame === undefined) rec.shipSame = true;
+  if (!rec.arAccountId) rec.arAccountId = K.ar;
+  const openSide = U.num(rec.opening) < 0 ? 'Credit' : 'Debit';
+
+  const leaf = t => leafAccounts().filter(a => a.type === t);
+  const inp = (name, ph, o = {}) => `<input name="${name}" type="${o.type || 'text'}" ${o.type === 'number' ? 'step="any"' : ''} placeholder="${ph}" value="${U.esc(o.value ?? rec[name] ?? '')}" ${o.req ? 'required' : ''} ${o.list ? `list="${o.list}"` : ''}>`;
+  const sel = (name, list, blank) => `<select name="${name}">${opts(list, rec[name], blank)}</select>`;
+  const row = (label, html, req) => `<div class="cf-row"><label class="${req ? 'req' : ''}">${label}${req ? '*' : ''}</label>${html}</div>`;
+  const addr = p => `<div class="cf-addr">
+      <div class="full">${inp(p + 'address', 'Street', { value: rec[p + 'address'] })}</div>
+      <div class="full">${inp(p + 'address2', 'Street 2', { value: rec[p + 'address2'] })}</div>
+      ${inp(p + 'attention', 'Attention', { value: rec[p + 'attention'] })}${inp(p + 'addrPhone', 'Phone', { type: 'tel', value: rec[p + 'addrPhone'] })}
+      <select name="${p}country">${opts(COUNTRIES.map(c => [c, c]), rec[p + 'country'] || 'Pakistan', 'Country')}</select>${inp(p + 'city', 'City', { value: rec[p + 'city'], list: 'cfCities' })}
+      <span class="cf-state" data-p="${p}"></span>${inp(p + 'postal', 'Postal Code', { value: rec[p + 'postal'] })}
+    </div>`;
+  const title = isNew ? 'New Customer' : 'Edit Customer';
+
+  page(title, `<form id="cf" novalidate><div class="cf-grid">
+    <div class="card cf-main">
+      <div class="cf-head"><a href="#/customers" class="cf-back" title="Back to customers">←</a><h2>${title}</h2><span class="sp"></span>
+        <label class="cf-sw"><input type="checkbox" name="active" ${(rec.status || 'Active') === 'Active' ? 'checked' : ''}><i></i><span>Active</span></label></div>
+      <div class="cf-type">${row('Customer Type', `<div class="cf-radios">${['Business', 'Individual'].map(t => `<label><input type="radio" name="custType" value="${t}" ${rec.custType === t ? 'checked' : ''}> ${t}</label>`).join('')}</div>`, true)}</div>
+      <div class="cf-top">
+        <div class="cf-fields">
+          <div class="fld"><label class="req">Display Name*</label>${inp('name', 'Display Name', { req: 1 })}</div>
+          <div class="fld cf-company"><label>Company</label>${inp('company', 'Company Name')}</div>
+          <div class="fld"><label class="req">Mobile*</label>${inp('mobile', '03xx-xxxxxxx', { type: 'tel', req: 1 })}</div>
+          <div class="fld"><label>Email</label>${inp('email', 'Email', { type: 'email' })}</div>
+          <div class="fld"><label>Customer Code</label>${inp('code', 'Auto')}</div>
+        </div>
+        <div class="cf-img" id="cfImg" tabindex="0" role="button" aria-label="Upload customer image">
+          <div id="cfImgIn"></div><input type="file" id="cfFile" accept="image/*" hidden>
+        </div>
+      </div>
+      <div class="cf-coa">
+        <div class="fld"><label class="req">Chart of Account*</label>${sel('arAccountId', leaf('Asset').map(a => [a.id, `${a.code} · ${a.name}`]), null)}</div>
+        <div class="fld"><label class="req">Advance Chart of Account*</label>${sel('advAccountId', leaf('Liability').map(a => [a.id, `${a.code} · ${a.name}`]), '— Select —')}</div>
+      </div>
+      <div id="cfDup" class="cu-warn cf-pad" hidden></div>
+      <div class="cf-tabs" role="tablist">
+        <button type="button" data-t="tax" class="on">${icon('tax')}<span>Tax Details</span></button>
+        <button type="button" data-t="pay">${icon('bank')}<span>Payment &amp; Billing</span></button>
+        <button type="button" data-t="contact">${icon('user')}<span>Contact Person</span></button>
+        <button type="button" data-t="notes">${icon('book')}<span>Notes</span></button>
+      </div>
+      <div class="cf-pane" data-p="tax">
+        ${row('Tax Treatment', sel('taxType', TAX_TYPES.map(t => [t, t]), '— Select —'), true)}
+        ${row('NTN / CNIC', inp('ntn', 'NTN or CNIC number'))}
+        ${row('STRN', inp('strn', 'Sales tax registration no.'))}
+      </div>
+      <div class="cf-pane" data-p="pay" hidden>
+        ${row('Currency', sel('currency', CURRENCIES, null), true)}
+        ${row('Price Type', sel('priceType', PRICE_TYPES, null), true)}
+        ${row('Term', `<select name="terms">${opts(TERMS.concat(rec.terms && !TERMS.some(t => String(t[0]) === String(rec.terms)) ? [[rec.terms, `Net ${rec.terms} days`]] : []), rec.terms ?? '', null)}</select>`)}
+        ${row('Opening Balance Date', inp('openingDate', '', { type: 'date', value: rec.openingDate || DB.data.settings.openingDate }))}
+        ${row('Balance', `<div class="cf-bal">${inp('openAmt', 'Balance', { type: 'number', value: U.num(rec.opening) ? Math.abs(U.num(rec.opening)) : '' })}
+          <div class="cf-side"><button type="button" id="cfSide">${openSide} ${icon('down')}</button><div class="cu-menu" id="cfSideM" hidden><button type="button" data-s="Debit">Debit <small>customer owes you</small></button><button type="button" data-s="Credit">Credit <small>advance / you owe customer</small></button></div></div></div>`)}
+        ${row('Credit Limit', inp('creditLimit', 'Credit Limit', { type: 'number' }))}
+      </div>
+      <div class="cf-pane" data-p="contact" hidden>
+        ${row('Name', inp('contact', 'Name'))}${row('Phone', inp('contactPhone', 'Phone', { type: 'tel' }))}${row('Email', inp('contactEmail', 'Email', { type: 'email' }))}
+      </div>
+      <div class="cf-pane" data-p="notes" hidden><div class="fld"><label>Notes</label><textarea name="notes" rows="5" placeholder="Notes">${U.esc(rec.notes || '')}</textarea></div></div>
+    </div>
+    <div class="cf-side-col">
+      <div class="card cf-box"><h3>Billing Address</h3>${addr('')}</div>
+      <div class="card cf-box"><div class="cf-shiphead"><h3>Shipping Address</h3><label class="cf-same">Same as Billing <input type="checkbox" name="shipSame" ${rec.shipSame ? 'checked' : ''}></label></div>
+        <div id="cfShip" ${rec.shipSame ? 'hidden' : ''}>${addr('ship_')}</div></div>
+    </div>
+  </div>
+  <datalist id="cfCities">${[...new Set(DB.data.customers.map(c => c.city).filter(Boolean))].sort().map(c => `<option value="${U.esc(c)}">`).join('')}</datalist>
+  <div class="cf-foot">${!isNew ? `<button type="button" class="btn danger ghost" id="cfDel">${icon('trash')} Delete</button>` : ''}<span class="sp"></span>
+    <a class="btn" href="#/customers">Cancel</a>${isNew ? '<button type="button" class="btn" id="cfSaveNew">Save &amp; New</button>' : ''}<button type="submit" class="btn primary">Save</button></div>
+  </form>`, '', [['Customers', '#/customers']]);
+  $('.page-head').style.display = 'none';
+
+  const f = $('#cf'), E = f.elements; let side = openSide, image = rec.image || '';
+  // state dropdown follows country
+  const states = p => { const box = $(`.cf-state[data-p="${p}"]`), c = E[p + 'country'].value, v = rec[p + 'state'] || (box.firstChild && box.firstChild.value) || '';
+    box.innerHTML = c === 'Pakistan' ? `<select name="${p}state">${opts(PK_STATES.map(s => [s, s]), v, 'State')}</select>` : `<input name="${p}state" placeholder="State" value="${U.esc(v)}" ${c ? '' : 'disabled'}>`; };
+  ['', 'ship_'].forEach(p => { states(p); E[p + 'country'].onchange = () => { rec[p + 'state'] = ''; states(p); }; });
+  // tabs
+  $$('.cf-tabs [data-t]').forEach(b => b.onclick = () => { $$('.cf-tabs [data-t]').forEach(x => x.classList.toggle('on', x === b)); $$('.cf-pane').forEach(p => p.hidden = p.dataset.p !== b.dataset.t); });
+  // individual hides company
+  const typeUI = () => { $('.cf-company').hidden = E.custType.value === 'Individual'; };
+  $$('[name=custType]', f).forEach(r => r.onchange = typeUI); typeUI();
+  E.shipSame.onchange = () => { $('#cfShip').hidden = E.shipSame.checked; };
+  // debit / credit
+  $('#cfSide').onclick = e => { e.stopPropagation(); $('#cfSideM').hidden = !$('#cfSideM').hidden; };
+  $$('#cfSideM [data-s]').forEach(b => b.onclick = () => { side = b.dataset.s; $('#cfSide').innerHTML = side + ' ' + icon('down'); $('#cfSideM').hidden = true; });
+  document.addEventListener('click', function off(e) { const m = $('#cfSideM'); if (!m) return document.removeEventListener('click', off); if (!e.target.closest('.cf-side')) m.hidden = true; });
+  // image
+  const drawImg = () => { $('#cfImgIn').innerHTML = image ? `<img src="${image}" alt=""><button type="button" class="cf-imgx" id="cfImgX" title="Remove image">${icon('x')}</button>`
+    : `<span class="cf-upic">${icon('up')}</span><p>Drop or click to upload your customer image.</p><small>JPG or PNG. Large photos are resized automatically.</small>`;
+    if (image) $('#cfImgX').onclick = e => { e.stopPropagation(); image = ''; drawImg(); }; };
+  const loadImg = file => {
+    if (!file || !/^image\//.test(file.type)) return toast('Please choose an image file', 'err');
+    if (file.size > 8 * 1024 * 1024) return toast('Image is too large (max 8 MB)', 'err');
+    const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => {
+      const s = Math.min(1, 240 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); image = c.toDataURL('image/jpeg', .82); drawImg();
+    }; im.src = r.result; }; r.readAsDataURL(file);
+  };
+  const box = $('#cfImg');
+  box.onclick = e => { if (!e.target.closest('#cfImgX')) $('#cfFile').click(); };
+  box.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#cfFile').click(); } };
+  $('#cfFile').onchange = e => loadImg(e.target.files[0]);
+  box.ondragover = e => { e.preventDefault(); box.classList.add('drag'); }; box.ondragleave = () => box.classList.remove('drag');
+  box.ondrop = e => { e.preventDefault(); box.classList.remove('drag'); loadImg(e.dataTransfer.files[0]); };
+  drawImg();
+  // duplicate warning
+  const dup = () => {
+    const v = { name: E.name.value.trim(), mobile: E.mobile.value }, norm = s => String(s || '').replace(/\D/g, ''), d = $('#cfDup');
+    const hit = DB.data.customers.filter(c => c.id !== rec.id && ((v.name && c.name.trim().toLowerCase() === v.name.toLowerCase()) || (norm(v.mobile).length >= 7 && [c.mobile, c.phone].some(x => norm(x) === norm(v.mobile)))));
+    d.hidden = !hit.length; d.innerHTML = hit.length ? `Possible duplicate: ${hit.slice(0, 3).map(c => `<a class="lnk" href="#/customers/${c.id}">${U.esc(c.name)}</a> (${U.esc(c.mobile || c.phone || c.code || '')})`).join(', ')}` : '';
+  };
+  E.name.addEventListener('blur', dup); E.mobile.addEventListener('blur', dup);
+
+  const bad = (el, msg, tab) => { if (tab) $(`.cf-tabs [data-t=${tab}]`).click(); el.classList.add('cf-err'); el.focus(); el.addEventListener('input', () => el.classList.remove('cf-err'), { once: true }); toast(msg, 'err'); return false; };
+  const save = again => {
+    const v = readForm(f);
+    if (!v.name) return bad(E.name, 'Display Name is required');
+    if (!v.mobile) return bad(E.mobile, 'Mobile is required');
+    if (v.email && !/^\S+@\S+\.\S+$/.test(v.email)) return bad(E.email, 'Email address is not valid');
+    if (v.contactEmail && !/^\S+@\S+\.\S+$/.test(v.contactEmail)) return bad(E.contactEmail, 'Contact email is not valid', 'contact');
+    if (!v.arAccountId) return bad(E.arAccountId, 'Chart of Account is required');
+    if (!v.advAccountId) return bad(E.advAccountId, 'Advance Chart of Account is required');
+    if (!v.taxType) return bad(E.taxType, 'Tax Treatment is required', 'tax');
+    const amt = U.num(v.openAmt);
+    const out = Object.assign(rec, v, {
+      status: v.active ? 'Active' : 'Inactive', custType: E.custType.value, image,
+      opening: amt ? U.r2(side === 'Credit' ? -Math.abs(amt) : Math.abs(amt)) : '',
+      terms: v.terms === '' ? '' : U.num(v.terms), creditLimit: v.creditLimit === '' ? '' : U.num(v.creditLimit),
+      phone: v.addrPhone || rec.phone || '',
+    });
+    delete out.active; delete out.openAmt;
+    if (out.custType === 'Individual') out.company = '';
+    if (out.openingDate === DB.data.settings.openingDate) delete out.openingDate;
+    const err = uniqueCode('customers', out); if (err) return bad(E.code, err);
+    if (!out.code) out.code = autoCode('customers', 'C-');
+    DB.upsert('customers', out); toast('Customer saved');
+    go(again ? '#/customers/new' : '#/customers');
+  };
+  f.onsubmit = e => { e.preventDefault(); save(); };
+  if (isNew) $('#cfSaveNew').onclick = () => save(true);
+  if (!isNew) $('#cfDel').onclick = () => {
+    if (custHasTx(rec)) return toast('This customer has transactions and cannot be deleted. Mark it In-Active instead.', 'err');
+    confirmBox(`Delete customer "${rec.name}"?`, () => { DB.remove('customers', rec.id); toast('Deleted'); go('#/customers'); });
+  };
+  setTimeout(() => E.name.focus(), 30);
+}
+route('/customers/:id', (id, qs) => customerForm(id, qs));
+
 /* ---------------- Items ---------------- */
 route('/items', () => {
   const stock = R.stock();
@@ -1558,6 +1736,9 @@ route('/items', () => {
       { name: 'unit', label: 'Unit of measure', placeholder: 'Pcs, Kg, Box…' },
       { name: 'barcode', label: 'Barcode / SKU' },
       { name: 'salePrice', label: 'Sale price', type: 'number' },
+      { name: 'wholesalePrice', label: 'Wholesale price', type: 'number', hint: 'Used for customers with Price Type: Wholesale' },
+      { name: 'retailPrice', label: 'Retail price', type: 'number', hint: 'Price Type: Retail' },
+      { name: 'specialPrice', label: 'Special price', type: 'number', hint: 'Price Type: Special' },
       { name: 'costPrice', label: 'Standard cost price', type: 'number', hint: 'Used until purchases set an average cost' },
       { name: 'reorder', label: 'Re-order level', type: 'number' },
       { name: 'incomeAccountId', label: 'Income account', type: 'select', options: v => accOpts(v, leafAccounts().filter(a => a.type === 'Income')).replace('— Select —', '— Default —') },
@@ -1880,7 +2061,7 @@ function tradeCfg(kind) {
   const cols = [
     { name: 'itemId', label: 'Item', type: 'select', cls: 'w-item', rerender: true, options: l => itemOpts(l.itemId),
       sub: (l, doc) => { const it = item(l.itemId); if (!it) return ''; return it.type === 'Service' ? 'Service' : `On hand: ${U.qty(onHand(it.id, doc.warehouseId))} ${U.esc(it.unit || '')}`; },
-      onChange: l => { const it = item(l.itemId); if (it) { l.rate = S ? (it.salePrice || '') : (it.costPrice || ''); l.desc = it.description || ''; } } },
+      onChange: (l, doc) => { const it = item(l.itemId); if (it) { l.rate = S ? custPrice(it, doc) : (it.costPrice || ''); l.desc = it.description || ''; } } },
     { name: 'desc', label: 'Description', cls: 'w-desc' },
     { name: 'qty', label: 'Qty', type: 'number', cls: 'w-num' },
     { name: 'unit', label: 'Unit', type: 'calc', calc: l => U.esc(item(l.itemId)?.unit || '') },
@@ -1913,12 +2094,13 @@ function tradeCfg(kind) {
         if (src) { const c = JSON.parse(JSON.stringify(src)); ['id', 'no', 'createdAt', 'log', 'void', 'fromId', 'fromNo', 'dnId', 'grnId', 'invoiceId', 'billId', 'recurringId', 'receivedAmount', 'receivedAccountId', 'paidAmount', 'paidAccountId', 'refundAmount', 'refundAccountId'].forEach(k => delete c[k]);
           Object.assign(d, c, { date: U.today() }); if (src.dueDate) d.dueDate = U.addDays(U.today(), U.daysBetween(src.date, src.dueDate)); }
       }
-      if (qs.party) d[pk] = qs.party;
+      if (qs.party) { d[pk] = qs.party; if (S && !T.noTax && /^Exempt/.test(party(PT, qs.party)?.taxType || '')) d.taxRate = 0; }
       return d;
     },
     newLine: () => ({ itemId: '', desc: '', qty: 1, rate: '', disc: '' }),
     keepLine: l => l.itemId,
     onHeadChange: (doc, name) => {
+      if (name === pk && S && !T.noTax) { const p = party(PT, doc[pk]); if (p && /^Exempt/.test(p.taxType || '')) { doc.taxRate = 0; } }
       if (name === pk && T.posts) { const p = party(PT, doc[pk]); if (p && U.num(p.terms)) { doc.dueDate = U.addDays(doc.date, U.num(p.terms)); const el = $('#hForm [name=dueDate]'); if (el) el.value = doc.dueDate; } }
     },
     footFields: [{ name: 'notes', label: kind === 'pr' ? 'Purpose / remarks' : 'Notes / terms & conditions', type: 'textarea' }],
