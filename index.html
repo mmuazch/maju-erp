@@ -580,6 +580,38 @@ label.req,.cf-row label.req{color:#e0533d}
 @media (max-width:1200px){.te-body{grid-template-columns:150px 360px minmax(0,1fr)}}
 @media (max-width:900px){.te-body{grid-template-columns:1fr;grid-auto-rows:auto}.te-nav{flex-direction:row;overflow:auto}.te-prev{min-height:60vh}}
 @media print{.vv-tabs,.vv-bar,.vv-head{display:none!important}}
+
+.p2-items th{font-size:var(--ths,13px)}.p2-items td{font-size:var(--tds,13px)}
+.p2-wm{position:absolute;left:50%;pointer-events:none;z-index:0;font-weight:800;color:#000;white-space:nowrap;letter-spacing:6px}
+.p2>*:not(.p2-wm){position:relative;z-index:1}
+.p2-signs{display:flex;gap:30px;margin-top:40px}.p2-sg{text-align:center;min-width:160px}.p2-sg img{display:block;margin:0 auto;max-width:220px;object-fit:contain}
+.p2-sgl{border-top:1px solid #333;padding-top:5px}
+.p2-sig-spread .p2-sg{flex:1}.p2-sig-left{justify-content:flex-start}.p2-sig-center{justify-content:center}.p2-sig-right{justify-content:flex-end}
+.p2-stampw{display:flex;justify-content:flex-end}.p2-stampw img{object-fit:contain}
+.p2 .pd-himg{object-fit:contain}
+.p2-fimg{object-fit:contain}
+.te-flash{animation:teFlash 1.6s ease-out}
+@keyframes teFlash{0%{outline:3px solid #f59e0b;outline-offset:3px;background-color:rgba(245,158,11,.18)}70%{outline:3px solid rgba(245,158,11,.6);outline-offset:3px}100%{outline:3px solid transparent;outline-offset:3px;background-color:transparent}}
+#tePaper [data-z]{cursor:pointer}#tePaper [data-z]:hover{outline:1px dashed #60a5fa;outline-offset:2px}
+.te-live{display:inline-flex;align-items:center;gap:6px;margin-left:10px;font-size:12.5px;color:#16a34a;background:#e7f6ec;padding:4px 10px;border-radius:20px;white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+.te-live i{width:7px;height:7px;border-radius:50%;background:#16a34a;flex:none}.te-live.pulse{animation:tePulse .7s}
+@keyframes tePulse{0%{background:#bbf7d0}100%{background:#e7f6ec}}
+.te-dirty{color:#d97706;font-size:13px;font-weight:500}.te-dirty[hidden]{display:none}
+.te-save{color:#fff!important;background:var(--acc)!important}.te-save:hover{background:var(--acc2)!important}
+.te-pbar button:disabled{opacity:.4;cursor:default}
+.te-mini{border:0;background:none;color:#1d74d0;cursor:pointer;font-size:12.5px}
+.te-ph{display:flex;align-items:center}
+.te-state{font-style:normal;font-size:11.5px;padding:2px 8px;border-radius:20px;background:#dcf5e5;color:#16a34a}
+.te-acc.off .te-state{background:#eef0f3;color:#6b7785}.te-acc.off .te-ah span{color:#6b7785}
+.te-note{font-size:12.5px;color:#92400e;background:#fef5e4;border-radius:6px;padding:7px 10px}
+.te-colhint{margin:-2px 0 2px}
+.te-col.off .te-cb{display:none}
+.te-drop{border:2px dashed #cbd5e1;border-radius:10px;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:12px;cursor:pointer;color:#374151;font-size:13.5px;transition:.15s;background:#fff}
+.te-drop:hover,.te-drop.drag{border-color:#1d74d0;background:#eef6ff}.te-drop img{max-width:100%;max-height:120px;object-fit:contain}
+.te-upic{width:44px;height:44px;border-radius:8px;background:#f1f3f5;display:grid;place-items:center}.te-upic .ic{width:20px}
+.te-imgact{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.te-rm{border:0;background:#fdecec;color:#ef4444;padding:7px 14px;border-radius:6px;cursor:pointer;font:inherit;font-size:13.5px}.te-rm:hover{background:#fbd5d5}
+.te-80note{max-width:80mm;margin:0 auto 10px;font-size:12.5px;color:#92400e;background:#fef5e4;border-radius:6px;padding:8px 10px}.te-80note[hidden]{display:none}
 @media print{.cu-kpis,.cu-bar,.cu-chips,.cu-bulk,.cu-pg,.cu-cb,.cu-act,.cu-act+th{display:none!important}}
 </style>
 </head>
@@ -4215,6 +4247,8 @@ route('/templates-classic', () => {
    Template engine v2: A4 layout like the reference quotation,
    live template editor (General / Header / Bank / Footer / Fonts),
    real PDF download, and the document details view.
+   Every option is live: the preview redraws and the changed
+   part of the page is highlighted.
    ========================================================= */
 const TPL_COLS = [
   { k: 'num', on: true, w: 1, name: '#', al: 'c' },
@@ -4237,12 +4271,21 @@ Object.assign(TPL_DEFAULT, {
   billToTitle: 'Bill To:', billToSize: 18, billAddrSize: 13, billToColor: '#111111',
   refTitle: 'Ref#', refSize: 13, refColor: '#111111',
   partyNtnLabel: 'NTN No.', partyNtnSize: 13, partyNtnColor: '#111111',
-  showShipTo: false, shipToTitle: 'Ship To:', showVendor: true, vendorTitle: 'Vendor',
-  showHeaderImage: true, showProject: true, showSupply: false, showExpiry: true,
+  showShipTo: false, shipToTitle: 'Ship To:', shipToSize: 18, shipAddrSize: 13, shipToColor: '#111111',
+  showVendor: true, vendorTitle: 'Vendor', coAddrSize: 13,
+  showHeaderImage: true, headerH: '', showProject: true, showSupply: false, showExpiry: true,
+  smTitle: 'Salesman', smSize: 13, smColor: '#111111',
   showAdvanceTax: false, advTaxLabel: 'Advance Income Tax', advTaxRate: 0.5,
-  taxLabel: 'Total Sales Tax', hideSubtotal: false, showTaxSummary: false, showDecimals: true, showFooterImage: true,
-  headBg: '#3a3a3a', headColor: '#ffffff', cols: null,
-  bankName: '', bankTitle: '', bankAcc: '', bankIban: '', bankBranch: '',
+  taxLabel: 'Total Sales Tax', hideSubtotal: false, showTaxSummary: false, showDecimals: true,
+  showTotals: true, totSize: 14, totColor: '#111111',
+  showFooterImage: true, footH: '',
+  headBg: '#3a3a3a', headColor: '#ffffff', noSize: 15, thSize: 13, tdSize: 13, cols: null,
+  bankAccId: '', bankName: '', bankTitle: '', bankAcc: '', bankIban: '', bankBranch: '', bankSize: 13, bankDescSize: 12, bankColor: '#111111',
+  showSignatures: false, sigImage: '', sigSize: 60, sigLabelSize: 12, sigPos: 'spread',
+  showStamp: true, stampSize: 90, stampRight: 10, stampTop: 0, stampBottom: 0,
+  showWatermark: true, wmImage: '', wmSize: 90, wmPos: 50, wmRot: -25, wmDepth: 6,
+  notesTitle: 'Notes', notesSize: 12, notesDescSize: 12,
+  showTermsBlock: true, termsTitle: 'Terms & Conditions', termsSize: 12, termsDescSize: 12, termsColor: '#111111',
 });
 
 function tplCols(t, kind) {
@@ -4269,60 +4312,62 @@ function renderA4(kind, doc, pkind, t) {
   const p = party(PT, doc[pk]) || doc._party || {}, br = DB.data.branches.find(b => b.id === doc.branchId);
   const tot = calcDoc(doc), priced = T.priced && pkind !== 'packing' && pkind !== 'dn';
   const mode = doc.amountsAre || 'Exclusive', cur = p.currency || s.currency || 'PKR';
-  const M = n => t.showDecimals === false ? Math.round(+n || 0).toLocaleString('en-US') : U.money(n);
+  const n = (v, d) => { const x = U.num(v); return x > 0 ? x : d; };
+  const M = v => t.showDecimals === false ? Math.round(+v || 0).toLocaleString('en-US') : U.money(v);
   const lr = l => mode === 'NoTax' ? 0 : U.num(doc.lineTax && l.taxRate !== undefined && l.taxRate !== '' ? l.taxRate : doc.taxRate);
   const lv = l => { const r = lr(l), gross = U.num(l.qty) * U.num(l.rate), net = gross * (1 - U.num(l.disc) / 100), excl = U.num(l.amount ?? net), tax = mode === 'Inclusive' ? net - excl : excl * r / 100;
     return { r, excl, tax, incl: excl + tax, rate: mode === 'Inclusive' ? U.num(l.rate) / (1 + r / 100) : U.num(l.rate) }; };
   const nm = l => item(l.itemId)?.name || l._name || '', sku = l => item(l.itemId)?.code || l._sku || '', unit = l => item(l.itemId)?.unit || l._unit || '';
   const received = U.num(doc.receivedAmount || doc.paidAmount || doc.refundAmount);
   const open = T.posts && doc.id && !doc._sample ? (R.openDocs(PT, doc[pk])[doc.id]?.open ?? tot.total) : tot.total - received;
-  const st = (size, color) => `font-size:${U.num(size) || 13}px;color:${color || '#111'}`;
+  const st = (size, color, def = 13) => `font-size:${n(size, def)}px;color:${color || '#111'}`;
   const title = t.title || ({ estimate: 'Quotation', so: 'Sales Order', dn: 'Delivery Note', packing: 'Packing Slip', invoice: U.num(doc.taxRate) || doc.lineTax ? 'Sales Tax Invoice' : 'Invoice', sret: 'Credit Note', po: 'Purchase Order', bill: 'Bill', grn: 'Goods Receive Note', pr: 'Purchase Request', pret: 'Debit Note', dnr: 'Delivery Note Return' }[pkind] || TK[kind]?.singular || 'Document');
   const coNtn = br?.ntn || s.ntn, coAddr = br?.address || s.address || '', coPhone = br?.phone || s.phone || '';
 
   // header
   let head = '';
-  if (t.showHeaderImage !== false && t.headerImage) head = `<img class="pd-himg" src="${t.headerImage}">`;
-  else if ((t.showLogo && s.logo) || t.showCompanyName) head = `<div class="p2-co">${t.showLogo && s.logo ? `<img src="${s.logo}" style="max-height:${U.num(t.logoSize) || 70}px">` : ''}${t.showCompanyName ? `<div><div class="p2-coname" style="${st(t.coNameSize, t.coNameColor)}">${U.esc(s.company)}</div>${br && DB.data.branches.length > 1 ? `<div class="sm">${U.esc(br.name)}</div>` : ''}</div>` : ''}</div>`;
+  if (t.showHeaderImage !== false && t.headerImage) head = `<img class="pd-himg" data-z="head" src="${t.headerImage}" style="${U.num(t.headerH) ? `height:${U.num(t.headerH)}px;` : ''}">`;
+  else if ((t.showLogo && s.logo) || t.showCompanyName) head = `<div class="p2-co" data-z="head">${t.showLogo && s.logo ? `<img src="${s.logo}" style="max-height:${n(t.logoSize, 70)}px">` : ''}${t.showCompanyName ? `<div><div class="p2-coname" style="${st(t.coNameSize, t.coNameColor, 22)}">${U.esc(s.company)}</div>${br && DB.data.branches.length > 1 ? `<div class="sm">${U.esc(br.name)}</div>` : ''}</div>` : ''}</div>`;
 
   // party / company blocks
   const addrLines = (o, pre = '') => [o[pre + 'address'], o[pre + 'address2'], [o[pre + 'city'], o[pre + 'state']].filter(Boolean).join(', '), [o[pre + 'country'], o[pre + 'postal']].filter(Boolean).join(' ')].filter(x => x && x.trim());
+  const as = n(t.billAddrSize, 13);
   const partyBlock = () => {
     if (!t.showBillTo || !(p.name || doc[pk])) return '';
-    const lines = t.showPartyAddress ? addrLines(p) : [];
-    if (t.showPartyNtn && p.ntn) lines.push(`${t.partyNtnLabel || 'NTN'} ${p.ntn}`);
-    if (t.showPartyNtn && p.strn) lines.push(`STRN ${p.strn}`);
-    if (t.showPartyPhone && (p.mobile || p.phone)) lines.push(`Phone: ${p.mobile || p.phone}`);
-    return `<div class="p2-blk"><div class="p2-bt" style="${st(t.billToSize, t.billToColor)}">${U.esc(PT === 'C' ? t.billToTitle : 'Vendor:')}</div><b style="font-size:${U.num(t.billAddrSize) || 13}px">${U.esc(p.name || '')}</b>${lines.map(x => `<div style="font-size:${U.num(t.billAddrSize) || 13}px">${U.esc(x)}</div>`).join('')}</div>`;
+    const lines = t.showPartyAddress ? addrLines(p).map(x => `<div style="font-size:${as}px">${U.esc(x)}</div>`) : [];
+    if (t.showPartyNtn && p.ntn) lines.push(`<div style="${st(t.partyNtnSize, t.partyNtnColor)}">${U.esc(t.partyNtnLabel || 'NTN')} ${U.esc(p.ntn)}</div>`);
+    if (t.showPartyNtn && p.strn) lines.push(`<div style="${st(t.partyNtnSize, t.partyNtnColor)}">STRN ${U.esc(p.strn)}</div>`);
+    if (t.showPartyPhone && (p.mobile || p.phone)) lines.push(`<div style="font-size:${as}px">Phone: ${U.esc(p.mobile || p.phone)}</div>`);
+    return `<div class="p2-blk" data-z="billto"><div class="p2-bt" style="${st(t.billToSize, t.billToColor, 18)}">${U.esc(PT === 'C' ? t.billToTitle : 'Vendor:')}</div><b style="font-size:${as}px">${U.esc(p.name || '')}</b>${lines.join('')}</div>`;
   };
   const shipBlock = () => {
     if (!t.showShipTo || PT !== 'C' || !p.name) return '';
-    const lines = p.shipSame === false ? addrLines(p, 'ship_') : addrLines(p);
+    const lines = p.shipSame === false ? addrLines(p, 'ship_') : addrLines(p), sa = n(t.shipAddrSize, 13);
     const att = p.shipSame === false ? p.ship_attention : p.attention;
-    return `<div class="p2-blk"><div class="p2-bt" style="${st(t.billToSize, t.billToColor)}">${U.esc(t.shipToTitle)}</div><b style="font-size:${U.num(t.billAddrSize) || 13}px">${U.esc(att || p.name)}</b>${lines.map(x => `<div style="font-size:${U.num(t.billAddrSize) || 13}px">${U.esc(x)}</div>`).join('')}</div>`;
+    return `<div class="p2-blk" data-z="ship"><div class="p2-bt" style="${st(t.shipToSize, t.shipToColor, 18)}">${U.esc(t.shipToTitle)}</div><b style="font-size:${sa}px">${U.esc(att || p.name)}</b>${lines.map(x => `<div style="font-size:${sa}px">${U.esc(x)}</div>`).join('')}</div>`;
   };
   const vendorBlock = () => {
     if (!t.showVendor) return '';
-    const lines = [];
-    if (t.showNtn && coNtn) lines.push(`<div style="${st(t.ntnSize, t.ntnColor)}">${U.esc(t.ntnTitle || 'NTN')} ${U.esc(coNtn)}</div>`);
-    if (t.showNtn && s.strn) lines.push(`<div style="${st(t.ntnSize, t.ntnColor)}">STRN ${U.esc(s.strn)}</div>`);
-    if (s.email) lines.push(`<div>Email: ${U.esc(s.email)}</div>`);
-    if (t.showCompanyAddress && coAddr) lines.push(`<div class="pre">${U.esc(coAddr)}</div>`);
-    if (t.showCompanyAddress && coPhone) lines.push(`<div>Phone: ${U.esc(coPhone)}</div>`);
-    return `<div class="p2-blk"><div class="p2-bt" style="${st(t.billToSize, t.billToColor)}">${U.esc(PT === 'C' ? t.vendorTitle : 'Ship To:')}</div><b>${U.esc(s.company || '')}</b><div style="font-size:${U.num(t.billAddrSize) || 13}px">${lines.join('')}</div></div>`;
+    const ca = n(t.coAddrSize, 13), lines = [];
+    if (t.showNtn && coNtn) lines.push(`<div style="${st(t.ntnSize, t.ntnColor, 12)}">${U.esc(t.ntnTitle || 'NTN')} ${U.esc(coNtn)}</div>`);
+    if (t.showNtn && s.strn) lines.push(`<div style="${st(t.ntnSize, t.ntnColor, 12)}">STRN ${U.esc(s.strn)}</div>`);
+    if (s.email) lines.push(`<div style="font-size:${ca}px">Email: ${U.esc(s.email)}</div>`);
+    if (t.showCompanyAddress && coAddr) lines.push(`<div class="pre" style="font-size:${ca}px">${U.esc(coAddr)}</div>`);
+    if (t.showCompanyAddress && coPhone) lines.push(`<div style="font-size:${ca}px">Phone: ${U.esc(coPhone)}</div>`);
+    return `<div class="p2-blk" data-z="vendor"><div class="p2-bt" style="${st(t.billToSize, t.billToColor, 18)}">${U.esc(PT === 'C' ? t.vendorTitle : 'Ship To:')}</div><b style="font-size:${ca}px">${U.esc(s.company || '')}</b>${lines.join('')}</div>`;
   };
-  const sm = DB.data.salesmen?.find(x => x.id === doc.salesmanId)?.name, prj = DB.data.projects?.find(x => x.id === doc.projectId);
+  const sm = DB.data.salesmen?.find(x => x.id === doc.salesmanId)?.name || (doc._sample ? 'Ali Raza' : ''), prj = DB.data.projects?.find(x => x.id === doc.projectId);
   const dueVal = kind === 'estimate' ? doc.validUntil : T.posts ? doc.dueDate : doc.expected || doc.requiredBy;
   const dueTitle = t.dueTitle || (kind === 'estimate' ? 'Valid Until' : T.posts ? 'Due Date' : 'Expected');
   const meta = [
-    t.showDate && [t.dateTitle || 'Date', U.esc(doc.date || ''), t.dateSize, t.dateColor],
-    (t.showDueDate || (kind === 'estimate' && t.showExpiry)) && dueVal && [dueTitle, U.esc(dueVal), t.dueSize, t.dueColor],
-    t.showRef && doc.ref && [t.refTitle || 'Ref#', U.esc(doc.ref), t.refSize, t.refColor],
-    t.showProject && prj && ['Project', U.esc(prj.name), 12],
-    t.showSalesman && sm && ['Salesman', U.esc(sm), 12],
-    t.showSupply && doc.supply && ['Place of Supply', U.esc(doc.supply), 12],
-    doc.fromNo && ['Against', U.esc(doc.fromNo), 12],
-    t.showBalanceTop && T.posts && ['Balance Due', `${cur} ${M(open)}`, t.balSize, t.balColor],
+    t.showDate && [t.dateTitle || 'Date', U.esc(doc.date || ''), t.dateSize, t.dateColor, 'date'],
+    (t.showDueDate || (kind === 'estimate' && t.showExpiry)) && dueVal && [dueTitle, U.esc(dueVal), t.dueSize, t.dueColor, 'due'],
+    t.showRef && (doc.ref || doc._sample) && [t.refTitle || 'Ref#', U.esc(doc.ref || ''), t.refSize, t.refColor, 'ref'],
+    t.showProject && prj && ['Project', U.esc(prj.name), 12, '', 'more'],
+    t.showSalesman && sm && [t.smTitle || 'Salesman', U.esc(sm), t.smSize, t.smColor, 'sm'],
+    t.showSupply && doc.supply && ['Place of Supply', U.esc(doc.supply), 12, '', 'more'],
+    doc.fromNo && ['Against', U.esc(doc.fromNo), 12, '', 'more'],
+    t.showBalanceTop && T.posts && ['Balance Due', `${cur} ${M(open)}`, t.balSize, t.balColor, 'bal'],
   ].filter(Boolean);
 
   // items
@@ -4348,45 +4393,54 @@ function renderA4(kind, doc, pkind, t) {
   const qtyT = U.sum(real, l => U.num(l.qty));
   const firstNum = cols.findIndex(c => ['qty', 'rate', 'excl', 'tax', 'incl', 'disc'].includes(c.k));
   const subRow = t.hideSubtotal ? '' : `<tr class="p2-sub">${cols.map((c, i) => `<td class="a-${c.al}">${i === Math.max(0, firstNum - 1) ? '<b>Sub Total</b>' : c.k === 'qty' ? `<b>${U.qty(qtyT)}</b>` : priced && c.k === 'excl' ? `<b>${M(sums.excl)}</b>` : priced && c.k === 'tax' ? `<b>${M(sums.tax)}</b>` : priced && c.k === 'incl' ? `<b>${M(sums.incl)}</b>` : ''}</td>`).join('')}</tr>`;
-  const items = `<table class="p2-items"><colgroup>${cols.map(c => `<col style="width:${((U.num(c.w) || 1) / wsum * 100).toFixed(2)}%">`).join('')}</colgroup>
+  const items = `<table class="p2-items" data-z="items" style="--ths:${n(t.thSize, 13)}px;--tds:${n(t.tdSize, 13)}px"><colgroup>${cols.map(c => `<col style="width:${((U.num(c.w) || 1) / wsum * 100).toFixed(2)}%">`).join('')}</colgroup>
     <thead><tr>${cols.map(c => `<th class="a-${c.al}">${U.esc(c.name)}</th>`).join('')}</tr></thead>
     <tbody>${real.map((l, i) => `<tr>${cols.map(c => `<td class="a-${c.al}">${cell(c, l, i)}</td>`).join('')}</tr>`).join('')}${subRow}</tbody></table>`;
 
   // totals
-  let totals = '';
+  let totals = '', adv = 0;
   if (priced) {
-    const adv = t.showAdvanceTax ? U.r2(tot.total * U.num(t.advTaxRate) / 100) : 0;
+    adv = t.showAdvanceTax ? U.r2(tot.total * U.num(t.advTaxRate) / 100) : 0;
     const rows = [];
     if (t.showDiscount && tot.discount) rows.push(['Gross Amount', `${cur} ${M(tot.gross)}`], ['Discount', `− ${cur} ${M(tot.discount)}`]);
     rows.push(['Sub Total', `${cur} ${M(tot.net)}`]);
     if (tot.tax || mode !== 'NoTax') rows.push([t.taxLabel || 'Total Sales Tax', `${cur} ${M(tot.tax)}`]);
-    if (t.showFreight && tot.other) rows.push([t.freightLabel || 'Freight', `${cur} ${M(tot.other)}`]);
+    if (t.showFreight && (tot.other || doc._sample)) rows.push([t.freightLabel || 'Freight', `${cur} ${M(tot.other)}`]);
     rows.push(['g', t.totalLabel || 'Total Amount', `${cur} ${M(tot.total)}`]);
-    if (adv) rows.push([`${t.advTaxLabel} @ ${U.qty(t.advTaxRate)}%`, `${cur} ${M(adv)}`], ['g2', 'Total incl. Advance Tax', `${cur} ${M(tot.total + adv)}`]);
+    if (t.showAdvanceTax) rows.push(['adv', `${t.advTaxLabel || 'Advance Tax'} @ ${U.qty(t.advTaxRate)}%`, `${cur} ${M(adv)}`], ['g2', 'Total incl. Advance Tax', `${cur} ${M(tot.total + adv)}`]);
     if (t.showReceived && (T.posts || received)) rows.push([PT === 'C' ? 'Received' : 'Paid', `${cur} ${M(T.posts ? tot.total - open : received)}`]);
     if (t.showBalance && T.posts) rows.push(['g2', 'Balance Due', `${cur} ${M(open)}`]);
     const byRate = {}; real.forEach(l => { const v = lv(l); if (!byRate[v.r]) byRate[v.r] = { base: 0, tax: 0 }; byRate[v.r].base += v.excl; byRate[v.r].tax += v.tax; });
-    totals = `<div class="p2-bottom"><div class="p2-left">${t.showTaxSummary ? `<table class="p2-taxsum"><tr><th>Tax Rate</th><th class="a-r">Taxable Amount</th><th class="a-r">Tax</th></tr>${Object.keys(byRate).sort((a, b) => a - b).map(r => `<tr><td>GST ${U.qty(r)}%</td><td class="a-r">${M(byRate[r].base)}</td><td class="a-r">${M(byRate[r].tax)}</td></tr>`).join('')}</table>` : ''}</div>
-      <table class="p2-totals">${rows.map(r => r[0] === 'g' || r[0] === 'g2' ? `<tr class="${r[0]}"><td>${U.esc(r[1])}</td><td>${r[2]}</td></tr>` : `<tr><td>${U.esc(r[0])}</td><td>${r[1]}</td></tr>`).join('')}</table></div>
-      ${t.showWords ? `<div class="p2-words"><b>Total In Words :</b> ${amountInWords(tot.total + adv, t.wordsSystem)}</div>` : ''}`;
+    const tr = r => ['g', 'g2', 'adv'].includes(r[0]) ? `<tr class="${r[0]}" ${r[0] === 'adv' ? 'data-z="adv"' : ''}><td>${U.esc(r[1])}</td><td>${r[2]}</td></tr>` : `<tr><td>${U.esc(r[0])}</td><td>${r[1]}</td></tr>`;
+    totals = `<div class="p2-bottom"><div class="p2-left">${t.showTaxSummary ? `<table class="p2-taxsum" data-z="taxsum" style="font-size:${n(t.noSize, 15) - 2}px"><tr><th>Tax Rate</th><th class="a-r">Taxable Amount</th><th class="a-r">Tax</th></tr>${Object.keys(byRate).sort((a, b) => a - b).map(r => `<tr><td>GST ${U.qty(r)}%</td><td class="a-r">${M(byRate[r].base)}</td><td class="a-r">${M(byRate[r].tax)}</td></tr>`).join('')}</table>` : ''}</div>
+      ${t.showTotals !== false ? `<table class="p2-totals" data-z="totals" style="${st(t.totSize, t.totColor, 14)}">${rows.map(tr).join('')}</table>` : ''}</div>
+      ${t.showWords ? `<div class="p2-words" data-z="words"><b>Total In Words :</b> ${amountInWords(tot.total + adv, t.wordsSystem)}</div>` : ''}`;
   }
-  const bankRows = [['Bank', t.bankName], ['Account Title', t.bankTitle], ['Account No.', t.bankAcc], ['IBAN', t.bankIban], ['Branch', t.bankBranch]].filter(r => r[1]);
-  const terms = doc.terms || (t.showTermsText ? t.termsText : '');
+  // bank
+  const bAcc = t.bankAccId && DB.data.accounts.find(a => a.id === t.bankAccId);
+  const bankRows = [['Bank', t.bankName || bAcc?.name], ['Account Title', t.bankTitle], ['Account No.', t.bankAcc], ['IBAN', t.bankIban], ['Branch', t.bankBranch]].filter(r => r[1]);
+  const bank = t.showBank ? `<div class="p2-sec p2-bank" data-z="bank" style="color:${t.bankColor || '#111'}"><div class="p2-sh" style="font-size:${n(t.bankSize, 13)}px">Bank Details</div>
+    ${bankRows.length ? `<table style="font-size:${n(t.bankDescSize, 12)}px">${bankRows.map(r => `<tr><td>${r[0]}:</td><td><b>${U.esc(r[1])}</b></td></tr>`).join('')}</table>` : ''}${t.bankText ? `<div class="pre" style="font-size:${n(t.bankDescSize, 12)}px">${U.esc(t.bankText)}</div>` : ''}${!bankRows.length && !t.bankText ? `<div class="sm" style="font-size:${n(t.bankDescSize, 12)}px">Choose a bank or type the bank details in the template.</div>` : ''}</div>` : '';
+  // notes, terms
+  const terms = doc.terms || (t.showTermsText ? t.termsText : '') || (doc._sampleTerms ? 'Sample terms (preview only): prices are valid for 15 days; delivery within 7 working days.' : '');
+  const notes = t.showNotes && doc.notes ? `<div class="p2-sec" data-z="notes"><div class="p2-sh" style="font-size:${n(t.notesSize, 12)}px">${U.esc(t.notesTitle || 'Notes')}:</div><div class="pre" style="font-size:${n(t.notesDescSize, 12)}px">${U.esc(doc.notes)}</div></div>` : '';
+  const termsB = t.showTermsBlock !== false && terms ? `<div class="p2-sec" data-z="terms" style="color:${t.termsColor || '#111'}"><div class="p2-sh" style="font-size:${n(t.termsSize, 12)}px">${U.esc(t.termsTitle || 'Terms & Conditions')}:</div><div class="pre" style="font-size:${n(t.termsDescSize, 12)}px">${U.esc(terms)}</div></div>` : '';
+  // signatures & stamp
   const sigs = String(t.sigLabels || '').split(',').map(x => x.trim()).filter(Boolean);
-  const wm = t.watermark ? `<div class="pd-wm">${U.esc(t.watermark)}</div>` : (doc.void ? '<div class="pd-wm">VOID</div>' : '');
-  const font = `font-family:${t.font};font-size:${U.num(t.fontSize) || 12}px;--pa:${t.accent || '#1f2937'};--thbg:${t.headBg || '#3a3a3a'};--thfg:${t.headColor || '#fff'}`;
+  const sigB = t.showSignatures && (sigs.length || t.sigImage) ? `<div class="p2-signs p2-sig-${t.sigPos || 'spread'}" data-z="sig">${(sigs.length ? sigs : ['Signature']).map((x, i) => `<div class="p2-sg">${i === 0 && t.sigImage ? `<img src="${t.sigImage}" style="height:${n(t.sigSize, 60)}px">` : `<div style="height:${n(t.sigSize, 60)}px"></div>`}<div class="p2-sgl" style="font-size:${n(t.sigLabelSize, 12)}px">${U.esc(x)}</div></div>`).join('')}</div>` : '';
+  const stampB = t.showStamp !== false && t.stampImage ? `<div class="p2-stampw" data-z="stamp" style="padding:${U.num(t.stampTop)}mm ${U.num(t.stampRight)}mm ${U.num(t.stampBottom)}mm 0"><img src="${t.stampImage}" style="height:${n(t.stampSize, 90)}px"></div>` : '';
+  // watermark
+  const wmOn = t.showWatermark !== false && (t.watermark || t.wmImage);
+  const wmStyle = `top:${Math.min(100, Math.max(0, U.num(t.wmPos ?? 50)))}%;transform:translate(-50%,-50%) rotate(${U.num(t.wmRot ?? -25)}deg);opacity:${Math.min(100, Math.max(1, U.num(t.wmDepth) || 6)) / 100}`;
+  const wm = wmOn ? `<div class="p2-wm" data-z="wm" style="${wmStyle}">${t.wmImage ? `<img src="${t.wmImage}" style="width:${n(t.wmSize, 90) * 3}px">` : `<span style="font-size:${n(t.wmSize, 90)}px">${U.esc(t.watermark)}</span>`}</div>` : (doc.void ? '<div class="pd-wm">VOID</div>' : '');
+  const font = `font-family:${t.font};font-size:${n(t.fontSize, 12)}px;--pa:${t.accent || '#1f2937'};--thbg:${t.headBg || '#3a3a3a'};--thfg:${t.headColor || '#fff'}`;
   const minH = `min-height:calc(297mm - ${U.num(t.mTop) + U.num(t.mBottom)}mm)`;
   return `<div class="pdoc p4 p2 p2-${t.style || 'modern'}" style="${font};${minH}">${wm}
     ${head}
-    <div class="p2-tb">${t.showTitle !== false ? `<div class="p2-title" style="${st(t.titleSize, t.titleColor)}">${U.esc(title)}</div>` : ''}<div class="p2-no"># ${U.esc(doc.no || '')}</div></div>
-    <div class="p2-info">${partyBlock()}${shipBlock()}${vendorBlock()}<table class="p2-meta">${meta.map(([k, v, z, c]) => `<tr style="${st(z, c)}"><td>${U.esc(k)}:</td><td>${v}</td></tr>`).join('')}</table></div>
-    ${items}${totals}
-    ${t.showNotes && doc.notes ? `<div class="p2-sec"><div class="p2-sh">Notes:</div><div class="pre">${U.esc(doc.notes)}</div></div>` : ''}
-    ${terms && (t.showNotes || t.showTermsText) ? `<div class="p2-sec"><div class="p2-sh">Terms &amp; Conditions:</div><div class="pre">${U.esc(terms)}</div></div>` : ''}
-    ${t.showBank && (bankRows.length || t.bankText) ? `<div class="p2-sec p2-bank"><div class="p2-sh">Bank Details</div>${bankRows.length ? `<table>${bankRows.map(r => `<tr><td>${r[0]}:</td><td><b>${U.esc(r[1])}</b></td></tr>`).join('')}</table>` : ''}${t.bankText ? `<div class="pre">${U.esc(t.bankText)}</div>` : ''}</div>` : ''}
-    ${t.stampImage ? `<img class="pd-stamp" src="${t.stampImage}">` : ''}
-    ${t.showSignatures && sigs.length ? `<div class="pd-signs">${sigs.map(x => `<div>${U.esc(x)}</div>`).join('')}</div>` : ''}
-    <div class="p2-foot">${t.footerText ? `<div class="pd-ftext">${U.esc(t.footerText)}</div>` : ''}${t.showFooterImage !== false && t.footerImage ? `<img class="p2-fimg" src="${t.footerImage}">` : ''}</div>
+    <div class="p2-tb" data-z="title">${t.showTitle !== false ? `<div class="p2-title" style="${st(t.titleSize, t.titleColor, 26)}">${U.esc(title)}</div>` : ''}<div class="p2-no" style="font-size:${n(t.noSize, 15)}px"># ${U.esc(doc.no || '')}</div></div>
+    <div class="p2-info">${partyBlock()}${shipBlock()}${vendorBlock()}<table class="p2-meta" data-z="meta">${meta.map(([k, v, z, c, id]) => `<tr data-z="m-${id}" style="${st(z, c)}"><td>${U.esc(k)}:</td><td>${v}</td></tr>`).join('')}</table></div>
+    ${items}${totals}${notes}${termsB}${bank}${stampB}${sigB}
+    <div class="p2-foot" data-z="foot">${t.footerText ? `<div class="pd-ftext">${U.esc(t.footerText)}</div>` : ''}${t.showFooterImage !== false && t.footerImage ? `<img class="p2-fimg" src="${t.footerImage}" style="${U.num(t.footH) ? `height:${U.num(t.footH)}px;` : ''}">` : ''}</div>
   </div>`;
 }
 
@@ -4424,137 +4478,198 @@ const fitPaper = (paper, box) => { if (!paper || !box) return; paper.style.zoom 
 /* ---------- template editor ---------- */
 const TE_STYLES = [['modern', 'Modern (dark table header)'], ['classic', 'Classic (bordered grid)'], ['minimal', 'Minimal (clean lines)']];
 const TE_FONTS = [['Segoe UI, Arial, sans-serif', 'Segoe UI / Arial'], ['Arial, Helvetica, sans-serif', 'Arial'], ['Calibri, Carlito, sans-serif', 'Calibri'], ['Tahoma, Verdana, sans-serif', 'Tahoma'], ['Verdana, sans-serif', 'Verdana'], ['"Trebuchet MS", sans-serif', 'Trebuchet MS'], ['Georgia, "Times New Roman", serif', 'Georgia'], ['"Times New Roman", Times, serif', 'Times New Roman'], ['"Courier New", monospace', 'Courier New']];
+// z = which part of the page to highlight after a change
 const TE = {
   general: { label: 'General', icon: 'dash', secs: [
-    { id: 'logo', label: 'Logo Configuration', icon: 'box', f: [['showLogo', 'Show Logo', 'check'], ['@logo', 'Company logo', 'logo'], ['logoSize', 'Logo height (px)', 'number'], ['showCompanyName', 'Show organization name', 'check']] },
-    { id: 'cols', label: 'Product/Services Configuration', icon: 'box', f: [['@cols', '', 'cols']] },
-    { id: 'taxt', label: 'Tax Table Configuration', icon: 'tax', f: [['showTaxSummary', 'Show Tax Summary', 'check'], ['taxLabel', 'Tax total label', 'text']] },
-    { id: 'other', label: 'Other Configurations', icon: 'gear', grid: 1, f: [['showPartyAddress', 'Show Customer Address', 'check'], ['showCompanyAddress', 'Show Company Address', 'check'], ['showWords', 'Show Amount in Words', 'check'], ['showFreight', 'Show Freight', 'check'], ['hideSubtotal', 'Hide Subtotal', 'check'], ['showDiscount', 'Show Discount', 'check'], ['showDecimals', 'Show decimals', 'check'], ['showPartyPhone', 'Show customer phone', 'check'], ['showReceived', 'Show received amount', 'check'], ['showBalance', 'Show balance due', 'check'], ['wordsSystem', 'Words style', 'select', [['intl', 'Million / Billion'], ['pk', 'Lakh / Crore']]], ['totalLabel', 'Total label', 'text'], ['freightLabel', 'Freight label', 'text'], ['watermark', 'Watermark text', 'text']] },
+    { id: 'logo', z: 'head', label: 'Logo Configuration', icon: 'box', f: [['showLogo', 'Show Logo', 'check'], ['@logo', 'Company logo', 'logo'], ['logoSize', 'Logo height (px)', 'number']], note: 'The logo shows when no Header Image is used (Header → Header Image).' },
+    { id: 'cols', z: 'items', label: 'Product/Services Configuration', icon: 'box', f: [['@cols', '', 'cols']] },
+    { id: 'taxt', z: 'taxsum', label: 'Tax Table Configuration', icon: 'tax', f: [['showTaxSummary', 'Show Tax Summary', 'check']] },
+    { id: 'other', z: 'doc', label: 'Other Configurations', icon: 'gear', grid: 1, f: [['showPartyAddress', 'Show Customer Address', 'check', 'billto'], ['showCompanyAddress', 'Show Company Address', 'check', 'vendor'], ['showWords', 'Show Amount in Words', 'check', 'words'], ['showFreight', 'Show Freight', 'check', 'totals'], ['hideSubtotal', 'Hide Subtotal', 'check', 'items'], ['showDiscount', 'Show Discount', 'check', 'totals'], ['showDecimals', 'Show decimals', 'check', 'items'], ['showPartyPhone', 'Show customer phone', 'check', 'billto'], ['showReceived', 'Show received amount (invoices / bills)', 'check', 'totals'], ['showBalance', 'Show balance due (invoices / bills)', 'check', 'totals'], ['wordsSystem', 'Words style', 'select', [['intl', 'Million / Billion'], ['pk', 'Lakh / Crore']], 'words'], ['freightLabel', 'Freight label', 'text', 'totals']] },
   ] },
   header: { label: 'Header', icon: 'proj', secs: [
-    { id: 'margins', label: 'Template Margins/Name', icon: 'proj', grid: 1, f: [['title', 'Report Name', 'text', 'auto'], ['mTop', 'Top Margin (mm)', 'number'], ['mLeft', 'Left Margin (mm)', 'number'], ['mRight', 'Right Margin (mm)', 'number'], ['mBottom', 'Bottom Margin (mm)', 'number']] },
-    { id: 'dtitle', label: 'Document Title', tg: 'showTitle', grid: 1, f: [['titleSize', 'Font Size', 'number'], ['titleColor', 'Choose Color', 'color']] },
-    { id: 'date', label: 'Show Date', tg: 'showDate', grid: 1, f: [['dateTitle', 'Title', 'text', 'full'], ['dateSize', 'Font Size', 'number'], ['dateColor', 'Choose Color', 'color']] },
-    { id: 'org', label: 'Organization Name', tg: 'showCompanyName', grid: 1, f: [['coNameSize', 'Name Size', 'number'], ['coNameColor', 'Choose Color', 'color']] },
-    { id: 'ntn', label: 'Organization NTN / STRN', tg: 'showNtn', grid: 1, f: [['ntnTitle', 'Title', 'text', 'full'], ['ntnSize', 'NTN Size', 'number'], ['ntnColor', 'Choose Color', 'color']] },
-    { id: 'due', label: 'Due On / Valid Until', tg: 'showDueDate', grid: 1, f: [['dueTitle', 'Title', 'text', 'full'], ['dueSize', 'Font Size', 'number'], ['dueColor', 'Choose Color', 'color'], ['showExpiry', 'Always show expiry on estimates', 'check']] },
-    { id: 'bal', label: 'Balance Due', tg: 'showBalanceTop', grid: 1, f: [['balSize', 'Balance Size', 'number'], ['balColor', 'Choose Color', 'color']] },
-    { id: 'bill', label: 'Bill To', tg: 'showBillTo', grid: 1, f: [['billToTitle', 'Bill To Title', 'text', 'full'], ['billToSize', 'Font Size', 'number'], ['billAddrSize', 'Address Font Size', 'number'], ['billToColor', 'Choose Color', 'color']] },
-    { id: 'ref', label: 'Ref No', tg: 'showRef', grid: 1, f: [['refTitle', 'Title', 'text', 'full'], ['refSize', 'Font Size', 'number'], ['refColor', 'Choose Color', 'color']] },
-    { id: 'btrn', label: 'Bill To NTN', tg: 'showPartyNtn', grid: 1, f: [['partyNtnLabel', 'NTN Label', 'text', 'full'], ['partyNtnSize', 'Font Size', 'number'], ['partyNtnColor', 'Choose Color', 'color']] },
-    { id: 'ship', label: 'Ship To', tg: 'showShipTo', f: [['shipToTitle', 'Ship To Title', 'text']] },
-    { id: 'vendor', label: 'Company Block (Vendor)', tg: 'showVendor', f: [['vendorTitle', 'Block Title', 'text']] },
-    { id: 'himg', label: 'Header Image', tg: 'showHeaderImage', f: [['headerImage', 'Letterhead image (replaces logo & company name)', 'image']] },
-    { id: 'more', label: 'Project / Salesman / Place of Supply', grid: 1, f: [['showProject', 'Show Project', 'check'], ['showSalesman', 'Show Salesman', 'check'], ['showSupply', 'Show Place of Supply', 'check']] },
-    { id: 'adv', label: 'Show Advance Tax', tg: 'showAdvanceTax', grid: 1, f: [['advTaxLabel', 'Label', 'text', 'full'], ['advTaxRate', 'Rate %', 'number']] },
+    { id: 'margins', z: 'title', label: 'Template Margins/Name', icon: 'proj', grid: 1, f: [['title', 'Report Name', 'text', 'auto'], ['mTop', 'Top Margin (mm)', 'number'], ['mLeft', 'Left Margin (mm)', 'number'], ['mRight', 'Right Margin (mm)', 'number'], ['mBottom', 'Bottom Margin (mm)', 'number']] },
+    { id: 'dtitle', z: 'title', label: 'Document Title', tg: 'showTitle', grid: 1, f: [['titleSize', 'Font Size', 'number'], ['titleColor', 'Choose Color', 'color']] },
+    { id: 'date', z: 'm-date', label: 'Show Date', tg: 'showDate', grid: 1, f: [['dateTitle', 'Title', 'text', 'full'], ['dateSize', 'Font Size', 'number'], ['dateColor', 'Choose Color', 'color']] },
+    { id: 'org', z: 'head', label: 'Organization Name', tg: 'showCompanyName', grid: 1, f: [['coNameSize', 'Name Size', 'number'], ['coNameColor', 'Choose Color', 'color']], note: 'Shows at the top when no Header Image is used.' },
+    { id: 'ntn', z: 'vendor', label: 'Organization NTN / STRN', tg: 'showNtn', grid: 1, f: [['ntnTitle', 'Title', 'text', 'full'], ['ntnSize', 'NTN Size', 'number'], ['ntnColor', 'Choose Color', 'color']] },
+    { id: 'due', z: 'm-due', label: 'Due On / Valid Until', tg: 'showDueDate', grid: 1, f: [['dueTitle', 'Title', 'text', 'auto'], ['dueSize', 'Font Size', 'number'], ['dueColor', 'Choose Color', 'color'], ['showExpiry', 'Always show expiry on estimates', 'check']] },
+    { id: 'bal', z: 'm-bal', label: 'Balance Due', tg: 'showBalanceTop', grid: 1, f: [['balSize', 'Balance Size', 'number'], ['balColor', 'Choose Color', 'color']], note: 'Shows on invoices and bills only.' },
+    { id: 'bill', z: 'billto', label: 'Bill To', tg: 'showBillTo', grid: 1, f: [['billToTitle', 'Bill To Title', 'text', 'full'], ['billToSize', 'Font Size', 'number'], ['billAddrSize', 'Address Font Size', 'number'], ['billToColor', 'Choose Color', 'color']] },
+    { id: 'ref', z: 'm-ref', label: 'Ref No', tg: 'showRef', grid: 1, f: [['refTitle', 'Title', 'text', 'full'], ['refSize', 'Font Size', 'number'], ['refColor', 'Choose Color', 'color']] },
+    { id: 'btrn', z: 'billto', label: 'Bill To NTN', tg: 'showPartyNtn', grid: 1, f: [['partyNtnLabel', 'NTN Label', 'text', 'full'], ['partyNtnSize', 'Font Size', 'number'], ['partyNtnColor', 'Choose Color', 'color']] },
+    { id: 'ship', z: 'ship', label: 'Ship To', tg: 'showShipTo', grid: 1, f: [['shipToTitle', 'Ship To Title', 'text', 'full'], ['shipToSize', 'Font Size', 'number'], ['shipAddrSize', 'Address Font Size', 'number'], ['shipToColor', 'Choose Color', 'color']] },
+    { id: 'vendor', z: 'vendor', label: 'Company Block (Vendor)', tg: 'showVendor', grid: 1, f: [['vendorTitle', 'Block Title', 'text', 'full'], ['coAddrSize', 'Address Font Size', 'number']] },
+    { id: 'himg', z: 'head', label: 'Header Image', tg: 'showHeaderImage', f: [['headerH', 'Header Height (px, empty = automatic)', 'number'], ['headerImage', 'Letterhead image (replaces logo & company name)', 'image']] },
+    { id: 'sm', z: 'm-sm', label: 'Salesman Configuration', tg: 'showSalesman', grid: 1, f: [['smTitle', 'Title', 'text', 'full'], ['smSize', 'Font Size', 'number'], ['smColor', 'Choose Color', 'color']] },
+    { id: 'more', z: 'meta', label: 'Project / Place of Supply', grid: 1, f: [['showProject', 'Show Project', 'check'], ['showSupply', 'Show Place of Supply', 'check']] },
+    { id: 'adv', z: 'adv', label: 'Show Advance Tax', tg: 'showAdvanceTax', grid: 1, f: [['advTaxLabel', 'Advance Tax Title', 'text', 'full'], ['advTaxRate', 'Rate %', 'number']] },
   ] },
   bank: { label: 'Bank Detail', icon: 'bank', secs: [
-    { id: 'bankd', label: 'Bank Details', tg: 'showBank', open: 1, grid: 1, f: [['bankName', 'Bank Name', 'text'], ['bankTitle', 'Account Title', 'text'], ['bankAcc', 'Account Number', 'text'], ['bankIban', 'IBAN', 'text'], ['bankBranch', 'Branch / Code', 'text', 'full'], ['bankText', 'Extra text (e.g. JazzCash / Easypaisa)', 'textarea', 'full']] },
+    { id: 'bankd', z: 'bank', label: 'Bank Detail', tg: 'showBank', open: 1, grid: 1, f: [['bankAccId', 'Bank', 'bank', 'full'], ['bankName', 'Bank Name (overrides)', 'text'], ['bankTitle', 'Account Title', 'text'], ['bankAcc', 'Account Number', 'text'], ['bankIban', 'IBAN', 'text'], ['bankBranch', 'Branch / Code', 'text', 'full'], ['bankText', 'Bank Notes', 'textarea'], ['bankSize', 'Font Size', 'number'], ['bankDescSize', 'Desc Font Size', 'number'], ['bankColor', 'Choose Color', 'color']] },
   ] },
   footer: { label: 'Footer', icon: 'list', secs: [
-    { id: 'notes', label: 'Notes & Terms', open: 1, f: [['showNotes', 'Show notes and the document’s terms', 'check'], ['showTermsText', 'Show default terms when the document has none', 'check'], ['termsText', 'Default terms & conditions', 'textarea']] },
-    { id: 'sig', label: 'Signatures & Stamp', tg: 'showSignatures', f: [['sigLabels', 'Signature labels (comma separated)', 'text'], ['stampImage', 'Stamp / signature image', 'image']] },
-    { id: 'fimg', label: 'Footer Image', tg: 'showFooterImage', f: [['footerImage', 'Footer image (address strip, contact bar…)', 'image'], ['footerText', 'Footer text', 'text']] },
+    { id: 'tot', z: 'totals', label: 'Taxable Total, Discount Amount', tg: 'showTotals', grid: 1, f: [['totalLabel', 'Total Title', 'text', 'full'], ['taxLabel', 'Tax Title', 'text', 'full'], ['totSize', 'Font Size', 'number'], ['totColor', 'Choose Color', 'color']] },
+    { id: 'sig', z: 'sig', label: 'Signatures', tg: 'showSignatures', grid: 1, f: [['sigLabels', 'Signature Label(s) — comma separated', 'text', 'full'], ['sigSize', 'Signature Size (px)', 'number'], ['sigLabelSize', 'Signature Label Size', 'number'], ['sigPos', 'Signature location', 'select', [['spread', 'Spread across'], ['left', 'Left'], ['center', 'Centre'], ['right', 'Right']], 'full'], ['sigImage', 'Signature image (shows above the first label)', 'image']] },
+    { id: 'stamp', z: 'stamp', label: 'Stamp Configuration', tg: 'showStamp', grid: 1, f: [['stampSize', 'Stamp Size (px)', 'number'], ['stampRight', 'Stamp Right Margin (mm)', 'number'], ['stampBottom', 'Stamp Bottom Margin (mm)', 'number'], ['stampTop', 'Stamp Top Margin (mm)', 'number'], ['stampImage', 'Stamp image', 'image']] },
+    { id: 'wm', z: 'wm', label: 'Watermark Configuration', tg: 'showWatermark', grid: 1, f: [['watermark', 'Watermark text (e.g. PAID, COPY)', 'text', 'full'], ['wmSize', 'Watermark Size', 'number'], ['wmPos', 'Watermark Location (0-100)', 'number'], ['wmRot', 'Watermark Rotation (deg)', 'number'], ['wmDepth', 'Watermark Depth (0-100)', 'number'], ['wmImage', 'Watermark image (used instead of text)', 'image']] },
+    { id: 'notes', z: 'notes', label: 'Notes Configuration', tg: 'showNotes', grid: 1, f: [['notesTitle', 'Notes Title', 'text'], ['notesSize', 'Font Size', 'number'], ['notesDescSize', 'Desc Font Size', 'number']] },
+    { id: 'terms', z: 'terms', label: 'Terms Configuration', tg: 'showTermsBlock', grid: 1, f: [['termsTitle', 'Terms Title', 'text'], ['termsSize', 'Font Size', 'number'], ['termsDescSize', 'Desc Font Size', 'number'], ['termsColor', 'Choose Color', 'color'], ['showTermsText', 'Use default terms when the document has none', 'check', 'full'], ['termsText', 'Default terms & conditions', 'textarea']] },
+    { id: 'fimg', z: 'foot', label: 'Footer Image Configuration', tg: 'showFooterImage', f: [['footerImage', 'Footer image (address strip, contact bar…)', 'image'], ['footH', 'Footer Size (px, empty = automatic)', 'number'], ['footerText', 'Footer text', 'text']] },
   ] },
   fonts: { label: 'Fonts', icon: 'edit', secs: [
-    { id: 'font', label: 'Fonts & Colours', open: 1, grid: 1, f: [['style', 'Template style', 'select', TE_STYLES, 'full'], ['font', 'Font family', 'select', TE_FONTS, 'full'], ['fontSize', 'Base font size (px)', 'number'], ['accent', 'Accent colour', 'color'], ['headBg', 'Table header colour', 'color'], ['headColor', 'Table header text', 'color']] },
+    { id: 'font', z: 'items', label: 'Font Customization', open: 1, grid: 1, f: [['style', 'Template style', 'select', TE_STYLES, 'full'], ['font', 'Font family', 'select', TE_FONTS, 'full'], ['fontSize', 'Base Font Size', 'number'], ['noSize', 'Invoice No / Tax Summary Font', 'number'], ['coAddrSize', 'Company Addresses Font Size', 'number'], ['thSize', 'Table Header Font Size', 'number'], ['tdSize', 'Table Content Font Size', 'number'], ['accent', 'Accent Color', 'color'], ['headBg', 'Table Header Background Color', 'color'], ['headColor', 'Table Header Text Color', 'color']] },
   ] },
 };
+const TE_ZLABEL = { head: 'Header', items: 'Item table', taxsum: 'Tax summary', title: 'Title', billto: 'Bill To', ship: 'Ship To', vendor: 'Company block', 'm-date': 'Date', 'm-due': 'Due / Valid until', 'm-bal': 'Balance due', 'm-ref': 'Ref No', 'm-sm': 'Salesman', meta: 'Details', adv: 'Advance tax', bank: 'Bank details', totals: 'Totals', words: 'Amount in words', sig: 'Signatures', stamp: 'Stamp', wm: 'Watermark', notes: 'Notes', terms: 'Terms', foot: 'Footer' };
 const TPL_NAMES = Object.fromEntries(TPL_TYPES);
+function tplSample(kind, doc) {
+  // the real document, padded with sample values so every option has something to show
+  const d = JSON.parse(JSON.stringify(doc));
+  if (!d.notes) d.notes = 'a) Payment will be 100% in advance.\nb) Prices are valid for the period shown.';
+  if (!d.terms) d._sampleTerms = true;
+  return d;
+}
 function tplEditor(kind, doc, after) {
   const s = DB.data.settings; s.tpl = s.tpl || {};
   const tk = kind === 'packing' ? 'invoice' : kind, variant = kind === 'packing' ? 'packing' : null;
-  doc = doc || sampleDoc(kind);
+  doc = tplSample(kind, doc || sampleDoc(kind));
   const cur = JSON.parse(JSON.stringify(getTpl(kind))); cur.cols = tplCols(cur, kind);
-  const saved = JSON.stringify(cur); let nav = 'general', open = { logo: 1 };
+  let saved = JSON.stringify(cur), nav = 'general', open = { logo: 1 }, focusZ = null, hist = [JSON.stringify(cur)], histT;
   let root = $('#teRoot'); if (root) root.remove();
   root = document.createElement('div'); root.id = 'teRoot'; document.body.appendChild(root);
   const priced = TK[tk]?.priced && kind !== 'packing' && kind !== 'dn';
   root.innerHTML = `<div class="te-ov"><div class="te" role="dialog">
-    <div class="te-top"><h3>${U.esc(TPL_NAMES[kind] || TK[tk]?.title || 'Document')} Template <span id="teLay"></span></h3><span class="sp"></span>
-      <select id="teLayout" class="es-sel">${opts([['A4', 'A4 page'], ['80mm', '80mm thermal']], cur.layout, null)}</select>
-      <button class="icon-btn" id="teX" title="Close">${icon('x')}</button></div>
+    <div class="te-top"><h3>${U.esc(TPL_NAMES[kind] || TK[tk]?.title || 'Document')} Template <span id="teLay"></span></h3><span class="te-dirty" id="teDirty" hidden>● Unsaved changes</span><span class="sp"></span>
+      <label class="muted sm">Paper</label><select id="teLayout" class="es-sel">${opts([['A4', 'A4 page'], ['80mm', '80mm thermal']], cur.layout, null)}</select>
+      <button class="icon-btn" id="teX" title="Close (Esc)">${icon('x')}</button></div>
     <div class="te-body">
       <nav class="te-nav">${Object.entries(TE).map(([k, v]) => `<button data-n="${k}">${icon(v.icon)}<span>${v.label}</span></button>`).join('')}</nav>
-      <div class="te-panel"><div class="te-ph" id="teH"></div><div class="te-sc" id="teSc"></div></div>
-      <div class="te-prev"><div class="te-pbar"><button data-p="dl">${icon('dl')} Download</button><button data-p="print">${icon('print')} Print</button><button data-p="save">${icon('check')} Save</button><span class="sp"></span>
+      <div class="te-panel"><div class="te-ph"><span id="teH"></span><span class="sp"></span><button class="te-mini" id="teOpenAll" title="Open / close all sections">Expand all</button></div><div class="te-sc" id="teSc"></div></div>
+      <div class="te-prev"><div class="te-pbar"><button data-p="dl">${icon('dl')} Download</button><button data-p="print">${icon('print')} Print</button><button data-p="save" class="te-save">${icon('check')} Save</button>
+        <button data-p="undo" id="teUndo" title="Undo (Ctrl+Z)" disabled>↶ Undo</button><span class="te-live" id="teLive"><i></i> Live preview</span><span class="sp"></span>
         <button data-p="all" title="Copy these settings to every document type">Apply to all types</button><button data-p="reset">Reset</button></div>
-        <div class="te-pw" id="tePW"><div class="paper" id="tePaper"></div></div></div>
+        <div class="te-pw" id="tePW"><div class="te-80note" id="te80" hidden>80mm thermal receipts use a compact layout — header image, logo, company name, columns (#, SKU, unit, discount), totals, words, notes, bank and footer options apply. Switch Paper to A4 to use every option.</div><div class="paper" id="tePaper"></div></div></div>
     </div></div></div>`;
   const dirty = () => JSON.stringify(cur) !== saved;
   const close = () => { root.remove(); window.removeEventListener('resize', fit); if (after) after(); };
   const tryClose = () => dirty() ? confirmBox('Close without saving your template changes?', close, 'Discard changes') : close();
   const fit = () => fitPaper($('#tePaper'), $('#tePW'));
-  let tm; const draw = () => { clearTimeout(tm); tm = setTimeout(() => {
+  const flash = z => {
+    const live = $('#teLive'); live.classList.remove('pulse'); void live.offsetWidth; live.classList.add('pulse');
+    if (!z || z === 'doc') return;
+    const el = $(`#tePaper [data-z="${z}"]`) || (z.startsWith('m-') ? $('#tePaper [data-z="meta"]') : null);
+    if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.classList.remove('te-flash'); void el.offsetWidth; el.classList.add('te-flash'); live.innerHTML = `<i></i> Updated: ${TE_ZLABEL[z] || 'page'}`; }
+    else live.innerHTML = `<i></i> ${TE_ZLABEL[z] || 'This part'} is hidden${cur.layout === '80mm' ? ' on 80mm' : ''}`;
+  };
+  let tm; const draw = z => { clearTimeout(tm); if (z) focusZ = z; tm = setTimeout(() => {
     const keep = s.tpl[kind]; s.tpl[kind] = cur;
-    try { $('#tePaper').innerHTML = renderDocPrint(tk, doc, variant); } finally { s.tpl[kind] = keep; }
+    try { $('#tePaper').innerHTML = renderDocPrint(tk, doc, variant); } catch (e) { console.error(e); $('#tePaper').innerHTML = `<div class="empty">Preview error: ${U.esc(e.message)}</div>`; } finally { s.tpl[kind] = keep; }
     $('#tePaper').className = 'paper' + (cur.layout === '80mm' ? ' p80w' : ''); $('#tePaper').setAttribute('style', paperStyle(cur));
-    $('#teLay').textContent = `(${cur.layout === '80mm' ? '80mm' : 'A4'})`; fit();
-  }, 60); };
+    $('#teLay').textContent = `(${cur.layout === '80mm' ? '80mm' : 'A4'})`; $('#te80').hidden = cur.layout !== '80mm';
+    $('#teDirty').hidden = !dirty(); $('#teUndo').disabled = hist.length < 2;
+    fit(); if (focusZ) { flash(focusZ); focusZ = null; }
+  }, 50); };
+  const remember = () => { clearTimeout(histT); histT = setTimeout(() => { const j = JSON.stringify(cur); if (hist[hist.length - 1] !== j) { hist.push(j); if (hist.length > 60) hist.shift(); } $('#teUndo').disabled = hist.length < 2; }, 350); };
+  const changed = z => { remember(); draw(z); };
 
-  const fld = ([k, label, type, o, wide]) => {
-    if (type === 'select' && typeof o === 'string') { wide = o; o = null; }
-    if (type === 'text' && o) wide = o;
-    const v = cur[k], w = wide === 'full' ? 'full' : '';
-    if (type === 'check') return `<label class="te-chk ${w}"><input type="checkbox" data-k="${k}" ${v ? 'checked' : ''}> ${label}</label>`;
-    if (type === 'number') return `<div class="te-f ${w}"><label>${label}</label><input type="number" step="any" data-k="${k}" value="${U.esc(v ?? '')}"></div>`;
-    if (type === 'color') return `<div class="te-f ${w}"><label>${label}</label><div class="te-color"><input data-k="${k}" value="${U.esc(v || '#000000')}"><input type="color" data-kc="${k}" value="${/^#[0-9a-f]{6}$/i.test(v) ? v : '#000000'}"></div></div>`;
-    if (type === 'select') return `<div class="te-f ${w}"><label>${label}</label><select data-k="${k}">${opts(o, v, null)}</select></div>`;
-    if (type === 'textarea') return `<div class="te-f full"><label>${label}</label><textarea rows="4" data-k="${k}">${U.esc(v || '')}</textarea></div>`;
-    if (type === 'image') return `<div class="te-f full"><label>${label}</label><div class="te-img">${v ? `<img src="${v}">` : '<span class="muted sm">No image</span>'}<label class="btn sm0">${icon('up')} ${v ? 'Change' : 'Upload'}<input type="file" accept="image/*" hidden data-img="${k}"></label>${v ? `<button class="btn sm0 danger ghost" data-clr="${k}">Remove</button>` : ''}</div></div>`;
-    if (type === 'logo') return `<div class="te-f full"><label>${label} <span class="muted sm">(used on all documents)</span></label><div class="te-img">${s.logo ? `<img src="${s.logo}">` : '<span class="muted sm">No logo</span>'}<label class="btn sm0">${icon('up')} ${s.logo ? 'Change' : 'Upload'}<input type="file" accept="image/*" hidden data-logo></label>${s.logo ? '<button class="btn sm0 danger ghost" data-logoclr>Remove</button>' : ''}</div></div>`;
-    if (type === 'cols') return cur.cols.map((c, i) => { const dis = !priced && TPL_PRICE_COLS.includes(c.k); return `<div class="te-col ${c.on ? '' : 'off'} ${dis ? 'dis' : ''}">
+  const dz = (attr, v, label) => `<div class="te-drop ${v ? 'has' : ''}" ${attr}>${v ? `<img src="${v}">` : `<span class="te-upic">${icon('up')}</span><span>Drop an image here or click to upload ${U.esc(label)}</span><small class="muted">PNG or JPG — large images are resized automatically</small>`}<input type="file" accept="image/*" hidden></div>
+    ${v ? `<div class="te-imgact"><span class="muted sm">Click the image to replace it</span><button class="te-rm" ${attr.replace('data-drop', 'data-rmimg')}>Remove Image</button></div>` : ''}`;
+  const fld = ([k, label, type, o, z2]) => {
+    let wide = '';
+    if (type === 'select' && typeof o === 'string') wide = o;
+    if (['text', 'check', 'number', 'color'].includes(type) && typeof o === 'string' && o !== 'auto' && o !== 'full') z2 = o;
+    if (o === 'full' || type === 'textarea' || type === 'image' || type === 'logo' || type === 'cols' || type === 'bank') wide = 'full';
+    if (type === 'select' && typeof z2 === 'string' && z2 === 'full') wide = 'full';
+    const v = cur[k], w = wide === 'full' ? 'full' : '', zz = z2 && z2 !== 'full' ? `data-z2="${z2}"` : '';
+    if (type === 'check') return `<label class="te-chk ${w}"><input type="checkbox" data-k="${k}" ${zz} ${v ? 'checked' : ''}> ${label}</label>`;
+    if (type === 'number') return `<div class="te-f ${w}"><label>${label}</label><input type="number" step="any" data-k="${k}" value="${U.esc(v ?? '')}" placeholder="${U.esc(String(TPL_DEFAULT[k] ?? ''))}"></div>`;
+    if (type === 'color') return `<div class="te-f ${w}"><label>${label}</label><div class="te-color"><input data-k="${k}" value="${U.esc(v || '#000000')}" maxlength="7"><input type="color" data-kc="${k}" value="${/^#[0-9a-f]{6}$/i.test(v) ? v : '#000000'}"></div></div>`;
+    if (type === 'select') return `<div class="te-f ${w}"><label>${label}</label><select data-k="${k}" ${zz}>${opts(o, v, null)}</select></div>`;
+    if (type === 'bank') { const banks = cashBankAccounts().filter(a => !/cash/i.test(a.name)); return `<div class="te-f full"><label>${label}</label><select data-k="${k}">${opts(banks.map(a => [a.id, `${a.code} · ${a.name}`]), v, banks.length ? '— Choose a bank account —' : '— No bank accounts in Chart of Accounts —')}</select></div>`; }
+    if (type === 'textarea') return `<div class="te-f full"><label>${label}</label><textarea rows="4" data-k="${k}" ${zz}>${U.esc(v || '')}</textarea></div>`;
+    if (type === 'image') return `<div class="te-f full"><label>${label}</label>${dz(`data-drop="${k}"`, v, label.split(' (')[0].toLowerCase())}</div>`;
+    if (type === 'logo') return `<div class="te-f full"><label>${label} <span class="muted sm">(used on all documents)</span></label>${dz('data-drop="@logo"', s.logo, 'logo')}</div>`;
+    if (type === 'cols') return `<div class="te-colhint muted sm">Tick to show a column. Use ▲ ▼ to change the order — the preview updates instantly.</div>` + cur.cols.map((c, i) => { const dis = !priced && TPL_PRICE_COLS.includes(c.k); return `<div class="te-col ${c.on ? '' : 'off'} ${dis ? 'dis' : ''}">
       <div class="te-colh"><label class="te-chk"><input type="checkbox" data-c="${i}:on" ${c.on ? 'checked' : ''} ${dis ? 'disabled' : ''}> <b>${U.esc(TPL_COLS.find(d => d.k === c.k)?.name || c.k)}</b></label>${dis ? '<span class="muted sm">not on this document</span>' : ''}<span class="sp"></span>
         <button class="te-mv" data-mv="${i}:-1" title="Move up" ${i ? '' : 'disabled'}>▲</button><button class="te-mv" data-mv="${i}:1" title="Move down" ${i < cur.cols.length - 1 ? '' : 'disabled'}>▼</button></div>
-      <div class="te-grid"><div class="te-f"><label>Column Width</label><input type="number" step="0.1" min="0.5" data-c="${i}:w" value="${c.w}"></div><div class="te-f"><label>Column Name</label><input data-c="${i}:name" value="${U.esc(c.name)}"></div></div>
+      <div class="te-cb"><div class="te-grid"><div class="te-f"><label>Column Width</label><input type="number" step="0.1" min="0.5" data-c="${i}:w" value="${c.w}"></div><div class="te-f"><label>Column Name</label><input data-c="${i}:name" value="${U.esc(c.name)}"></div></div>
       <div class="te-f"><label>Column Placement</label><div class="te-al">${['l', 'c', 'r'].map(a => `<button data-al="${i}:${a}" class="${c.al === a ? 'on' : ''}" title="${{ l: 'Left', c: 'Centre', r: 'Right' }[a]}"><i class="al-${a}"></i></button>`).join('')}</div></div>
-      ${c.k === 'qty' ? `<label class="te-chk"><input type="checkbox" data-c="${i}:unit" ${c.unit ? 'checked' : ''}> Show Unit</label>` : ''}${c.k === 'item' ? `<label class="te-chk"><input type="checkbox" data-c="${i}:desc" ${c.desc !== false ? 'checked' : ''}> Show item description</label>` : ''}</div>`; }).join('');
-    return `<div class="te-f ${w}"><label>${label}</label><input data-k="${k}" value="${U.esc(v ?? '')}" ${o === 'auto' ? 'placeholder="Automatic (e.g. Quotation)"' : ''}></div>`;
+      ${c.k === 'qty' ? `<label class="te-chk"><input type="checkbox" data-c="${i}:unit" ${c.unit ? 'checked' : ''}> Show Unit</label>` : ''}${c.k === 'item' ? `<label class="te-chk"><input type="checkbox" data-c="${i}:desc" ${c.desc !== false ? 'checked' : ''}> Show item description</label>` : ''}</div></div>`; }).join('');
+    return `<div class="te-f ${w}"><label>${label}</label><input data-k="${k}" ${zz} value="${U.esc(v ?? '')}" ${o === 'auto' ? 'placeholder="Automatic (e.g. Quotation / Valid Until)"' : ''}></div>`;
   };
   const panel = () => {
-    const N = TE[nav];
+    const N = TE[nav], sc = $('#teSc'), top = sc.scrollTop;
     $$('.te-nav [data-n]').forEach(b => b.classList.toggle('on', b.dataset.n === nav));
     $('#teH').textContent = N.label;
-    $('#teSc').innerHTML = N.secs.map(sec => { const isOpen = open[sec.id] ?? sec.open;
-      return `<div class="te-acc ${isOpen ? 'open' : ''}" data-sec="${sec.id}"><div class="te-ah">${sec.tg ? `<input type="checkbox" data-k="${sec.tg}" ${cur[sec.tg] ? 'checked' : ''} title="Show / hide">` : icon(sec.icon || 'list')}<span>${sec.label}</span><i>${isOpen ? '−' : '+'}</i></div>
-        <div class="te-ab ${sec.grid ? 'te-grid' : ''}">${sec.f.map(fld).join('')}</div></div>`; }).join('');
+    sc.innerHTML = N.secs.map(sec => { const isOpen = open[sec.id] ?? sec.open, off = sec.tg && !cur[sec.tg];
+      return `<div class="te-acc ${isOpen ? 'open' : ''} ${off ? 'off' : ''}" data-sec="${sec.id}" data-z="${sec.z || ''}"><div class="te-ah">${sec.tg ? `<input type="checkbox" data-k="${sec.tg}" ${cur[sec.tg] ? 'checked' : ''} title="${cur[sec.tg] ? 'Shown — click to hide' : 'Hidden — click to show'}">` : icon(sec.icon || 'list')}<span>${sec.label}</span>${sec.tg ? `<em class="te-state">${off ? 'Hidden' : 'Shown'}</em>` : ''}<i>${isOpen ? '−' : '+'}</i></div>
+        <div class="te-ab ${sec.grid ? 'te-grid' : ''}">${sec.note ? `<div class="te-note full">${sec.note}</div>` : ''}${off ? '<div class="te-note full">This part is hidden on the page. Tick the box above to show it.</div>' : ''}${sec.f.map(fld).join('')}</div></div>`; }).join('');
+    sc.scrollTop = top;
   };
-  const rerender = () => { panel(); draw(); };
+  const secZ = el => { const sec = el.closest('[data-sec]'); return el.dataset.z2 || (sec && sec.dataset.z) || 'doc'; };
+  const rerender = z => { panel(); changed(z); };
+  const pickImage = (key, file) => {
+    if (!file || !/^image\//.test(file.type)) return toast('Please choose an image file', 'err');
+    const max = key === 'stampImage' || key === 'sigImage' ? 500 : key === 'wmImage' ? 900 : key === '@logo' ? 600 : 1800;
+    readImage(file, max, url => { if (key === '@logo') { s.logo = url; DB.save(); toast('Logo saved'); rerender('head'); } else { cur[key] = url; const sec = TE_IMG_SEC[key]; if (sec && TE_IMG_TOGGLE[key] && !cur[TE_IMG_TOGGLE[key]]) cur[TE_IMG_TOGGLE[key]] = true; rerender(sec); } });
+  };
+  const TE_IMG_SEC = { headerImage: 'head', footerImage: 'foot', stampImage: 'stamp', sigImage: 'sig', wmImage: 'wm' };
+  const TE_IMG_TOGGLE = { headerImage: 'showHeaderImage', footerImage: 'showFooterImage', stampImage: 'showStamp', sigImage: 'showSignatures', wmImage: 'showWatermark' };
   root.addEventListener('click', e => {
-    const n = e.target.closest('[data-n]'); if (n) { nav = n.dataset.n; return panel(); }
-    const ah = e.target.closest('.te-ah'); if (ah && e.target.tagName !== 'INPUT') { const id = ah.parentElement.dataset.sec; open[id] = !ah.parentElement.classList.contains('open'); return panel(); }
-    const mv = e.target.closest('[data-mv]'); if (mv) { const [i, d] = mv.dataset.mv.split(':').map(Number); const a = cur.cols; [a[i], a[i + d]] = [a[i + d], a[i]]; return rerender(); }
-    const al = e.target.closest('[data-al]'); if (al) { const [i, a] = al.dataset.al.split(':'); cur.cols[+i].al = a; return rerender(); }
-    const clr = e.target.closest('[data-clr]'); if (clr) { cur[clr.dataset.clr] = ''; return rerender(); }
-    if (e.target.closest('[data-logoclr]')) { s.logo = ''; DB.save(); return rerender(); }
+    const nb = e.target.closest('[data-n]'); if (nb) { nav = nb.dataset.n; $('#teSc').scrollTop = 0; return panel(); }
+    const ah = e.target.closest('.te-ah'); if (ah && e.target.tagName !== 'INPUT') { const acc = ah.parentElement, id = acc.dataset.sec; open[id] = !acc.classList.contains('open'); panel(); if (open[id]) flash(acc.dataset.z); return; }
+    const mv = e.target.closest('[data-mv]'); if (mv) { const [i, d] = mv.dataset.mv.split(':').map(Number); const a = cur.cols; [a[i], a[i + d]] = [a[i + d], a[i]]; return rerender('items'); }
+    const al = e.target.closest('[data-al]'); if (al) { e.preventDefault(); const [i, a] = al.dataset.al.split(':'); cur.cols[+i].al = a; return rerender('items'); }
+    const rm = e.target.closest('[data-rmimg]'); if (rm) { const k = rm.dataset.rmimg; if (k === '@logo') { s.logo = ''; DB.save(); return rerender('head'); } cur[k] = ''; return rerender(TE_IMG_SEC[k]); }
+    const drop = e.target.closest('[data-drop]'); if (drop) return drop.querySelector('input[type=file]').click();
+    if (e.target.id === 'teOpenAll') { const all = TE[nav].secs.every(x => open[x.id] ?? x.open); TE[nav].secs.forEach(x => open[x.id] = !all); e.target.textContent = all ? 'Expand all' : 'Collapse all'; return panel(); }
     const pb = e.target.closest('[data-p]'); if (pb) {
       const a = pb.dataset.p, keep = s.tpl[kind];
-      if (a === 'save') { s.tpl[kind] = JSON.parse(JSON.stringify(cur)); DB.save(); toast('Template saved'); return close(); }
+      if (a === 'save') { s.tpl[kind] = JSON.parse(JSON.stringify(cur)); DB.save(); saved = JSON.stringify(cur); toast('Template saved'); return close(); }
+      if (a === 'undo') { if (hist.length < 2) return; hist.pop(); const prev = JSON.parse(hist[hist.length - 1]); Object.keys(cur).forEach(k => delete cur[k]); Object.assign(cur, prev); panel(); return draw('doc'); }
       if (a === 'print' || a === 'dl') { s.tpl[kind] = cur; let html; try { html = renderDocPrint(tk, doc, variant); } finally { s.tpl[kind] = keep; } return a === 'print' ? doPrint(html, cur.layout) : pdfFromHtml(html, cur, (doc.no || 'template').replace(/[^\w.-]+/g, '_')); }
-      if (a === 'reset') return confirmBox('Reset this template to the default design?', () => { const keepS = s.tpl[kind]; delete s.tpl[kind]; const base = getTpl(kind); if (keepS) s.tpl[kind] = keepS; Object.keys(cur).forEach(k => delete cur[k]); Object.assign(cur, JSON.parse(JSON.stringify(base)), { cols: JSON.parse(JSON.stringify(TPL_COLS)) }); rerender(); }, 'Reset');
+      if (a === 'reset') return confirmBox('Reset this template to the default design? (Your logo and other document types are not changed.)', () => { const keepS = s.tpl[kind]; delete s.tpl[kind]; const base = getTpl(kind); if (keepS) s.tpl[kind] = keepS; Object.keys(cur).forEach(k => delete cur[k]); Object.assign(cur, JSON.parse(JSON.stringify(base)), { cols: JSON.parse(JSON.stringify(TPL_COLS)) }); rerender('doc'); }, 'Reset');
       if (a === 'all') return confirmBox('Copy this design to every document type? Each type keeps its own title, and delivery/packing documents keep prices hidden.', () => {
-        TPL_TYPES.forEach(([k]) => { const c = JSON.parse(JSON.stringify(cur)); delete c.title; s.tpl[k] = Object.assign({}, s.tpl[k] || {}, c); }); DB.save(); toast('Applied to all document types'); }, 'Apply to all');
+        TPL_TYPES.forEach(([k]) => { const c = JSON.parse(JSON.stringify(cur)); delete c.title; s.tpl[k] = Object.assign({}, s.tpl[k] || {}, c); }); DB.save(); saved = JSON.stringify(cur); draw(); toast('Applied to all document types'); }, 'Apply to all');
     }
   });
   const onVal = e => {
     const el = e.target;
-    if (el.dataset.k) { const k = el.dataset.k; cur[k] = el.type === 'checkbox' ? el.checked : el.type === 'number' ? (el.value === '' ? '' : U.num(el.value)) : el.value;
-      if (el.closest('.te-color')) { const c = el.parentElement.querySelector('[data-kc]'); if (/^#[0-9a-f]{6}$/i.test(el.value)) c.value = el.value; }
-      if (k === 'layout') rerender(); else draw(); }
-    if (el.dataset.kc) { cur[el.dataset.kc] = el.value; el.parentElement.querySelector('[data-k]').value = el.value; draw(); }
-    if (el.dataset.c) { const [i, p] = el.dataset.c.split(':'); cur.cols[+i][p] = el.type === 'checkbox' ? el.checked : p === 'w' ? U.num(el.value) || 1 : el.value; if (p === 'on') { el.closest('.te-col').classList.toggle('off', !el.checked); } draw(); }
+    if (el.dataset.k) {
+      const k = el.dataset.k;
+      if (el.closest('.te-color')) { if (!/^#[0-9a-f]{6}$/i.test(el.value)) return; el.parentElement.querySelector('[data-kc]').value = el.value; }
+      cur[k] = el.type === 'checkbox' ? el.checked : el.type === 'number' ? (el.value === '' ? '' : U.num(el.value)) : el.value;
+      if (el.closest('.te-ah')) { const acc = el.closest('.te-acc'); open[acc.dataset.sec] = true; panel(); return changed(acc.dataset.z); }
+      if (el.type === 'checkbox' && el.closest('.te-ab')) { const acc = el.closest('.te-acc'); if (acc && TE[nav].secs.find(x => x.id === acc.dataset.sec)?.tg === k) { panel(); } }
+      return changed(secZ(el));
+    }
+    if (el.dataset.kc) { cur[el.dataset.kc] = el.value; el.parentElement.querySelector('[data-k]').value = el.value; return changed(secZ(el)); }
+    if (el.dataset.c) { const [i, p] = el.dataset.c.split(':'); cur.cols[+i][p] = el.type === 'checkbox' ? el.checked : p === 'w' ? U.num(el.value) || 1 : el.value; if (p === 'on') el.closest('.te-col').classList.toggle('off', !el.checked); return changed('items'); }
   };
-  root.addEventListener('input', onVal);
+  root.addEventListener('input', e => { if (e.target.type !== 'file') onVal(e); });
   root.addEventListener('change', e => {
     const el = e.target;
-    if (el.dataset.img !== undefined && el.files && el.files[0]) return readImage(el.files[0], el.dataset.img === 'stampImage' ? 400 : 1600, url => { cur[el.dataset.img] = url; rerender(); });
-    if (el.dataset.logo !== undefined && el.files && el.files[0]) return readImage(el.files[0], 600, url => { s.logo = url; DB.save(); toast('Logo saved'); rerender(); });
-    if (el.tagName === 'SELECT' || el.type === 'checkbox') onVal(e);
+    if (el.type === 'file') { const d = el.closest('[data-drop]'); if (d && el.files[0]) pickImage(d.dataset.drop, el.files[0]); el.value = ''; }
   });
-  $('#teLayout').onchange = e => { cur.layout = e.target.value; draw(); };
+  root.addEventListener('dragover', e => { const d = e.target.closest('[data-drop]'); if (d) { e.preventDefault(); d.classList.add('drag'); } });
+  root.addEventListener('dragleave', e => { const d = e.target.closest('[data-drop]'); if (d) d.classList.remove('drag'); });
+  root.addEventListener('drop', e => { const d = e.target.closest('[data-drop]'); if (d) { e.preventDefault(); d.classList.remove('drag'); pickImage(d.dataset.drop, e.dataTransfer.files[0]); } });
+  // clicking a part of the preview opens its settings
+  $('#tePaper').addEventListener('click', e => {
+    const z = e.target.closest('[data-z]')?.dataset.z; if (!z) return;
+    const hit = Object.entries(TE).map(([n, N]) => [n, N.secs.find(x => x.z === z)]).find(x => x[1]) || Object.entries(TE).map(([n, N]) => [n, N.secs.find(x => (x.f || []).some(f => f[3] === z || f[4] === z))]).find(x => x[1]);
+    for (const [n, sec] of hit ? [hit] : []) { if (sec) { nav = n; open[sec.id] = true; panel(); const el = $(`#teSc [data-sec="${sec.id}"]`); if (el) { el.scrollIntoView({ block: 'start', behavior: 'smooth' }); el.classList.remove('te-flash'); void el.offsetWidth; el.classList.add('te-flash'); } return; } }
+  });
+  $('#teLayout').onchange = e => { cur.layout = e.target.value; changed('doc'); };
   $('#teX').onclick = tryClose;
   root.addEventListener('mousedown', e => { if (e.target.classList.contains('te-ov')) tryClose(); });
-  document.addEventListener('keydown', function esc(e) { if (!document.body.contains(root)) return document.removeEventListener('keydown', esc); if (e.key === 'Escape' && !$('#modalRoot .overlay')) tryClose(); });
+  document.addEventListener('keydown', function esc(e) {
+    if (!document.body.contains(root)) return document.removeEventListener('keydown', esc);
+    if ($('#modalRoot .overlay')) return;
+    if (e.key === 'Escape') tryClose();
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); root.querySelector('[data-p=save]').click(); }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); root.querySelector('[data-p=undo]').click(); }
+  });
   window.addEventListener('hashchange', () => root.remove(), { once: true });
   window.addEventListener('resize', fit);
   panel(); draw();
