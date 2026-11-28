@@ -492,6 +492,94 @@ label.req,.cf-row label.req{color:#e0533d}
 .ee-keys{margin-left:8px}
 @media (max-width:1100px){.ee-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ee-bottom{grid-template-columns:1fr}.ee-tip{display:none}}
 @media (max-width:760px){.ee-wrap{overflow-x:auto}.ee-tbl{min-width:820px}}
+/* ---------- document layout v2 ---------- */
+.p2{display:flex;flex-direction:column;color:#111}
+.p2 .pd-himg{max-height:none;width:100%;margin:0 0 6px}
+.p2-co{display:flex;align-items:center;gap:14px;padding-bottom:8px}.p2-coname{font-weight:700;line-height:1.15}
+.p2-tb{text-align:right;margin:14px 0 18px}.p2-title{line-height:1.2}.p2-no{font-weight:700;font-size:1.25em;margin-top:4px}
+.p2-info{display:flex;gap:24px;align-items:flex-start;margin-bottom:16px}
+.p2-blk{flex:1;min-width:0;line-height:1.45}.p2-bt{font-weight:700;margin-bottom:2px}
+.p2-meta{border-collapse:collapse;margin-left:auto;align-self:center}.p2-meta td{padding:3px 0 3px 16px;white-space:nowrap}.p2-meta td:first-child{font-weight:700}
+.p2-items{width:100%;border-collapse:collapse;table-layout:fixed}
+.p2-items th{background:var(--thbg);color:var(--thfg);padding:9px 7px;font-weight:500;line-height:1.25;-webkit-print-color-adjust:exact;print-color-adjust:exact;vertical-align:middle}
+.p2-items td{padding:9px 7px;border-bottom:1px solid #d4d4d4;vertical-align:top;word-wrap:break-word}
+.p2-items .sm{font-size:.82em;color:#555}
+.p2-items .a-l{text-align:left}.p2-items .a-c{text-align:center}.p2-items .a-r{text-align:right}
+.p2-items td.a-r,.p2-items td.a-c{font-variant-numeric:tabular-nums;white-space:nowrap;word-wrap:normal}.p2-items td.a-l{word-wrap:break-word}
+.p2-items td,.p2-items th{padding-left:5px;padding-right:5px}
+.p2-items tr.p2-sub td{border-bottom:2px solid #c8c8c8;font-size:.92em}
+.p2-items tr{page-break-inside:avoid}
+.p2-bottom{display:flex;gap:18px;margin-top:6px;align-items:flex-start}.p2-left{flex:1}
+.p2-totals{border-collapse:collapse;min-width:46%}.p2-totals td{padding:9px 10px;text-align:right}.p2-totals td:first-child{color:#222}
+.p2-totals tr.g td,.p2-totals tr.g2 td{background:#f1f1f1;font-weight:700;font-size:1.08em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p2-taxsum{border-collapse:collapse;margin-top:8px;font-size:.92em}.p2-taxsum th,.p2-taxsum td{border:1px solid #ccc;padding:4px 10px}.p2-taxsum th{background:#f5f5f5}.p2-taxsum .a-r{text-align:right}
+.p2-words{margin-top:14px;font-size:1.1em}
+.p2-sec{margin-top:16px;font-size:.92em}.p2-sh{font-weight:700;font-size:.85em;margin-bottom:2px}
+.p2-bank{border:1px dashed #bbb;padding:8px 10px;border-radius:4px}.p2-bank td{padding:1px 10px 1px 0}
+.p2-foot{margin-top:auto;padding-top:14px}.p2-fimg{display:block;width:100%;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p2-classic .p2-items th{background:var(--pa);border:1px solid var(--pa)}.p2-classic .p2-items td{border:1px solid #bbb}.p2-classic .p2-totals td{border:1px solid #ddd}
+.p2-minimal .p2-items th{background:transparent;color:var(--pa);border-bottom:2px solid var(--pa);font-weight:700}.p2-minimal .p2-items td{border-bottom:1px solid #eee}.p2-minimal .p2-totals tr.g td{background:transparent;border-top:2px solid var(--pa)}
+.pdf-stage{position:fixed;left:-10000px;top:0;background:#fff}
+.pdf-stage .paper{min-height:0}
+/* ---------- template editor ---------- */
+#teRoot{position:relative;z-index:95}
+.te-ov{position:fixed;inset:0;background:rgba(13,27,36,.5);display:flex;padding:14px;z-index:95}
+.te{background:#fff;border-radius:12px;flex:1;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.te-top{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line)}.te-top h3{margin:0;font-size:17px;font-weight:500}
+.te-body{flex:1;display:grid;grid-template-columns:180px 420px minmax(0,1fr);min-height:0}
+.te-nav{display:flex;flex-direction:column;gap:6px;padding:12px;border-right:1px solid var(--line)}
+.te-nav button{display:flex;align-items:center;gap:10px;padding:11px 12px;border:0;background:none;border-radius:8px;cursor:pointer;font:inherit;font-size:15px;color:#374151;text-align:left}
+.te-nav button .ic{width:19px;height:19px}.te-nav button:hover{background:#f3f4f6}.te-nav button.on{background:#e5e7eb;font-weight:500}
+.te-panel{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:#fafafa}
+.te-ph{padding:10px 14px;font-size:17px;border-bottom:1px solid var(--line);background:#f3f4f6}
+.te-sc{flex:1;overflow:auto;padding:12px}
+.te-acc{background:#fff;border-radius:8px;margin-bottom:8px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.te-ah{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;user-select:none;background:#f7f7f8;border-radius:8px}
+.te-acc.open .te-ah{border-radius:8px 8px 0 0;border-bottom:1px solid var(--line)}
+.te-ah span{flex:1;font-size:15px}.te-ah i{font-style:normal;font-size:20px;color:#555;width:16px;text-align:center}.te-ah .ic{width:18px;color:#555}
+.te-ah input{width:18px;height:18px;accent-color:#1d74d0}
+.te-ab{display:none;padding:14px 16px;flex-direction:column;gap:12px}.te-acc.open .te-ab{display:flex}
+.te-acc.open .te-ab.te-grid{display:grid}
+.te-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.te-grid .full{grid-column:1/-1}
+.te-f{display:flex;flex-direction:column;gap:4px}.te-f label{font-size:12.5px;color:#4b5563}.te-f input,.te-f select,.te-f textarea{min-height:38px}
+.te-f input[type=number]{text-align:right}
+.te-chk{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer}.te-chk input{width:18px;height:18px;accent-color:#1d74d0}
+.te-color{display:flex}.te-color input:first-child{border-radius:7px 0 0 7px}.te-color input[type=color]{width:44px;padding:2px;border-radius:0 7px 7px 0;border-left:0;cursor:pointer}
+.te-img{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.te-img img{max-height:56px;max-width:220px;border:1px solid var(--line);border-radius:4px;background:#fff}
+.te-col{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.te-col.off{opacity:.7}.te-col.dis{opacity:.5}.te-colh{display:flex;align-items:center;gap:8px}
+.te-mv{border:1px solid var(--line);background:#fff;border-radius:5px;width:26px;height:24px;cursor:pointer;font-size:10px;color:#555}.te-mv:disabled{opacity:.35;cursor:default}
+.te-al{display:flex;gap:4px}.te-al button{width:34px;height:32px;border:1px solid #9ca3af;background:#fff;border-radius:6px;cursor:pointer;display:grid;place-items:center}
+.te-al button.on{background:#1d74d0;border-color:#1d74d0}.te-al i{display:block;width:14px;height:10px;background:linear-gradient(currentColor 0 0) 0 0/100% 2px,linear-gradient(currentColor 0 0) 0 50%/70% 2px,linear-gradient(currentColor 0 0) 0 100%/100% 2px;background-repeat:no-repeat;color:#555}
+.te-al i.al-c{background-position:0 0,50% 50%,0 100%}.te-al i.al-r{background-position:0 0,100% 50%,0 100%}.te-al button.on i{color:#fff}
+.te-prev{display:flex;flex-direction:column;min-height:0;background:#e5e7eb}
+.te-pbar{display:flex;align-items:center;gap:2px;padding:6px 10px;background:#fff;border-bottom:1px solid var(--line)}
+.te-pbar button{display:flex;align-items:center;gap:6px;border:0;background:none;padding:7px 10px;cursor:pointer;color:#4b5563;font:inherit;font-size:14px;border-radius:6px}
+.te-pbar button:hover{background:#f3f4f6;color:var(--acc)}.te-pbar button .ic{width:16px}
+.te-pw{flex:1;overflow:auto;padding:16px}.te-pw .paper{margin:0 auto}
+.te-types{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+.te-type{display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font:inherit}.te-type:hover{border-color:var(--acc);box-shadow:0 4px 14px rgba(15,35,50,.06)}
+/* ---------- document view ---------- */
+.vv{padding:0;overflow:visible}
+.vv-tabs{display:flex;align-items:center;gap:4px;padding:0 10px;border-bottom:1px solid var(--line)}
+.vv-tabs a{display:flex;align-items:center;gap:8px;padding:12px 16px;color:#4b5563;font-size:15px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.vv-tabs a .ic{width:18px}.vv-tabs a.on{color:#1d74d0;border-bottom-color:#1d74d0}
+.vv-ib{width:36px;height:36px;border-radius:8px;border:0;background:#f1f3f5;display:grid;place-items:center;cursor:pointer;color:#374151}.vv-ib .ic{width:17px}.vv-ib:hover{background:#e5e7eb}
+.vv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 16px 6px}
+.vv-no{font-size:20px;font-weight:600}.vv-sub{color:#4b5563;font-size:14px}
+.vv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin:6px 12px 0;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fafafa}
+.vv-b{display:flex;align-items:center;gap:6px;border:0;background:none;padding:7px 10px;border-radius:6px;cursor:pointer;color:#4b5563;font:inherit;font-size:14.5px}
+.vv-b .ic{width:17px}.vv-b:hover{background:#eef2f6;color:var(--acc)}
+.vv-bar>.vv-b+.vv-b,.vv-bar>.vv-dd,.vv-bar>.vv-b{position:relative}
+.vv-dd{position:relative}.vv-dd .cu-menu{left:0;right:auto;top:calc(100% + 4px)}.vv-dd .cu-menu .ic{width:16px}
+.vv-body{margin-top:8px;border-top:1px solid var(--line);border-radius:0 0 var(--r) var(--r)}
+.vv-paperbg{background:#e9edf1}
+.vv-pw{padding:18px;overflow:auto}.vv-pw .paper{margin:0 auto;min-height:0}
+.vv-log{padding:16px 20px}.vv-li{display:flex;gap:12px;padding:8px 0;border-left:2px solid var(--line);margin-left:6px;padding-left:16px;position:relative}
+.vv-li i{position:absolute;left:-7px;top:12px;width:12px;height:12px;border-radius:50%;background:#1d74d0;border:2px solid #fff}
+@media (max-width:1200px){.te-body{grid-template-columns:150px 360px minmax(0,1fr)}}
+@media (max-width:900px){.te-body{grid-template-columns:1fr;grid-auto-rows:auto}.te-nav{flex-direction:row;overflow:auto}.te-prev{min-height:60vh}}
+@media print{.vv-tabs,.vv-bar,.vv-head{display:none!important}}
 @media print{.cu-kpis,.cu-bar,.cu-chips,.cu-bulk,.cu-pg,.cu-cb,.cu-act,.cu-act+th{display:none!important}}
 </style>
 </head>
@@ -4079,7 +4167,7 @@ function sampleDoc(kind) {
     _party: { name: 'Sample Customer (Pvt) Ltd', address: 'Office 12, Main Boulevard', city: 'Lahore', phone: '0300-1234567', ntn: '1234567-8', terms: 30 },
     lines: [{ _name: 'Split AC 1.5 Ton Inverter', _sku: 'AC-150', _unit: 'Pcs', desc: 'With installation kit', qty: 2, rate: 148000, disc: 5 }, { _name: 'Copper Pipe 3/8"', _sku: 'CP-38', _unit: 'Ft', qty: 30, rate: 450, disc: 0 }, { _name: 'Installation Service', _sku: 'SRV-1', _unit: 'Job', qty: 2, rate: 3500, disc: 0 }] };
 }
-route('/templates', () => {
+route('/templates-classic', () => {
   const qs = new URLSearchParams(location.hash.split('?')[1] || '');
   const kind = TPL_TYPES.some(x => x[0] === qs.get('type')) ? qs.get('type') : 'invoice';
   const s = DB.data.settings; s.tpl = s.tpl || {};
@@ -4124,6 +4212,423 @@ route('/templates', () => {
 <script>
 'use strict';
 /* =========================================================
+   Template engine v2: A4 layout like the reference quotation,
+   live template editor (General / Header / Bank / Footer / Fonts),
+   real PDF download, and the document details view.
+   ========================================================= */
+const TPL_COLS = [
+  { k: 'num', on: true, w: 1, name: '#', al: 'c' },
+  { k: 'item', on: true, w: 6.2, name: 'Item & Description', al: 'l', desc: true },
+  { k: 'sku', on: true, w: 3, name: 'Sku', al: 'c' },
+  { k: 'disc', on: false, w: 2, name: 'Discount', al: 'r' },
+  { k: 'qty', on: true, w: 1.4, name: 'Qty', al: 'c', unit: false },
+  { k: 'rate', on: true, w: 2.2, name: 'Rate', al: 'r' },
+  { k: 'excl', on: true, w: 2.4, name: 'Exclusive Amount', al: 'r' },
+  { k: 'tax', on: true, w: 2, name: 'Tax', al: 'c' },
+  { k: 'incl', on: true, w: 2.4, name: 'Inclusive Amount', al: 'r' },
+];
+const TPL_PRICE_COLS = ['rate', 'disc', 'excl', 'tax', 'incl'];
+Object.assign(TPL_DEFAULT, {
+  style: 'modern', mTop: 8, mLeft: 8, mRight: 8, mBottom: 8, logoSize: 70,
+  showTitle: true, titleSize: 26, titleColor: '#111111',
+  dateTitle: 'Date', dateSize: 13, dateColor: '#111111',
+  coNameSize: 22, coNameColor: '#111111', ntnTitle: 'NTN #', ntnSize: 12, ntnColor: '#111111',
+  dueTitle: '', dueSize: 13, dueColor: '#111111', balSize: 13, balColor: '#111111',
+  billToTitle: 'Bill To:', billToSize: 18, billAddrSize: 13, billToColor: '#111111',
+  refTitle: 'Ref#', refSize: 13, refColor: '#111111',
+  partyNtnLabel: 'NTN No.', partyNtnSize: 13, partyNtnColor: '#111111',
+  showShipTo: false, shipToTitle: 'Ship To:', showVendor: true, vendorTitle: 'Vendor',
+  showHeaderImage: true, showProject: true, showSupply: false, showExpiry: true,
+  showAdvanceTax: false, advTaxLabel: 'Advance Income Tax', advTaxRate: 0.5,
+  taxLabel: 'Total Sales Tax', hideSubtotal: false, showTaxSummary: false, showDecimals: true, showFooterImage: true,
+  headBg: '#3a3a3a', headColor: '#ffffff', cols: null,
+  bankName: '', bankTitle: '', bankAcc: '', bankIban: '', bankBranch: '',
+});
+
+function tplCols(t, kind) {
+  if (Array.isArray(t.cols) && t.cols.length) return t.cols.map(c => Object.assign({}, TPL_COLS.find(d => d.k === c.k) || {}, c));
+  const cols = JSON.parse(JSON.stringify(TPL_COLS)), custom = (DB.data.settings.tpl || {})[kind];
+  if (custom && custom.colNum !== undefined) {   // migrate templates saved by the old editor
+    const m = { num: 'colNum', sku: 'colSku', qty: 'colQty', rate: 'colRate', disc: 'colDisc', excl: 'colExcl', tax: 'colTax', incl: 'colIncl' };
+    cols.forEach(c => { if (m[c.k]) c.on = !!t[m[c.k]]; if (c.k === 'qty') c.unit = !!t.colUnit; if (c.k === 'item') c.desc = t.colDesc !== false; });
+    if (!t.colExcl && !t.colIncl) Object.assign(cols.find(c => c.k === 'excl'), { on: true, name: 'Amount' });
+  }
+  return cols;
+}
+
+/* ---------- A4 renderer v2 ---------- */
+const _renderDocPrintV1 = renderDocPrint;
+renderDocPrint = function (kind, doc, variant) {
+  const pkind = variant || kind, t = getTpl(pkind);
+  window.__lastTpl = t;
+  if (t.layout === '80mm') return _renderDocPrintV1(kind, doc, variant);
+  return renderA4(kind, doc, pkind, t);
+};
+function renderA4(kind, doc, pkind, t) {
+  const T = TK[kind] || TK.invoice, s = DB.data.settings, PT = T.S ? 'C' : 'S', pk = T.S ? 'customerId' : 'supplierId';
+  const p = party(PT, doc[pk]) || doc._party || {}, br = DB.data.branches.find(b => b.id === doc.branchId);
+  const tot = calcDoc(doc), priced = T.priced && pkind !== 'packing' && pkind !== 'dn';
+  const mode = doc.amountsAre || 'Exclusive', cur = p.currency || s.currency || 'PKR';
+  const M = n => t.showDecimals === false ? Math.round(+n || 0).toLocaleString('en-US') : U.money(n);
+  const lr = l => mode === 'NoTax' ? 0 : U.num(doc.lineTax && l.taxRate !== undefined && l.taxRate !== '' ? l.taxRate : doc.taxRate);
+  const lv = l => { const r = lr(l), gross = U.num(l.qty) * U.num(l.rate), net = gross * (1 - U.num(l.disc) / 100), excl = U.num(l.amount ?? net), tax = mode === 'Inclusive' ? net - excl : excl * r / 100;
+    return { r, excl, tax, incl: excl + tax, rate: mode === 'Inclusive' ? U.num(l.rate) / (1 + r / 100) : U.num(l.rate) }; };
+  const nm = l => item(l.itemId)?.name || l._name || '', sku = l => item(l.itemId)?.code || l._sku || '', unit = l => item(l.itemId)?.unit || l._unit || '';
+  const received = U.num(doc.receivedAmount || doc.paidAmount || doc.refundAmount);
+  const open = T.posts && doc.id && !doc._sample ? (R.openDocs(PT, doc[pk])[doc.id]?.open ?? tot.total) : tot.total - received;
+  const st = (size, color) => `font-size:${U.num(size) || 13}px;color:${color || '#111'}`;
+  const title = t.title || ({ estimate: 'Quotation', so: 'Sales Order', dn: 'Delivery Note', packing: 'Packing Slip', invoice: U.num(doc.taxRate) || doc.lineTax ? 'Sales Tax Invoice' : 'Invoice', sret: 'Credit Note', po: 'Purchase Order', bill: 'Bill', grn: 'Goods Receive Note', pr: 'Purchase Request', pret: 'Debit Note', dnr: 'Delivery Note Return' }[pkind] || TK[kind]?.singular || 'Document');
+  const coNtn = br?.ntn || s.ntn, coAddr = br?.address || s.address || '', coPhone = br?.phone || s.phone || '';
+
+  // header
+  let head = '';
+  if (t.showHeaderImage !== false && t.headerImage) head = `<img class="pd-himg" src="${t.headerImage}">`;
+  else if ((t.showLogo && s.logo) || t.showCompanyName) head = `<div class="p2-co">${t.showLogo && s.logo ? `<img src="${s.logo}" style="max-height:${U.num(t.logoSize) || 70}px">` : ''}${t.showCompanyName ? `<div><div class="p2-coname" style="${st(t.coNameSize, t.coNameColor)}">${U.esc(s.company)}</div>${br && DB.data.branches.length > 1 ? `<div class="sm">${U.esc(br.name)}</div>` : ''}</div>` : ''}</div>`;
+
+  // party / company blocks
+  const addrLines = (o, pre = '') => [o[pre + 'address'], o[pre + 'address2'], [o[pre + 'city'], o[pre + 'state']].filter(Boolean).join(', '), [o[pre + 'country'], o[pre + 'postal']].filter(Boolean).join(' ')].filter(x => x && x.trim());
+  const partyBlock = () => {
+    if (!t.showBillTo || !(p.name || doc[pk])) return '';
+    const lines = t.showPartyAddress ? addrLines(p) : [];
+    if (t.showPartyNtn && p.ntn) lines.push(`${t.partyNtnLabel || 'NTN'} ${p.ntn}`);
+    if (t.showPartyNtn && p.strn) lines.push(`STRN ${p.strn}`);
+    if (t.showPartyPhone && (p.mobile || p.phone)) lines.push(`Phone: ${p.mobile || p.phone}`);
+    return `<div class="p2-blk"><div class="p2-bt" style="${st(t.billToSize, t.billToColor)}">${U.esc(PT === 'C' ? t.billToTitle : 'Vendor:')}</div><b style="font-size:${U.num(t.billAddrSize) || 13}px">${U.esc(p.name || '')}</b>${lines.map(x => `<div style="font-size:${U.num(t.billAddrSize) || 13}px">${U.esc(x)}</div>`).join('')}</div>`;
+  };
+  const shipBlock = () => {
+    if (!t.showShipTo || PT !== 'C' || !p.name) return '';
+    const lines = p.shipSame === false ? addrLines(p, 'ship_') : addrLines(p);
+    const att = p.shipSame === false ? p.ship_attention : p.attention;
+    return `<div class="p2-blk"><div class="p2-bt" style="${st(t.billToSize, t.billToColor)}">${U.esc(t.shipToTitle)}</div><b style="font-size:${U.num(t.billAddrSize) || 13}px">${U.esc(att || p.name)}</b>${lines.map(x => `<div style="font-size:${U.num(t.billAddrSize) || 13}px">${U.esc(x)}</div>`).join('')}</div>`;
+  };
+  const vendorBlock = () => {
+    if (!t.showVendor) return '';
+    const lines = [];
+    if (t.showNtn && coNtn) lines.push(`<div style="${st(t.ntnSize, t.ntnColor)}">${U.esc(t.ntnTitle || 'NTN')} ${U.esc(coNtn)}</div>`);
+    if (t.showNtn && s.strn) lines.push(`<div style="${st(t.ntnSize, t.ntnColor)}">STRN ${U.esc(s.strn)}</div>`);
+    if (s.email) lines.push(`<div>Email: ${U.esc(s.email)}</div>`);
+    if (t.showCompanyAddress && coAddr) lines.push(`<div class="pre">${U.esc(coAddr)}</div>`);
+    if (t.showCompanyAddress && coPhone) lines.push(`<div>Phone: ${U.esc(coPhone)}</div>`);
+    return `<div class="p2-blk"><div class="p2-bt" style="${st(t.billToSize, t.billToColor)}">${U.esc(PT === 'C' ? t.vendorTitle : 'Ship To:')}</div><b>${U.esc(s.company || '')}</b><div style="font-size:${U.num(t.billAddrSize) || 13}px">${lines.join('')}</div></div>`;
+  };
+  const sm = DB.data.salesmen?.find(x => x.id === doc.salesmanId)?.name, prj = DB.data.projects?.find(x => x.id === doc.projectId);
+  const dueVal = kind === 'estimate' ? doc.validUntil : T.posts ? doc.dueDate : doc.expected || doc.requiredBy;
+  const dueTitle = t.dueTitle || (kind === 'estimate' ? 'Valid Until' : T.posts ? 'Due Date' : 'Expected');
+  const meta = [
+    t.showDate && [t.dateTitle || 'Date', U.esc(doc.date || ''), t.dateSize, t.dateColor],
+    (t.showDueDate || (kind === 'estimate' && t.showExpiry)) && dueVal && [dueTitle, U.esc(dueVal), t.dueSize, t.dueColor],
+    t.showRef && doc.ref && [t.refTitle || 'Ref#', U.esc(doc.ref), t.refSize, t.refColor],
+    t.showProject && prj && ['Project', U.esc(prj.name), 12],
+    t.showSalesman && sm && ['Salesman', U.esc(sm), 12],
+    t.showSupply && doc.supply && ['Place of Supply', U.esc(doc.supply), 12],
+    doc.fromNo && ['Against', U.esc(doc.fromNo), 12],
+    t.showBalanceTop && T.posts && ['Balance Due', `${cur} ${M(open)}`, t.balSize, t.balColor],
+  ].filter(Boolean);
+
+  // items
+  const cols = tplCols(t, pkind).filter(c => c.on && (priced || !TPL_PRICE_COLS.includes(c.k)));
+  const wsum = U.sum(cols, c => U.num(c.w) || 1);
+  const cell = (c, l, i) => {
+    const v = priced ? lv(l) : null;
+    switch (c.k) {
+      case 'num': return i + 1;
+      case 'item': return `${U.esc(nm(l))}${c.desc !== false && l.desc ? `<div class="sm">${U.esc(l.desc)}</div>` : ''}`;
+      case 'sku': return U.esc(sku(l));
+      case 'disc': return U.num(l.disc) ? U.num(l.disc) + '%' : '-';
+      case 'qty': return U.qty(l.qty) + (c.unit && unit(l) ? ' ' + U.esc(unit(l)) : '');
+      case 'rate': return M(v.rate);
+      case 'excl': return M(v.excl);
+      case 'tax': return `${v.tax ? M(v.tax) : '-'}<div class="sm">${U.qty(v.r)}%</div>`;
+      case 'incl': return M(v.incl);
+    }
+    return '';
+  };
+  const real = doc.lines.filter(l => l.itemId || l._name);
+  const sums = priced ? real.reduce((a, l) => { const v = lv(l); a.excl += v.excl; a.tax += v.tax; a.incl += v.incl; return a; }, { excl: 0, tax: 0, incl: 0 }) : null;
+  const qtyT = U.sum(real, l => U.num(l.qty));
+  const firstNum = cols.findIndex(c => ['qty', 'rate', 'excl', 'tax', 'incl', 'disc'].includes(c.k));
+  const subRow = t.hideSubtotal ? '' : `<tr class="p2-sub">${cols.map((c, i) => `<td class="a-${c.al}">${i === Math.max(0, firstNum - 1) ? '<b>Sub Total</b>' : c.k === 'qty' ? `<b>${U.qty(qtyT)}</b>` : priced && c.k === 'excl' ? `<b>${M(sums.excl)}</b>` : priced && c.k === 'tax' ? `<b>${M(sums.tax)}</b>` : priced && c.k === 'incl' ? `<b>${M(sums.incl)}</b>` : ''}</td>`).join('')}</tr>`;
+  const items = `<table class="p2-items"><colgroup>${cols.map(c => `<col style="width:${((U.num(c.w) || 1) / wsum * 100).toFixed(2)}%">`).join('')}</colgroup>
+    <thead><tr>${cols.map(c => `<th class="a-${c.al}">${U.esc(c.name)}</th>`).join('')}</tr></thead>
+    <tbody>${real.map((l, i) => `<tr>${cols.map(c => `<td class="a-${c.al}">${cell(c, l, i)}</td>`).join('')}</tr>`).join('')}${subRow}</tbody></table>`;
+
+  // totals
+  let totals = '';
+  if (priced) {
+    const adv = t.showAdvanceTax ? U.r2(tot.total * U.num(t.advTaxRate) / 100) : 0;
+    const rows = [];
+    if (t.showDiscount && tot.discount) rows.push(['Gross Amount', `${cur} ${M(tot.gross)}`], ['Discount', `− ${cur} ${M(tot.discount)}`]);
+    rows.push(['Sub Total', `${cur} ${M(tot.net)}`]);
+    if (tot.tax || mode !== 'NoTax') rows.push([t.taxLabel || 'Total Sales Tax', `${cur} ${M(tot.tax)}`]);
+    if (t.showFreight && tot.other) rows.push([t.freightLabel || 'Freight', `${cur} ${M(tot.other)}`]);
+    rows.push(['g', t.totalLabel || 'Total Amount', `${cur} ${M(tot.total)}`]);
+    if (adv) rows.push([`${t.advTaxLabel} @ ${U.qty(t.advTaxRate)}%`, `${cur} ${M(adv)}`], ['g2', 'Total incl. Advance Tax', `${cur} ${M(tot.total + adv)}`]);
+    if (t.showReceived && (T.posts || received)) rows.push([PT === 'C' ? 'Received' : 'Paid', `${cur} ${M(T.posts ? tot.total - open : received)}`]);
+    if (t.showBalance && T.posts) rows.push(['g2', 'Balance Due', `${cur} ${M(open)}`]);
+    const byRate = {}; real.forEach(l => { const v = lv(l); if (!byRate[v.r]) byRate[v.r] = { base: 0, tax: 0 }; byRate[v.r].base += v.excl; byRate[v.r].tax += v.tax; });
+    totals = `<div class="p2-bottom"><div class="p2-left">${t.showTaxSummary ? `<table class="p2-taxsum"><tr><th>Tax Rate</th><th class="a-r">Taxable Amount</th><th class="a-r">Tax</th></tr>${Object.keys(byRate).sort((a, b) => a - b).map(r => `<tr><td>GST ${U.qty(r)}%</td><td class="a-r">${M(byRate[r].base)}</td><td class="a-r">${M(byRate[r].tax)}</td></tr>`).join('')}</table>` : ''}</div>
+      <table class="p2-totals">${rows.map(r => r[0] === 'g' || r[0] === 'g2' ? `<tr class="${r[0]}"><td>${U.esc(r[1])}</td><td>${r[2]}</td></tr>` : `<tr><td>${U.esc(r[0])}</td><td>${r[1]}</td></tr>`).join('')}</table></div>
+      ${t.showWords ? `<div class="p2-words"><b>Total In Words :</b> ${amountInWords(tot.total + adv, t.wordsSystem)}</div>` : ''}`;
+  }
+  const bankRows = [['Bank', t.bankName], ['Account Title', t.bankTitle], ['Account No.', t.bankAcc], ['IBAN', t.bankIban], ['Branch', t.bankBranch]].filter(r => r[1]);
+  const terms = doc.terms || (t.showTermsText ? t.termsText : '');
+  const sigs = String(t.sigLabels || '').split(',').map(x => x.trim()).filter(Boolean);
+  const wm = t.watermark ? `<div class="pd-wm">${U.esc(t.watermark)}</div>` : (doc.void ? '<div class="pd-wm">VOID</div>' : '');
+  const font = `font-family:${t.font};font-size:${U.num(t.fontSize) || 12}px;--pa:${t.accent || '#1f2937'};--thbg:${t.headBg || '#3a3a3a'};--thfg:${t.headColor || '#fff'}`;
+  const minH = `min-height:calc(297mm - ${U.num(t.mTop) + U.num(t.mBottom)}mm)`;
+  return `<div class="pdoc p4 p2 p2-${t.style || 'modern'}" style="${font};${minH}">${wm}
+    ${head}
+    <div class="p2-tb">${t.showTitle !== false ? `<div class="p2-title" style="${st(t.titleSize, t.titleColor)}">${U.esc(title)}</div>` : ''}<div class="p2-no"># ${U.esc(doc.no || '')}</div></div>
+    <div class="p2-info">${partyBlock()}${shipBlock()}${vendorBlock()}<table class="p2-meta">${meta.map(([k, v, z, c]) => `<tr style="${st(z, c)}"><td>${U.esc(k)}:</td><td>${v}</td></tr>`).join('')}</table></div>
+    ${items}${totals}
+    ${t.showNotes && doc.notes ? `<div class="p2-sec"><div class="p2-sh">Notes:</div><div class="pre">${U.esc(doc.notes)}</div></div>` : ''}
+    ${terms && (t.showNotes || t.showTermsText) ? `<div class="p2-sec"><div class="p2-sh">Terms &amp; Conditions:</div><div class="pre">${U.esc(terms)}</div></div>` : ''}
+    ${t.showBank && (bankRows.length || t.bankText) ? `<div class="p2-sec p2-bank"><div class="p2-sh">Bank Details</div>${bankRows.length ? `<table>${bankRows.map(r => `<tr><td>${r[0]}:</td><td><b>${U.esc(r[1])}</b></td></tr>`).join('')}</table>` : ''}${t.bankText ? `<div class="pre">${U.esc(t.bankText)}</div>` : ''}</div>` : ''}
+    ${t.stampImage ? `<img class="pd-stamp" src="${t.stampImage}">` : ''}
+    ${t.showSignatures && sigs.length ? `<div class="pd-signs">${sigs.map(x => `<div>${U.esc(x)}</div>`).join('')}</div>` : ''}
+    <div class="p2-foot">${t.footerText ? `<div class="pd-ftext">${U.esc(t.footerText)}</div>` : ''}${t.showFooterImage !== false && t.footerImage ? `<img class="p2-fimg" src="${t.footerImage}">` : ''}</div>
+  </div>`;
+}
+
+/* ---------- print & PDF ---------- */
+const _doPrintV1 = doPrint;
+doPrint = function (html, layout) {
+  _doPrintV1(html, layout);
+  const t = window.__lastTpl, ps = document.getElementById('pageSize');
+  if (t && layout !== '80mm' && ps) ps.textContent = `@page{size:A4;margin:${U.num(t.mTop)}mm ${U.num(t.mRight)}mm ${U.num(t.mBottom)}mm ${U.num(t.mLeft)}mm}`;
+};
+let _h2p = null;
+const loadHtml2Pdf = () => _h2p || (_h2p = new Promise((ok, no) => { if (window.html2pdf) return ok(); const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js'; sc.onload = () => ok(); sc.onerror = () => { _h2p = null; no(); }; document.head.appendChild(sc); }));
+async function pdfFromHtml(html, t, name) {
+  toast('Preparing PDF…');
+  try { await loadHtml2Pdf(); } catch (e) { toast('Could not load the PDF tool — opening print instead. Choose “Save as PDF”.', 'err'); return doPrint(html, t.layout); }
+  const w = document.createElement('div'); w.className = 'pdf-stage';
+  const is80 = t.layout === '80mm';
+  w.innerHTML = `<div class="paper ${is80 ? 'p80w' : ''}" style="box-shadow:none;margin:0;${is80 ? '' : `width:210mm;padding:${U.num(t.mTop)}mm ${U.num(t.mRight)}mm ${U.num(t.mBottom)}mm ${U.num(t.mLeft)}mm`}">${html}</div>`;
+  document.body.appendChild(w);
+  try {
+    await html2pdf().set({ margin: 0, filename: name + '.pdf', image: { type: 'jpeg', quality: 0.96 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+      jsPDF: is80 ? { unit: 'mm', format: [80, Math.max(120, w.firstChild.offsetHeight * 0.2646 + 10)] } : { unit: 'mm', format: 'a4' }, pagebreak: { mode: ['css', 'legacy'], avoid: 'tr' } }).from(w.firstChild).save();
+    toast('PDF downloaded');
+  } catch (e) { console.error(e); toast('PDF failed — opening print instead', 'err'); doPrint(html, t.layout); }
+  finally { w.remove(); }
+}
+function downloadDocPdf(kind, doc, variant) {
+  const html = renderDocPrint(kind, doc, variant);
+  logActivity(TK[kind].key, doc.id, 'PDF downloaded');
+  return pdfFromHtml(html, getTpl(variant || kind), (doc.no || 'document').replace(/[^\w.-]+/g, '_'));
+}
+const paperStyle = t => t.layout === '80mm' ? '' : `padding:${U.num(t.mTop)}mm ${U.num(t.mRight)}mm ${U.num(t.mBottom)}mm ${U.num(t.mLeft)}mm`;
+const fitPaper = (paper, box) => { if (!paper || !box) return; paper.style.zoom = ''; const w = paper.offsetWidth, avail = box.clientWidth - 32; paper.style.zoom = w > avail ? (avail / w).toFixed(3) : ''; };
+
+/* ---------- template editor ---------- */
+const TE_STYLES = [['modern', 'Modern (dark table header)'], ['classic', 'Classic (bordered grid)'], ['minimal', 'Minimal (clean lines)']];
+const TE_FONTS = [['Segoe UI, Arial, sans-serif', 'Segoe UI / Arial'], ['Arial, Helvetica, sans-serif', 'Arial'], ['Calibri, Carlito, sans-serif', 'Calibri'], ['Tahoma, Verdana, sans-serif', 'Tahoma'], ['Verdana, sans-serif', 'Verdana'], ['"Trebuchet MS", sans-serif', 'Trebuchet MS'], ['Georgia, "Times New Roman", serif', 'Georgia'], ['"Times New Roman", Times, serif', 'Times New Roman'], ['"Courier New", monospace', 'Courier New']];
+const TE = {
+  general: { label: 'General', icon: 'dash', secs: [
+    { id: 'logo', label: 'Logo Configuration', icon: 'box', f: [['showLogo', 'Show Logo', 'check'], ['@logo', 'Company logo', 'logo'], ['logoSize', 'Logo height (px)', 'number'], ['showCompanyName', 'Show organization name', 'check']] },
+    { id: 'cols', label: 'Product/Services Configuration', icon: 'box', f: [['@cols', '', 'cols']] },
+    { id: 'taxt', label: 'Tax Table Configuration', icon: 'tax', f: [['showTaxSummary', 'Show Tax Summary', 'check'], ['taxLabel', 'Tax total label', 'text']] },
+    { id: 'other', label: 'Other Configurations', icon: 'gear', grid: 1, f: [['showPartyAddress', 'Show Customer Address', 'check'], ['showCompanyAddress', 'Show Company Address', 'check'], ['showWords', 'Show Amount in Words', 'check'], ['showFreight', 'Show Freight', 'check'], ['hideSubtotal', 'Hide Subtotal', 'check'], ['showDiscount', 'Show Discount', 'check'], ['showDecimals', 'Show decimals', 'check'], ['showPartyPhone', 'Show customer phone', 'check'], ['showReceived', 'Show received amount', 'check'], ['showBalance', 'Show balance due', 'check'], ['wordsSystem', 'Words style', 'select', [['intl', 'Million / Billion'], ['pk', 'Lakh / Crore']]], ['totalLabel', 'Total label', 'text'], ['freightLabel', 'Freight label', 'text'], ['watermark', 'Watermark text', 'text']] },
+  ] },
+  header: { label: 'Header', icon: 'proj', secs: [
+    { id: 'margins', label: 'Template Margins/Name', icon: 'proj', grid: 1, f: [['title', 'Report Name', 'text', 'auto'], ['mTop', 'Top Margin (mm)', 'number'], ['mLeft', 'Left Margin (mm)', 'number'], ['mRight', 'Right Margin (mm)', 'number'], ['mBottom', 'Bottom Margin (mm)', 'number']] },
+    { id: 'dtitle', label: 'Document Title', tg: 'showTitle', grid: 1, f: [['titleSize', 'Font Size', 'number'], ['titleColor', 'Choose Color', 'color']] },
+    { id: 'date', label: 'Show Date', tg: 'showDate', grid: 1, f: [['dateTitle', 'Title', 'text', 'full'], ['dateSize', 'Font Size', 'number'], ['dateColor', 'Choose Color', 'color']] },
+    { id: 'org', label: 'Organization Name', tg: 'showCompanyName', grid: 1, f: [['coNameSize', 'Name Size', 'number'], ['coNameColor', 'Choose Color', 'color']] },
+    { id: 'ntn', label: 'Organization NTN / STRN', tg: 'showNtn', grid: 1, f: [['ntnTitle', 'Title', 'text', 'full'], ['ntnSize', 'NTN Size', 'number'], ['ntnColor', 'Choose Color', 'color']] },
+    { id: 'due', label: 'Due On / Valid Until', tg: 'showDueDate', grid: 1, f: [['dueTitle', 'Title', 'text', 'full'], ['dueSize', 'Font Size', 'number'], ['dueColor', 'Choose Color', 'color'], ['showExpiry', 'Always show expiry on estimates', 'check']] },
+    { id: 'bal', label: 'Balance Due', tg: 'showBalanceTop', grid: 1, f: [['balSize', 'Balance Size', 'number'], ['balColor', 'Choose Color', 'color']] },
+    { id: 'bill', label: 'Bill To', tg: 'showBillTo', grid: 1, f: [['billToTitle', 'Bill To Title', 'text', 'full'], ['billToSize', 'Font Size', 'number'], ['billAddrSize', 'Address Font Size', 'number'], ['billToColor', 'Choose Color', 'color']] },
+    { id: 'ref', label: 'Ref No', tg: 'showRef', grid: 1, f: [['refTitle', 'Title', 'text', 'full'], ['refSize', 'Font Size', 'number'], ['refColor', 'Choose Color', 'color']] },
+    { id: 'btrn', label: 'Bill To NTN', tg: 'showPartyNtn', grid: 1, f: [['partyNtnLabel', 'NTN Label', 'text', 'full'], ['partyNtnSize', 'Font Size', 'number'], ['partyNtnColor', 'Choose Color', 'color']] },
+    { id: 'ship', label: 'Ship To', tg: 'showShipTo', f: [['shipToTitle', 'Ship To Title', 'text']] },
+    { id: 'vendor', label: 'Company Block (Vendor)', tg: 'showVendor', f: [['vendorTitle', 'Block Title', 'text']] },
+    { id: 'himg', label: 'Header Image', tg: 'showHeaderImage', f: [['headerImage', 'Letterhead image (replaces logo & company name)', 'image']] },
+    { id: 'more', label: 'Project / Salesman / Place of Supply', grid: 1, f: [['showProject', 'Show Project', 'check'], ['showSalesman', 'Show Salesman', 'check'], ['showSupply', 'Show Place of Supply', 'check']] },
+    { id: 'adv', label: 'Show Advance Tax', tg: 'showAdvanceTax', grid: 1, f: [['advTaxLabel', 'Label', 'text', 'full'], ['advTaxRate', 'Rate %', 'number']] },
+  ] },
+  bank: { label: 'Bank Detail', icon: 'bank', secs: [
+    { id: 'bankd', label: 'Bank Details', tg: 'showBank', open: 1, grid: 1, f: [['bankName', 'Bank Name', 'text'], ['bankTitle', 'Account Title', 'text'], ['bankAcc', 'Account Number', 'text'], ['bankIban', 'IBAN', 'text'], ['bankBranch', 'Branch / Code', 'text', 'full'], ['bankText', 'Extra text (e.g. JazzCash / Easypaisa)', 'textarea', 'full']] },
+  ] },
+  footer: { label: 'Footer', icon: 'list', secs: [
+    { id: 'notes', label: 'Notes & Terms', open: 1, f: [['showNotes', 'Show notes and the document’s terms', 'check'], ['showTermsText', 'Show default terms when the document has none', 'check'], ['termsText', 'Default terms & conditions', 'textarea']] },
+    { id: 'sig', label: 'Signatures & Stamp', tg: 'showSignatures', f: [['sigLabels', 'Signature labels (comma separated)', 'text'], ['stampImage', 'Stamp / signature image', 'image']] },
+    { id: 'fimg', label: 'Footer Image', tg: 'showFooterImage', f: [['footerImage', 'Footer image (address strip, contact bar…)', 'image'], ['footerText', 'Footer text', 'text']] },
+  ] },
+  fonts: { label: 'Fonts', icon: 'edit', secs: [
+    { id: 'font', label: 'Fonts & Colours', open: 1, grid: 1, f: [['style', 'Template style', 'select', TE_STYLES, 'full'], ['font', 'Font family', 'select', TE_FONTS, 'full'], ['fontSize', 'Base font size (px)', 'number'], ['accent', 'Accent colour', 'color'], ['headBg', 'Table header colour', 'color'], ['headColor', 'Table header text', 'color']] },
+  ] },
+};
+const TPL_NAMES = Object.fromEntries(TPL_TYPES);
+function tplEditor(kind, doc, after) {
+  const s = DB.data.settings; s.tpl = s.tpl || {};
+  const tk = kind === 'packing' ? 'invoice' : kind, variant = kind === 'packing' ? 'packing' : null;
+  doc = doc || sampleDoc(kind);
+  const cur = JSON.parse(JSON.stringify(getTpl(kind))); cur.cols = tplCols(cur, kind);
+  const saved = JSON.stringify(cur); let nav = 'general', open = { logo: 1 };
+  let root = $('#teRoot'); if (root) root.remove();
+  root = document.createElement('div'); root.id = 'teRoot'; document.body.appendChild(root);
+  const priced = TK[tk]?.priced && kind !== 'packing' && kind !== 'dn';
+  root.innerHTML = `<div class="te-ov"><div class="te" role="dialog">
+    <div class="te-top"><h3>${U.esc(TPL_NAMES[kind] || TK[tk]?.title || 'Document')} Template <span id="teLay"></span></h3><span class="sp"></span>
+      <select id="teLayout" class="es-sel">${opts([['A4', 'A4 page'], ['80mm', '80mm thermal']], cur.layout, null)}</select>
+      <button class="icon-btn" id="teX" title="Close">${icon('x')}</button></div>
+    <div class="te-body">
+      <nav class="te-nav">${Object.entries(TE).map(([k, v]) => `<button data-n="${k}">${icon(v.icon)}<span>${v.label}</span></button>`).join('')}</nav>
+      <div class="te-panel"><div class="te-ph" id="teH"></div><div class="te-sc" id="teSc"></div></div>
+      <div class="te-prev"><div class="te-pbar"><button data-p="dl">${icon('dl')} Download</button><button data-p="print">${icon('print')} Print</button><button data-p="save">${icon('check')} Save</button><span class="sp"></span>
+        <button data-p="all" title="Copy these settings to every document type">Apply to all types</button><button data-p="reset">Reset</button></div>
+        <div class="te-pw" id="tePW"><div class="paper" id="tePaper"></div></div></div>
+    </div></div></div>`;
+  const dirty = () => JSON.stringify(cur) !== saved;
+  const close = () => { root.remove(); window.removeEventListener('resize', fit); if (after) after(); };
+  const tryClose = () => dirty() ? confirmBox('Close without saving your template changes?', close, 'Discard changes') : close();
+  const fit = () => fitPaper($('#tePaper'), $('#tePW'));
+  let tm; const draw = () => { clearTimeout(tm); tm = setTimeout(() => {
+    const keep = s.tpl[kind]; s.tpl[kind] = cur;
+    try { $('#tePaper').innerHTML = renderDocPrint(tk, doc, variant); } finally { s.tpl[kind] = keep; }
+    $('#tePaper').className = 'paper' + (cur.layout === '80mm' ? ' p80w' : ''); $('#tePaper').setAttribute('style', paperStyle(cur));
+    $('#teLay').textContent = `(${cur.layout === '80mm' ? '80mm' : 'A4'})`; fit();
+  }, 60); };
+
+  const fld = ([k, label, type, o, wide]) => {
+    if (type === 'select' && typeof o === 'string') { wide = o; o = null; }
+    if (type === 'text' && o) wide = o;
+    const v = cur[k], w = wide === 'full' ? 'full' : '';
+    if (type === 'check') return `<label class="te-chk ${w}"><input type="checkbox" data-k="${k}" ${v ? 'checked' : ''}> ${label}</label>`;
+    if (type === 'number') return `<div class="te-f ${w}"><label>${label}</label><input type="number" step="any" data-k="${k}" value="${U.esc(v ?? '')}"></div>`;
+    if (type === 'color') return `<div class="te-f ${w}"><label>${label}</label><div class="te-color"><input data-k="${k}" value="${U.esc(v || '#000000')}"><input type="color" data-kc="${k}" value="${/^#[0-9a-f]{6}$/i.test(v) ? v : '#000000'}"></div></div>`;
+    if (type === 'select') return `<div class="te-f ${w}"><label>${label}</label><select data-k="${k}">${opts(o, v, null)}</select></div>`;
+    if (type === 'textarea') return `<div class="te-f full"><label>${label}</label><textarea rows="4" data-k="${k}">${U.esc(v || '')}</textarea></div>`;
+    if (type === 'image') return `<div class="te-f full"><label>${label}</label><div class="te-img">${v ? `<img src="${v}">` : '<span class="muted sm">No image</span>'}<label class="btn sm0">${icon('up')} ${v ? 'Change' : 'Upload'}<input type="file" accept="image/*" hidden data-img="${k}"></label>${v ? `<button class="btn sm0 danger ghost" data-clr="${k}">Remove</button>` : ''}</div></div>`;
+    if (type === 'logo') return `<div class="te-f full"><label>${label} <span class="muted sm">(used on all documents)</span></label><div class="te-img">${s.logo ? `<img src="${s.logo}">` : '<span class="muted sm">No logo</span>'}<label class="btn sm0">${icon('up')} ${s.logo ? 'Change' : 'Upload'}<input type="file" accept="image/*" hidden data-logo></label>${s.logo ? '<button class="btn sm0 danger ghost" data-logoclr>Remove</button>' : ''}</div></div>`;
+    if (type === 'cols') return cur.cols.map((c, i) => { const dis = !priced && TPL_PRICE_COLS.includes(c.k); return `<div class="te-col ${c.on ? '' : 'off'} ${dis ? 'dis' : ''}">
+      <div class="te-colh"><label class="te-chk"><input type="checkbox" data-c="${i}:on" ${c.on ? 'checked' : ''} ${dis ? 'disabled' : ''}> <b>${U.esc(TPL_COLS.find(d => d.k === c.k)?.name || c.k)}</b></label>${dis ? '<span class="muted sm">not on this document</span>' : ''}<span class="sp"></span>
+        <button class="te-mv" data-mv="${i}:-1" title="Move up" ${i ? '' : 'disabled'}>▲</button><button class="te-mv" data-mv="${i}:1" title="Move down" ${i < cur.cols.length - 1 ? '' : 'disabled'}>▼</button></div>
+      <div class="te-grid"><div class="te-f"><label>Column Width</label><input type="number" step="0.1" min="0.5" data-c="${i}:w" value="${c.w}"></div><div class="te-f"><label>Column Name</label><input data-c="${i}:name" value="${U.esc(c.name)}"></div></div>
+      <div class="te-f"><label>Column Placement</label><div class="te-al">${['l', 'c', 'r'].map(a => `<button data-al="${i}:${a}" class="${c.al === a ? 'on' : ''}" title="${{ l: 'Left', c: 'Centre', r: 'Right' }[a]}"><i class="al-${a}"></i></button>`).join('')}</div></div>
+      ${c.k === 'qty' ? `<label class="te-chk"><input type="checkbox" data-c="${i}:unit" ${c.unit ? 'checked' : ''}> Show Unit</label>` : ''}${c.k === 'item' ? `<label class="te-chk"><input type="checkbox" data-c="${i}:desc" ${c.desc !== false ? 'checked' : ''}> Show item description</label>` : ''}</div>`; }).join('');
+    return `<div class="te-f ${w}"><label>${label}</label><input data-k="${k}" value="${U.esc(v ?? '')}" ${o === 'auto' ? 'placeholder="Automatic (e.g. Quotation)"' : ''}></div>`;
+  };
+  const panel = () => {
+    const N = TE[nav];
+    $$('.te-nav [data-n]').forEach(b => b.classList.toggle('on', b.dataset.n === nav));
+    $('#teH').textContent = N.label;
+    $('#teSc').innerHTML = N.secs.map(sec => { const isOpen = open[sec.id] ?? sec.open;
+      return `<div class="te-acc ${isOpen ? 'open' : ''}" data-sec="${sec.id}"><div class="te-ah">${sec.tg ? `<input type="checkbox" data-k="${sec.tg}" ${cur[sec.tg] ? 'checked' : ''} title="Show / hide">` : icon(sec.icon || 'list')}<span>${sec.label}</span><i>${isOpen ? '−' : '+'}</i></div>
+        <div class="te-ab ${sec.grid ? 'te-grid' : ''}">${sec.f.map(fld).join('')}</div></div>`; }).join('');
+  };
+  const rerender = () => { panel(); draw(); };
+  root.addEventListener('click', e => {
+    const n = e.target.closest('[data-n]'); if (n) { nav = n.dataset.n; return panel(); }
+    const ah = e.target.closest('.te-ah'); if (ah && e.target.tagName !== 'INPUT') { const id = ah.parentElement.dataset.sec; open[id] = !ah.parentElement.classList.contains('open'); return panel(); }
+    const mv = e.target.closest('[data-mv]'); if (mv) { const [i, d] = mv.dataset.mv.split(':').map(Number); const a = cur.cols; [a[i], a[i + d]] = [a[i + d], a[i]]; return rerender(); }
+    const al = e.target.closest('[data-al]'); if (al) { const [i, a] = al.dataset.al.split(':'); cur.cols[+i].al = a; return rerender(); }
+    const clr = e.target.closest('[data-clr]'); if (clr) { cur[clr.dataset.clr] = ''; return rerender(); }
+    if (e.target.closest('[data-logoclr]')) { s.logo = ''; DB.save(); return rerender(); }
+    const pb = e.target.closest('[data-p]'); if (pb) {
+      const a = pb.dataset.p, keep = s.tpl[kind];
+      if (a === 'save') { s.tpl[kind] = JSON.parse(JSON.stringify(cur)); DB.save(); toast('Template saved'); return close(); }
+      if (a === 'print' || a === 'dl') { s.tpl[kind] = cur; let html; try { html = renderDocPrint(tk, doc, variant); } finally { s.tpl[kind] = keep; } return a === 'print' ? doPrint(html, cur.layout) : pdfFromHtml(html, cur, (doc.no || 'template').replace(/[^\w.-]+/g, '_')); }
+      if (a === 'reset') return confirmBox('Reset this template to the default design?', () => { const keepS = s.tpl[kind]; delete s.tpl[kind]; const base = getTpl(kind); if (keepS) s.tpl[kind] = keepS; Object.keys(cur).forEach(k => delete cur[k]); Object.assign(cur, JSON.parse(JSON.stringify(base)), { cols: JSON.parse(JSON.stringify(TPL_COLS)) }); rerender(); }, 'Reset');
+      if (a === 'all') return confirmBox('Copy this design to every document type? Each type keeps its own title, and delivery/packing documents keep prices hidden.', () => {
+        TPL_TYPES.forEach(([k]) => { const c = JSON.parse(JSON.stringify(cur)); delete c.title; s.tpl[k] = Object.assign({}, s.tpl[k] || {}, c); }); DB.save(); toast('Applied to all document types'); }, 'Apply to all');
+    }
+  });
+  const onVal = e => {
+    const el = e.target;
+    if (el.dataset.k) { const k = el.dataset.k; cur[k] = el.type === 'checkbox' ? el.checked : el.type === 'number' ? (el.value === '' ? '' : U.num(el.value)) : el.value;
+      if (el.closest('.te-color')) { const c = el.parentElement.querySelector('[data-kc]'); if (/^#[0-9a-f]{6}$/i.test(el.value)) c.value = el.value; }
+      if (k === 'layout') rerender(); else draw(); }
+    if (el.dataset.kc) { cur[el.dataset.kc] = el.value; el.parentElement.querySelector('[data-k]').value = el.value; draw(); }
+    if (el.dataset.c) { const [i, p] = el.dataset.c.split(':'); cur.cols[+i][p] = el.type === 'checkbox' ? el.checked : p === 'w' ? U.num(el.value) || 1 : el.value; if (p === 'on') { el.closest('.te-col').classList.toggle('off', !el.checked); } draw(); }
+  };
+  root.addEventListener('input', onVal);
+  root.addEventListener('change', e => {
+    const el = e.target;
+    if (el.dataset.img !== undefined && el.files && el.files[0]) return readImage(el.files[0], el.dataset.img === 'stampImage' ? 400 : 1600, url => { cur[el.dataset.img] = url; rerender(); });
+    if (el.dataset.logo !== undefined && el.files && el.files[0]) return readImage(el.files[0], 600, url => { s.logo = url; DB.save(); toast('Logo saved'); rerender(); });
+    if (el.tagName === 'SELECT' || el.type === 'checkbox') onVal(e);
+  });
+  $('#teLayout').onchange = e => { cur.layout = e.target.value; draw(); };
+  $('#teX').onclick = tryClose;
+  root.addEventListener('mousedown', e => { if (e.target.classList.contains('te-ov')) tryClose(); });
+  document.addEventListener('keydown', function esc(e) { if (!document.body.contains(root)) return document.removeEventListener('keydown', esc); if (e.key === 'Escape' && !$('#modalRoot .overlay')) tryClose(); });
+  window.addEventListener('hashchange', () => root.remove(), { once: true });
+  window.addEventListener('resize', fit);
+  panel(); draw();
+}
+
+/* ---------- template list page ---------- */
+route('/templates', () => {
+  const s = DB.data.settings; s.tpl = s.tpl || {};
+  const qs = new URLSearchParams(location.hash.split('?')[1] || ''), q = qs.get('type');
+  page('Document Templates', `<div class="card pad"><p class="muted">Choose a document type to design its print / PDF layout. Changes show live on the right of the editor.</p>
+    <div class="te-types">${TPL_TYPES.map(([k, l]) => { const t = getTpl(k); return `<button class="te-type" data-ty="${k}"><b>${l}</b><span class="muted sm">${t.layout === '80mm' ? '80mm thermal' : 'A4 · ' + (TE_STYLES.find(x => x[0] === (t.style || 'modern'))?.[1].split(' (')[0] || 'Modern')}${s.tpl[k] ? ' · customised' : ''}</span><span class="lnk sm">Edit template →</span></button>`; }).join('')}</div></div>`, '', [['Settings', '#/settings/company']]);
+  $$('[data-ty]').forEach(b => b.onclick = () => tplEditor(b.dataset.ty, null, () => go('#/templates')));
+  if (q && TPL_TYPES.some(x => x[0] === q)) tplEditor(q, null);
+});
+
+/* ---------- document details view ---------- */
+route('/v/:kind/:id', (kind, id) => {
+  const T = TK[kind]; if (!T) return go('#/dashboard');
+  const d = DB.get(T.key, id); if (!d) return go('#/' + T.path);
+  const tab = new URLSearchParams(location.hash.split('?')[1] || '').get('tab') || 'details';
+  const PT = T.S ? 'C' : 'S', pk = T.S ? 'customerId' : 'supplierId', s = DB.data.settings;
+  const st = d.void ? 'Void' : tradeStatus(kind, d), t = getTpl(kind);
+  const refs = [], addRef = (k, x, rel) => x && !refs.some(r => r.x.id === x.id) && refs.push({ k, x, rel });
+  if (d.fromId) for (const k in TK) addRef(k, DB.data[TK[k].key].find(z => z.id === d.fromId), 'Created from');
+  for (const k in TK) DB.data[TK[k].key].filter(z => z.fromId === d.id || z.dnId === d.id || z.grnId === d.id || z.invoiceId === d.id || z.billId === d.id).forEach(z => addRef(k, z, 'Converted to'));
+  if (d.dnId) addRef('dn', DB.get('deliveryNotes', d.dnId), 'Delivery note');
+  if (d.grnId) addRef('grn', DB.get('grns', d.grnId), 'Goods receive note');
+  const jl = T.posts ? Ledger.all().lines.filter(l => l.docId === d.id) : [];
+  const tabs = [['details', 'Details', 'list'], ['activity', 'Activity Logs', 'conv'], ['refs', 'References', 'proj']].concat(T.posts ? [['journal', 'Journal', 'book']] : []);
+  let body = '';
+  if (tab === 'details') body = `<div class="vv-pw" id="vvPW"><div class="paper ${t.layout === '80mm' ? 'p80w' : ''}" id="vvPaper" style="${paperStyle(t)}">${renderDocPrint(kind, d)}</div></div>`;
+  if (tab === 'activity') body = `<div class="vv-log">${(d.log && d.log.length ? d.log : [{ at: new Date(d.createdAt || Date.now()).toISOString(), what: 'Created' }]).slice().reverse().map(a => `<div class="vv-li"><i></i><div><b>${U.esc(a.what)}</b><div class="muted sm">${new Date(a.at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}${a.by ? ' · ' + U.esc(a.by) : d.createdBy && /^Created/.test(a.what) ? ' · ' + U.esc(d.createdBy) : ''}</div></div></div>`).join('')}</div>`;
+  if (tab === 'refs') body = table([{ label: 'Relation', get: r => r.rel }, { label: 'Document', get: r => TK[r.k].singular }, { label: 'Number', html: r => `<a class="lnk" href="#/v/${r.k}/${r.x.id}">${U.esc(r.x.no)}</a>` }, { label: 'Date', get: r => U.fdate(r.x.date) }, { label: 'Amount', cls: 'num', get: r => TK[r.k].priced ? U.money(calcDoc(r.x).total) : '' }, { label: 'Status', html: r => badge(r.x.void ? 'Void' : tradeStatus(r.k, r.x)) }],
+    refs, { rowAttr: r => `data-href="#/v/${r.k}/${r.x.id}" class="clickable"`, empty: 'No linked documents yet. Use Convert to create an invoice, delivery note or order from this document.' });
+  if (tab === 'journal') body = d.void ? '<div class="empty">This document is void, so it has no accounting entries.</div>' : table([{ label: 'Account', get: l => accName(l.accountId) }, { label: 'Party', get: l => l.partyId ? partyName(l.partyType, l.partyId) : '' }, { label: 'Narration', get: l => l.memo }, { label: 'Debit', cls: 'num', get: l => U.money(l.debit, true) }, { label: 'Credit', cls: 'num', get: l => U.money(l.credit, true) }],
+    jl, { empty: 'No accounting entries.', foot: [{}, {}, { v: '<b>Total</b>' }, { cls: 'num', v: `<b>${U.money(U.sum(jl, l => l.debit))}</b>` }, { cls: 'num', v: `<b>${U.money(U.sum(jl, l => l.credit))}</b>` }] });
+  const tot = T.priced ? calcDoc(d).total : null;
+  const presets = [['modern', 'A4', 'Modern (A4)'], ['classic', 'A4', 'Classic (A4)'], ['minimal', 'A4', 'Minimal (A4)'], ['', '80mm', 'Thermal receipt (80mm)']];
+  const tb = (a, ic, l, extra = '') => `<button class="vv-b" ${a ? `data-act="${a}"` : ''} ${extra}>${icon(ic)}<span>${l}</span></button>`;
+  page(`${T.singular} ${d.no}`, `<div class="card vv">
+    <div class="vv-tabs">${tabs.map(([k, l, ic]) => `<a href="#/v/${kind}/${d.id}?tab=${k}" class="${k === tab ? 'on' : ''}">${icon(ic)} ${l}</a>`).join('')}<span class="sp"></span>
+      <button class="vv-ib" id="vvLink" title="Copy link">${icon('copy')}</button><a class="vv-ib" href="#/${T.path}" title="Close">${icon('x')}</a></div>
+    <div class="vv-head"><div><div class="vv-no">${U.esc(d.no)}</div><div class="vv-sub">${DB.data.branches.length > 1 || d.branchId ? `<b>Branch:</b> ${U.esc(branchName(d.branchId || defBranch()))} · ` : ''}${U.esc(d[pk] ? partyName(PT, d[pk]) : '')} · ${U.fdate(d.date)}${tot !== null ? ` · <b>${s.currency} ${U.money(tot)}</b>` : ''}</div></div>${badge(st)}</div>
+    <div class="vv-bar">${tb('edit', 'edit', 'Edit')}${tb('email', 'mail', 'Email')}${tb('pdf', 'dl', 'Download')}${tb('print', 'print', 'Print')}
+      ${T.to.length && !d.void ? `<div class="vv-dd">${tb('', 'conv', 'Convert ▾', 'data-dd="conv"')}<div class="cu-menu" data-m="conv" hidden>${T.to.map(k => `<button data-act="convert" data-arg="${k}">${icon('conv')} ${TK[k].singular}</button>`).join('')}</div></div>` : ''}
+      ${kind === 'invoice' || kind === 'bill' ? tb('pay', 'bank', 'Record payment') : ''}
+      <div class="vv-dd">${tb('', 'proj', 'Change Template ▾', 'data-dd="tpl"')}<div class="cu-menu" data-m="tpl" hidden>${presets.map(([sty, lay, l]) => `<button data-preset="${sty}|${lay}">${(t.layout === lay && (lay === '80mm' || (t.style || 'modern') === sty)) ? icon('check') : '<i class="ic"></i>'} ${l}</button>`).join('')}</div></div>
+      ${tb('tplEdit', 'edit', 'Edit Template')}
+      <div class="vv-dd">${tb('', 'dots', 'More', 'data-dd="more"')}<div class="cu-menu" data-m="more" hidden>
+        ${T.S && ['invoice', 'so', 'dn', 'estimate'].includes(kind) ? `<button data-act="packing">${icon('print')} Print packing slip</button>` : ''}${T.S && ['invoice', 'so'].includes(kind) ? `<button data-act="dnprint">${icon('print')} Print delivery note</button>` : ''}
+        <button data-act="dup">${icon('copy')} Duplicate</button><hr>${d.void ? `<button data-act="unvoid">${icon('edit')} Restore (undo void)</button>` : `<button data-act="void">${icon('x')} Make void</button>`}<button data-act="delete" class="dng">${icon('trash')} Delete</button></div></div>
+    </div>
+    <div class="vv-body ${tab === 'details' ? 'vv-paperbg' : ''}">${body}</div></div>`, '', [[T.title, '#/' + T.path]]);
+  $('.page-head').style.display = 'none';
+  bindRowLinks();
+  const fit = () => fitPaper($('#vvPaper'), $('#vvPW')); fit(); window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', () => window.removeEventListener('resize', fit), { once: true });
+  const menus = () => $$('.vv [data-m]');
+  $$('.vv [data-dd]').forEach(b => b.onclick = e => { e.stopPropagation(); const m = $(`.vv [data-m="${b.dataset.dd}"]`), was = m.hidden; menus().forEach(x => x.hidden = true); m.hidden = !was; });
+  document.addEventListener('click', function off(e) { if (!$('.vv')) return document.removeEventListener('click', off); if (!e.target.closest('.vv-dd')) menus().forEach(x => x.hidden = true); });
+  $('#vvLink').onclick = () => { try { navigator.clipboard.writeText(location.href); toast('Link copied'); } catch (e) { toast('Could not copy', 'err'); } };
+  $$('.vv [data-preset]').forEach(b => b.onclick = () => { const [sty, lay] = b.dataset.preset.split('|'); s.tpl = s.tpl || {}; s.tpl[kind] = Object.assign(s.tpl[kind] || {}, { layout: lay }, sty ? { style: sty } : {}); DB.save(); toast('Template changed'); go(location.hash); });
+  $$('.vv [data-act]').forEach(b => b.onclick = () => {
+    const a = b.dataset.act; menus().forEach(x => x.hidden = true);
+    if (a === 'tplEdit') return tplEditor(kind, DB.get(T.key, id), () => go(location.hash));
+    if (a === 'pdf') return downloadDocPdf(kind, DB.get(T.key, id));
+    runDocAction(kind, DB.get(T.key, id), a, b.dataset.arg);
+  });
+});
+</script>
+
+<script>
+'use strict';
+/* =========================================================
    Document view: details preview, activity log, journal,
    references; actions (edit, print, PDF, email, convert,
    duplicate, void, packing slip, delivery note, delete)
@@ -4157,7 +4662,7 @@ function runDocAction(kind, d, act, arg, after) {
     case 'view': return go(`#/v/${kind}/${d.id}`);
     case 'edit': if (d.void) return toast('Restore this document before editing it', 'err'); return go(`#/${T.path}/${d.id}`);
     case 'print': return printTradeDoc(kind, d);
-    case 'pdf': toast('In the print window choose “Save as PDF” as the printer'); return printTradeDoc(kind, d);
+    case 'pdf': return downloadDocPdf(kind, d);
     case 'packing': return printTradeDoc(kind, d, 'packing');
     case 'dnprint': return printTradeDoc(kind, d, 'dn');
     case 'convert': return go(`#/${TK[arg].path}/new?src=${kind}&from=${d.id}`);
