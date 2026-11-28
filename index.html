@@ -612,6 +612,12 @@ label.req,.cf-row label.req{color:#e0533d}
 .te-imgact{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
 .te-rm{border:0;background:#fdecec;color:#ef4444;padding:7px 14px;border-radius:6px;cursor:pointer;font:inherit;font-size:13.5px}.te-rm:hover{background:#fbd5d5}
 .te-80note{max-width:80mm;margin:0 auto 10px;font-size:12.5px;color:#92400e;background:#fef5e4;border-radius:6px;padding:8px 10px}.te-80note[hidden]{display:none}
+
+#cfRoot{position:relative;z-index:96}
+.cf-ov{position:fixed;inset:0;z-index:96;background:rgba(13,27,36,.5);display:flex;padding:14px;animation:fade .12s}
+.cf-sheet{flex:1;overflow:auto;background:#f4f6f8;border-radius:12px;padding:16px;max-width:1500px;margin:0 auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.cf-sheet .cf-foot{bottom:-16px}
+.cf-embnote{font-size:12.5px;color:#1d74d0;background:#eef6ff;padding:4px 10px;border-radius:20px;margin-left:6px}
 @media print{.cu-kpis,.cu-bar,.cu-chips,.cu-bulk,.cu-pg,.cu-cb,.cu-act,.cu-act+th{display:none!important}}
 </style>
 </head>
@@ -1746,7 +1752,8 @@ const custHasTx = r => Object.keys(DB.data).some(k => Array.isArray(DB.data[k]) 
 const custPrice = (it, doc) => { const f = PRICE_FIELD[party('C', doc && doc.customerId)?.priceType]; return (f && U.num(it[f])) ? it[f] : (it.salePrice || ''); };
 const custAvatar = (c, cls = '') => c.image ? `<img class="cu-av ${cls}" src="${c.image}" alt="">` : `<span class="cu-av ${cls}">${U.esc((c.name || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase())}</span>`;
 
-function customerForm(id, qs = {}) {
+function customerForm(id, qs = {}, emb = null) {
+  // emb: { name, onSave(customer), onClose() } — opens the full form over the current screen (e.g. from an estimate)
   const K = DB.data.settings.links, isNew = id === 'new';
   let rec = isNew ? null : DB.get('customers', id);
   if (!isNew && !rec) return go('#/customers');
@@ -1756,6 +1763,7 @@ function customerForm(id, qs = {}) {
     delete rec.id; delete rec.code; delete rec.createdAt;
     rec = Object.assign({ custType: 'Business', status: 'Active', currency: DB.data.settings.currency || 'PKR', priceType: 'Basic', country: 'Pakistan', shipSame: true, arAccountId: K.ar, advAccountId: DB.get('accounts', 'a2106') ? 'a2106' : '' }, rec);
   } else rec = JSON.parse(JSON.stringify(rec));
+  if (emb && emb.name && isNew) rec.name = emb.name;
   if (rec.shipSame === undefined) rec.shipSame = true;
   if (!rec.arAccountId) rec.arAccountId = K.ar;
   const openSide = U.num(rec.opening) < 0 ? 'Credit' : 'Debit';
@@ -1773,9 +1781,9 @@ function customerForm(id, qs = {}) {
     </div>`;
   const title = isNew ? 'New Customer' : 'Edit Customer';
 
-  page(title, `<form id="cf" novalidate><div class="cf-grid">
+  const cfHtml = (`<form id="cf" novalidate><div class="cf-grid">
     <div class="card cf-main">
-      <div class="cf-head"><a href="#/customers" class="cf-back" title="Back to customers">←</a><h2>${title}</h2><span class="sp"></span>
+      <div class="cf-head"><a href="#/customers" class="cf-back" data-cfclose title="${emb ? 'Back to the estimate' : 'Back to customers'}">←</a><h2>${title}</h2><span class="sp"></span>
         <label class="cf-sw"><input type="checkbox" name="active" ${(rec.status || 'Active') === 'Active' ? 'checked' : ''}><i></i><span>Active</span></label></div>
       <div class="cf-type">${row('Customer Type', `<div class="cf-radios">${['Business', 'Individual'].map(t => `<label><input type="radio" name="custType" value="${t}" ${rec.custType === t ? 'checked' : ''}> ${t}</label>`).join('')}</div>`, true)}</div>
       <div class="cf-top">
@@ -1828,9 +1836,19 @@ function customerForm(id, qs = {}) {
   </div>
   <datalist id="cfCities">${[...new Set(DB.data.customers.map(c => c.city).filter(Boolean))].sort().map(c => `<option value="${U.esc(c)}">`).join('')}</datalist>
   <div class="cf-foot">${!isNew ? `<button type="button" class="btn danger ghost" id="cfDel">${icon('trash')} Delete</button>` : ''}<span class="sp"></span>
-    <a class="btn" href="#/customers">Cancel</a>${isNew ? '<button type="button" class="btn" id="cfSaveNew">Save &amp; New</button>' : ''}<button type="submit" class="btn primary">Save</button></div>
-  </form>`, '', [['Customers', '#/customers']]);
-  $('.page-head').style.display = 'none';
+    <a class="btn" href="#/customers" data-cfclose>Cancel</a>${isNew && !emb ? '<button type="button" class="btn" id="cfSaveNew">Save &amp; New</button>' : ''}<button type="submit" class="btn primary">Save</button></div>
+  </form>`);
+  let cfRoot = null;
+  const closeEmb = () => { if (cfRoot) { cfRoot.remove(); cfRoot = null; } };
+  if (emb) {
+    $('#cfRoot')?.remove();
+    cfRoot = document.createElement('div'); cfRoot.id = 'cfRoot';
+    cfRoot.innerHTML = `<div class="cf-ov"><div class="cf-sheet">${cfHtml.replace('<span class="sp"></span>', '<span class="cf-embnote">The new customer will be selected on your estimate after you save.</span><span class="sp"></span>')}</div></div>`;
+    document.body.appendChild(cfRoot);
+    $$('[data-cfclose]', cfRoot).forEach(a => a.onclick = e => { e.preventDefault(); closeEmb(); if (emb.onClose) emb.onClose(); });
+    document.addEventListener('keydown', function esc(e) { if (!cfRoot) return document.removeEventListener('keydown', esc); if (e.key === 'Escape' && !$('#modalRoot .overlay')) { closeEmb(); if (emb.onClose) emb.onClose(); } });
+    window.addEventListener('hashchange', closeEmb, { once: true });
+  } else { page(title, cfHtml, '', [['Customers', '#/customers']]); $('.page-head').style.display = 'none'; }
 
   const f = $('#cf'), E = f.elements; let side = openSide, image = rec.image || '';
   // state dropdown follows country
@@ -1897,10 +1915,11 @@ function customerForm(id, qs = {}) {
     const err = uniqueCode('customers', out); if (err) return bad(E.code, err);
     if (!out.code) out.code = autoCode('customers', 'C-');
     DB.upsert('customers', out); toast('Customer saved');
+    if (emb) { closeEmb(); emb.onSave(out); return; }
     go(again ? '#/customers/new' : '#/customers');
   };
   f.onsubmit = e => { e.preventDefault(); save(); };
-  if (isNew) $('#cfSaveNew').onclick = () => save(true);
+  if (isNew && !emb) $('#cfSaveNew').onclick = () => save(true);
   if (!isNew) $('#cfDel').onclick = () => {
     if (custHasTx(rec)) return toast('This customer has transactions and cannot be deleted. Mark it In-Active instead.', 'err');
     confirmBox(`Delete customer "${rec.name}"?`, () => { DB.remove('customers', rec.id); toast('Deleted'); go('#/customers'); });
@@ -2329,7 +2348,7 @@ function estimateEditor(id, qs = {}) {
 
   /* customer */
   const cust = combo($('#eCust'), { items: custItems, value: doc.customerId, placeholder: 'Select Customer', addLabel: 'Add New Customer',
-    onPick: id => setCustomer(id), onAdd: t => quickCustomer(t, c => { cust.set(c.id); setCustomer(c.id); }) });
+    onPick: id => setCustomer(id), onAdd: t => customerForm('new', {}, { name: t, onSave: c => { cust.set(c.id); setCustomer(c.id); toast(`${c.name} selected on this estimate`); }, onClose: () => cust.focus() }) });
   function setCustomer(id) {
     const changed = doc.customerId !== id; doc.customerId = id; dirty = true;
     const c = party('C', id);
