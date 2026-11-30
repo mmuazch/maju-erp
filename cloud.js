@@ -76,7 +76,7 @@ function applyInPlace(target, src) {
 
 /* ---------- styles for the sign-in and lock screens ---------- */
 const CSS = `
-.cl-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,#0d1b24 0%,#14262f 55%,#0f766e 140%)}
+.cl-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,#0b3a5c 0%,#0c5c94 55%,#1081cf 120%)}
 .cl-card{width:100%;max-width:430px;background:#fff;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.35);padding:28px}
 .cl-card.wide{max-width:560px}
 .cl-brand{display:flex;gap:10px;align-items:center;margin-bottom:18px}
